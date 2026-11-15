@@ -105,7 +105,9 @@ public class PanelDashboard extends javax.swing.JPanel {
         setLayout(new java.awt.BorderLayout());
 
         jPanel1.setBackground(new java.awt.Color(248, 250, 247));
-        jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 10, 40, 20));
+        jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 48, 40, 48));
+        jPanel1.setMinimumSize(new java.awt.Dimension(1093, 648));
+        jPanel1.setPreferredSize(new java.awt.Dimension(1093, 648));
         jPanel1.setLayout(new java.awt.BorderLayout());
 
         jPanel2.setBackground(new java.awt.Color(1, 87, 51));
@@ -472,7 +474,7 @@ public class PanelDashboard extends javax.swing.JPanel {
         jPanel14.setLayout(jPanel14Layout);
         jPanel14Layout.setHorizontalGroup(
             jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 545, Short.MAX_VALUE)
+            .addGap(0, 512, Short.MAX_VALUE)
         );
         jPanel14Layout.setVerticalGroup(
             jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
