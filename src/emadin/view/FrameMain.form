@@ -490,6 +490,9 @@
                       <Image iconType="3" name="/emadin/asset/Icon Manajemen Pengguna On.png"/>
                     </Property>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnManajemenPenggunaActionPerformed"/>
+                  </Events>
                 </Component>
               </SubComponents>
             </Container>
