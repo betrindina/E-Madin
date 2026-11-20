@@ -23,6 +23,7 @@ PanelAbsensiSantri absensiSantri = new PanelAbsensiSantri();
 PanelDataGuru dataguru = new PanelDataGuru();
 PanelDataKelas dataKelas = new PanelDataKelas();
 PanelJadwalKegiatan jadwalKegiatan = new PanelJadwalKegiatan();
+PanelPengaturan pengaturan = new PanelPengaturan();
 
 // Memasukkan panel ke pContent
 pContent.add(dashboard, "dashboard");
@@ -31,6 +32,7 @@ pContent.add(absensiSantri, "absensiSantri");
 pContent.add(dataguru, "dataguru");
 pContent.add(dataKelas, "kelas");
 pContent.add(jadwalKegiatan,"jadwalKegiatan");
+pContent.add(pengaturan,"pengaturan");
 // Tampilan awal
 tampilPanel("dashboard");
     }
@@ -206,6 +208,7 @@ tampilPanel("dashboard");
         btnPengaturan.setIconTextGap(15);
         btnPengaturan.setPreferredSize(new java.awt.Dimension(188, 34));
         btnPengaturan.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Pengaturan On.png"))); // NOI18N
+        btnPengaturan.addActionListener(this::btnPengaturanActionPerformed);
 
         btnManajemenPengguna.setBackground(new java.awt.Color(1, 87, 51));
         ButtonSidebarGroup.add(btnManajemenPengguna);
@@ -469,6 +472,11 @@ tampilPanel("dashboard");
         // TODO add your handling code here:
         tampilPanel("jadwalKegiatan");
     }//GEN-LAST:event_btnJadwalKegiatanActionPerformed
+
+    private void btnPengaturanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPengaturanActionPerformed
+        // TODO add your handling code here:
+        tampilPanel("pengaturan");
+    }//GEN-LAST:event_btnPengaturanActionPerformed
 
     /**
      * @param args the command line arguments
