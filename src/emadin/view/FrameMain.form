@@ -457,6 +457,9 @@
                       <Image iconType="3" name="/emadin/asset/Icon Pengaturan On.png"/>
                     </Property>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnPengaturanActionPerformed"/>
+                  </Events>
                 </Component>
                 <Component class="javax.swing.JToggleButton" name="btnManajemenPengguna">
                   <Properties>
