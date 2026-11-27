@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
- */
 package emadin.view;
 
 import java.awt.CardLayout;
@@ -9,33 +5,29 @@ import java.awt.Color;
 
 public class PanelLaporan extends javax.swing.JPanel {
 
-    /**
-     * Creates new form PanelAbsensiSantri
-     */
     public PanelLaporan() {
         initComponents();
-        updateNavStyle(btnAbsensiQR);
+        updateNavStyle(btnLaporanHarian);
         // Layout untuk panel anak
-         pChild.setLayout(new CardLayout());
+        pChild.setLayout(new CardLayout());
 
         // Memanggil panel Laporan Harian
-        PanelLaporanHarian panelHarian= new PanelLaporanHarian();
-         // Memanggil panel Absensi Manual
-    PanelAbsensiManual panelManual = new PanelAbsensiManual();
+        PanelLaporanHarian panelHarian = new PanelLaporanHarian();
+        // Memanggil panel Absensi Kegiatan
+        PanelLaporanKegiatan panelKegiatan = new PanelLaporanKegiatan();
 
         // Menampilkan panel Harian dan Kegiatan
         pChild.add(panelHarian, "HARIAN");
-        pChild.add(panelManual, "MANUAL");
-        
+        pChild.add(panelKegiatan, "KEGIATAN");
+
         // Menampilkan panel Laporan harian pertama kali
-    tampilPanel("HARIAN");
-    updateNavStyle(btnAbsensiQR);
+        tampilPanel("HARIAN");
+        updateNavStyle(btnLaporanHarian);
 
         // Refresh panel
         pChild.revalidate();
         pChild.repaint();
 
-    
     }
 
     /**
@@ -47,21 +39,21 @@ public class PanelLaporan extends javax.swing.JPanel {
         Color hijauCustom = new Color(1, 87, 51);      // #015733
         Color abuCustom = new Color(156, 163, 175);     // #9CA3AF
 
-        if (activeBtn == btnAbsensiQR) {
-            btnAbsensiQR.setForeground(hijauCustom);
-            btnAbsensiQR.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
+        if (activeBtn == btnLaporanHarian) {
+            btnLaporanHarian.setForeground(hijauCustom);
+            btnLaporanHarian.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
 
-            btnAbsensiManual.setForeground(abuCustom);
-            btnAbsensiManual.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 12));
-        } else if (activeBtn == btnAbsensiManual) {
-            btnAbsensiManual.setForeground(hijauCustom);
-            btnAbsensiManual.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
+            btnLaporanKegiatan.setForeground(abuCustom);
+            btnLaporanKegiatan.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 12));
+        } else if (activeBtn == btnLaporanKegiatan) {
+            btnLaporanKegiatan.setForeground(hijauCustom);
+            btnLaporanKegiatan.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
 
-            btnAbsensiQR.setForeground(abuCustom);
-            btnAbsensiQR.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 12));
+            btnLaporanHarian.setForeground(abuCustom);
+            btnLaporanHarian.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 12));
         }
     }
-    
+
     private void tampilPanel(String halaman) {
         CardLayout cl = (CardLayout) pChild.getLayout();
         cl.show(pChild, halaman);
@@ -69,6 +61,9 @@ public class PanelLaporan extends javax.swing.JPanel {
         pChild.revalidate();
         pChild.repaint();
     }
+//    public void setJudulLaporan(String judul) {
+//    lblJudulLaporan.setText(judul);
+//}
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -78,12 +73,12 @@ public class PanelLaporan extends javax.swing.JPanel {
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        btnAbsensiQR = new javax.swing.JButton();
-        btnAbsensiManual = new javax.swing.JButton();
+        btnLaporanHarian = new javax.swing.JButton();
+        btnLaporanKegiatan = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
+        lblJudulLaporan = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
@@ -117,17 +112,17 @@ public class PanelLaporan extends javax.swing.JPanel {
         jLabel1.setForeground(new java.awt.Color(156, 163, 175));
         jLabel1.setText("/");
 
-        btnAbsensiQR.setBackground(new java.awt.Color(248, 250, 247));
-        btnAbsensiQR.setForeground(new java.awt.Color(156, 163, 175));
-        btnAbsensiQR.setText("Laporan Harian");
-        btnAbsensiQR.setBorder(null);
-        btnAbsensiQR.addActionListener(this::btnAbsensiQRActionPerformed);
+        btnLaporanHarian.setBackground(new java.awt.Color(248, 250, 247));
+        btnLaporanHarian.setForeground(new java.awt.Color(156, 163, 175));
+        btnLaporanHarian.setText("Laporan Harian");
+        btnLaporanHarian.setBorder(null);
+        btnLaporanHarian.addActionListener(this::btnLaporanHarianActionPerformed);
 
-        btnAbsensiManual.setBackground(new java.awt.Color(248, 250, 247));
-        btnAbsensiManual.setForeground(new java.awt.Color(156, 163, 175));
-        btnAbsensiManual.setText("Laporan Kegiatan");
-        btnAbsensiManual.setBorder(null);
-        btnAbsensiManual.addActionListener(this::btnAbsensiManualActionPerformed);
+        btnLaporanKegiatan.setBackground(new java.awt.Color(248, 250, 247));
+        btnLaporanKegiatan.setForeground(new java.awt.Color(156, 163, 175));
+        btnLaporanKegiatan.setText("Laporan Kegiatan");
+        btnLaporanKegiatan.setBorder(null);
+        btnLaporanKegiatan.addActionListener(this::btnLaporanKegiatanActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -135,11 +130,11 @@ public class PanelLaporan extends javax.swing.JPanel {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(btnAbsensiQR)
+                .addComponent(btnLaporanHarian)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnAbsensiManual)
+                .addComponent(btnLaporanKegiatan)
                 .addContainerGap(883, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
@@ -147,8 +142,8 @@ public class PanelLaporan extends javax.swing.JPanel {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
-                    .addComponent(btnAbsensiManual, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnAbsensiQR, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(btnLaporanKegiatan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnLaporanHarian, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(0, 3, Short.MAX_VALUE))
         );
 
@@ -165,9 +160,9 @@ public class PanelLaporan extends javax.swing.JPanel {
         jLabel2.setForeground(new java.awt.Color(31, 41, 55));
         jLabel2.setText("Laporan");
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(31, 41, 55));
-        jLabel3.setText("Harian");
+        lblJudulLaporan.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblJudulLaporan.setForeground(new java.awt.Color(31, 41, 55));
+        lblJudulLaporan.setText("Harian");
 
         jLabel4.setForeground(new java.awt.Color(107, 114, 128));
         jLabel4.setText("Rekap data kehadiran santri secara cepat dan akurat.");
@@ -199,7 +194,7 @@ public class PanelLaporan extends javax.swing.JPanel {
                     .addGroup(jPanel4Layout.createSequentialGroup()
                         .addComponent(jLabel2)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addComponent(lblJudulLaporan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 409, Short.MAX_VALUE)
                 .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -211,7 +206,7 @@ public class PanelLaporan extends javax.swing.JPanel {
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
-                    .addComponent(jLabel3)
+                    .addComponent(lblJudulLaporan)
                     .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -306,23 +301,26 @@ public class PanelLaporan extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
 
-    private void btnAbsensiQRActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAbsensiQRActionPerformed
+    private void btnLaporanHarianActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLaporanHarianActionPerformed
         // TODO add your handling code here:
-         tampilPanel("HARIAN");
-        updateNavStyle(btnAbsensiQR);
-    }//GEN-LAST:event_btnAbsensiQRActionPerformed
+        tampilPanel("HARIAN");
+        
+        updateNavStyle(btnLaporanHarian);
+        
+        
+    }//GEN-LAST:event_btnLaporanHarianActionPerformed
 
-    private void btnAbsensiManualActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAbsensiManualActionPerformed
+    private void btnLaporanKegiatanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLaporanKegiatanActionPerformed
         // TODO add your handling code here:
-         tampilPanel("MANUAL");
-        updateNavStyle(btnAbsensiManual);
-    }//GEN-LAST:event_btnAbsensiManualActionPerformed
+        tampilPanel("KEGIATAN");
+        updateNavStyle(btnLaporanKegiatan);
+    }//GEN-LAST:event_btnLaporanKegiatanActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel betrin;
-    private javax.swing.JButton btnAbsensiManual;
-    private javax.swing.JButton btnAbsensiQR;
+    private javax.swing.JButton btnLaporanHarian;
+    private javax.swing.JButton btnLaporanKegiatan;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JComboBox<String> jComboBox1;
@@ -335,7 +333,6 @@ public class PanelLaporan extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel22;
     private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel24;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
@@ -346,6 +343,7 @@ public class PanelLaporan extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
+    private javax.swing.JLabel lblJudulLaporan;
     private javax.swing.JPanel pChild;
     private javax.swing.ButtonGroup switchabsensiGroup;
     // End of variables declaration//GEN-END:variables
