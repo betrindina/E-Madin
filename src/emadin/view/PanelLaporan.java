@@ -18,17 +18,17 @@ public class PanelLaporan extends javax.swing.JPanel {
         // Layout untuk panel anak
          pChild.setLayout(new CardLayout());
 
-        // Memanggil panel QR
-        PanelAbsensiQR panelQR = new PanelAbsensiQR();
+        // Memanggil panel Laporan Harian
+        PanelLaporanHarian panelHarian= new PanelLaporanHarian();
          // Memanggil panel Absensi Manual
     PanelAbsensiManual panelManual = new PanelAbsensiManual();
 
-        // Menampilkan panel QR dan manual
-        pChild.add(panelQR, "QR");
+        // Menampilkan panel Harian dan Kegiatan
+        pChild.add(panelHarian, "HARIAN");
         pChild.add(panelManual, "MANUAL");
         
-        // Menampilkan panel QR pertama kali
-    tampilPanel("QR");
+        // Menampilkan panel Laporan harian pertama kali
+    tampilPanel("HARIAN");
     updateNavStyle(btnAbsensiQR);
 
         // Refresh panel
@@ -103,6 +103,8 @@ public class PanelLaporan extends javax.swing.JPanel {
         jComboBox2 = new javax.swing.JComboBox<>();
         pChild = new javax.swing.JPanel();
 
+        setMinimumSize(new java.awt.Dimension(1060, 648));
+        setPreferredSize(new java.awt.Dimension(1060, 648));
         setLayout(new java.awt.BorderLayout());
 
         jPanel1.setBackground(new java.awt.Color(248, 250, 247));
@@ -224,8 +226,8 @@ public class PanelLaporan extends javax.swing.JPanel {
 
         jPanel5.setBackground(new java.awt.Color(248, 250, 247));
         jPanel5.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 48, 8, 48));
-        jPanel5.setMinimumSize(new java.awt.Dimension(1134, 66));
-        jPanel5.setPreferredSize(new java.awt.Dimension(1134, 66));
+        jPanel5.setMinimumSize(new java.awt.Dimension(1060, 66));
+        jPanel5.setPreferredSize(new java.awt.Dimension(1060, 66));
         jPanel5.setLayout(new java.awt.GridLayout(1, 4, 15, 0));
 
         jPanel10.setLayout(new java.awt.BorderLayout());
@@ -278,6 +280,8 @@ public class PanelLaporan extends javax.swing.JPanel {
 
         betrin.add(jPanel5, java.awt.BorderLayout.PAGE_START);
 
+        pChild.setPreferredSize(new java.awt.Dimension(1060, 457));
+
         javax.swing.GroupLayout pChildLayout = new javax.swing.GroupLayout(pChild);
         pChild.setLayout(pChildLayout);
         pChildLayout.setHorizontalGroup(
@@ -304,7 +308,7 @@ public class PanelLaporan extends javax.swing.JPanel {
 
     private void btnAbsensiQRActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAbsensiQRActionPerformed
         // TODO add your handling code here:
-         tampilPanel("QR");
+         tampilPanel("HARIAN");
         updateNavStyle(btnAbsensiQR);
     }//GEN-LAST:event_btnAbsensiQRActionPerformed
 

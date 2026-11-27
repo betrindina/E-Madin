@@ -24,6 +24,7 @@ PanelDataGuru dataguru = new PanelDataGuru();
 PanelDataKelas dataKelas = new PanelDataKelas();
 PanelJadwalKegiatan jadwalKegiatan = new PanelJadwalKegiatan();
 PanelManajemenPengguna pengguna = new PanelManajemenPengguna();
+PanelLaporan laporan = new PanelLaporan();
 
 // Memasukkan panel ke pContent
 pContent.add(dashboard, "dashboard");
@@ -33,6 +34,7 @@ pContent.add(dataguru, "dataguru");
 pContent.add(dataKelas, "kelas");
 pContent.add(jadwalKegiatan,"jadwalKegiatan");
 pContent.add(pengguna, "pengguna");
+pContent.add(laporan, "laporan");
 // Tampilan awal
 tampilPanel("dashboard");
     }
@@ -193,6 +195,7 @@ tampilPanel("dashboard");
         btnLaporan.setIconTextGap(15);
         btnLaporan.setPreferredSize(new java.awt.Dimension(188, 34));
         btnLaporan.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Laporan On.png"))); // NOI18N
+        btnLaporan.addActionListener(this::btnLaporanActionPerformed);
 
         jPanel4.setBackground(new java.awt.Color(1, 87, 51));
         jPanel4.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 0, 0, 0, new java.awt.Color(255, 255, 255)));
@@ -477,6 +480,11 @@ tampilPanel("dashboard");
         // TODO add your handling code here:
         tampilPanel("pengguna");
     }//GEN-LAST:event_btnManajemenPenggunaActionPerformed
+
+    private void btnLaporanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLaporanActionPerformed
+        // TODO add your handling code here:
+        tampilPanel("laporan");
+    }//GEN-LAST:event_btnLaporanActionPerformed
 
     /**
      * @param args the command line arguments
