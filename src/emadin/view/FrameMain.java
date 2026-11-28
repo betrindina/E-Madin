@@ -25,6 +25,7 @@ PanelDataKelas dataKelas = new PanelDataKelas();
 PanelJadwalKegiatan jadwalKegiatan = new PanelJadwalKegiatan();
 PanelManajemenPengguna pengguna = new PanelManajemenPengguna();
 PanelLaporan laporan = new PanelLaporan();
+PanelPengaturan pengaturan = new PanelPengaturan();
 
 // Memasukkan panel ke pContent
 pContent.add(dashboard, "dashboard");
@@ -35,6 +36,7 @@ pContent.add(dataKelas, "kelas");
 pContent.add(jadwalKegiatan,"jadwalKegiatan");
 pContent.add(pengguna, "pengguna");
 pContent.add(laporan, "laporan");
+pContent.add(pengaturan,"pengaturan");
 // Tampilan awal
 tampilPanel("dashboard");
     }
