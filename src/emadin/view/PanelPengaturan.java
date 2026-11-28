@@ -19,56 +19,65 @@ public class PanelPengaturan extends javax.swing.JPanel {
     /**
      * Creates new form PanelPengaturan
      */
-   private void aturTombolAktif(JButton tombolAktif) {
+    private void aturTombolAktif(JButton tombolAktif) {
 
-    Color hijau = Color.decode("#015733");
-    Color putih = Color.decode("#FFFFFF");
-    Color border = Color.decode("#E5E7EB");
-    Color text = Color.decode("#1F2937");
+        Color hijau = Color.decode("#015733");
+        Color putih = Color.decode("#FFFFFF");
+        Color border = Color.decode("#E5E7EB");
+        Color text = Color.decode("#1F2937");
 
-    JButton[] tombol = {
-        btnProfilMadrasah,
-        btnPengaturanJam
-    };
+        JButton[] tombol = {
+            btnProfilMadrasah,
+            btnPengaturanJam
+        };
 
-    for (JButton btn : tombol) {
+        for (JButton btn : tombol) {
 
-        boolean aktif = (btn == tombolAktif);
+            boolean aktif = (btn == tombolAktif);
 
-        btn.setBackground(aktif ? hijau : putih);
-        btn.setForeground(aktif ? putih : text);
+            btn.setBackground(aktif ? hijau : putih);
+            btn.setForeground(aktif ? putih : text);
 
-        btn.setFont(btn.getFont().deriveFont(
-            aktif ? Font.BOLD : Font.PLAIN
-        ));
+            btn.setFont(btn.getFont().deriveFont(
+                    aktif ? Font.BOLD : Font.PLAIN
+            ));
 
-        btn.setBorder(
-            BorderFactory.createEmptyBorder(8, 15, 8, 15)
-        );
+            btn.setBorder(
+                    BorderFactory.createEmptyBorder(8, 15, 8, 15)
+            );
 
-        btn.putClientProperty("JButton.buttonType", "roundRect");
-        btn.putClientProperty("JComponent.roundRect", true);
+            btn.putClientProperty("JButton.buttonType", "roundRect");
+            btn.putClientProperty("JComponent.roundRect", true);
 
-        btn.putClientProperty(
-            "JButton.arc", 15
-        );
+            btn.putClientProperty(
+                    "JButton.arc", 15
+            );
 
-        btn.putClientProperty(
-            "JButton.borderColor",
-            aktif ? hijau : border
-        );
+            btn.putClientProperty(
+                    "JButton.borderColor",
+                    aktif ? hijau : border
+            );
 
-        btn.setFocusPainted(false);
+            btn.setFocusPainted(false);
+        }
     }
-}
+
     public PanelPengaturan() {
         initComponents();
-        
+
+        PanelProfilMadrasah panel = new PanelProfilMadrasah();
+
+        pChild.removeAll();
+        pChild.setLayout(new java.awt.BorderLayout());
+        pChild.add(panel, java.awt.BorderLayout.CENTER);
+
+        pChild.revalidate();
+        pChild.repaint();
+
         aturTombolAktif(btnProfilMadrasah);
-        
-       
+
     }
-    
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -175,11 +184,29 @@ public class PanelPengaturan extends javax.swing.JPanel {
 
     private void btnProfilMadrasahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProfilMadrasahActionPerformed
         // TODO add your handling code here:
+        PanelProfilMadrasah panel = new PanelProfilMadrasah();
+
+        pChild.removeAll();
+        pChild.setLayout(new java.awt.BorderLayout());
+        pChild.add(panel, java.awt.BorderLayout.CENTER);
+
+        pChild.revalidate();
+        pChild.repaint();
+
         aturTombolAktif(btnProfilMadrasah);
     }//GEN-LAST:event_btnProfilMadrasahActionPerformed
 
     private void btnPengaturanJamActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPengaturanJamActionPerformed
         // TODO add your handling code here:
+        PanelPengaturanJam panel = new PanelPengaturanJam();
+
+        pChild.removeAll();
+        pChild.setLayout(new java.awt.BorderLayout());
+        pChild.add(panel, java.awt.BorderLayout.CENTER);
+
+        pChild.revalidate();
+        pChild.repaint();
+
         aturTombolAktif(btnPengaturanJam);
     }//GEN-LAST:event_btnPengaturanJamActionPerformed
 
