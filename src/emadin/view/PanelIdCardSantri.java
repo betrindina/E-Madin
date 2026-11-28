@@ -113,6 +113,41 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
         jLabel21 = new javax.swing.JLabel();
         jLabel27 = new javax.swing.JLabel();
         jPanel19 = new javax.swing.JPanel();
+        jPanel20 = new javax.swing.JPanel();
+        idCardDepan = new javax.swing.JPanel();
+        jPanel24 = new javax.swing.JPanel();
+        jPanel23 = new javax.swing.JPanel();
+        jLabel3 = new javax.swing.JLabel();
+        jPanel25 = new javax.swing.JPanel();
+        jLabel8 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        jPanel29 = new javax.swing.JPanel();
+        jPanel31 = new javax.swing.JPanel();
+        jLabel14 = new javax.swing.JLabel();
+        jPanel21 = new javax.swing.JPanel();
+        jLabel13 = new javax.swing.JLabel();
+        jLabel17 = new javax.swing.JLabel();
+        jLabel30 = new javax.swing.JLabel();
+        jLabel31 = new javax.swing.JLabel();
+        jLabel32 = new javax.swing.JLabel();
+        jLabel34 = new javax.swing.JLabel();
+        jPanel22 = new javax.swing.JPanel();
+        idCardBelakang = new javax.swing.JPanel();
+        jPanel27 = new javax.swing.JPanel();
+        jLabel9 = new javax.swing.JLabel();
+        jPanel28 = new javax.swing.JPanel();
+        jLabel10 = new javax.swing.JLabel();
+        jLabel12 = new javax.swing.JLabel();
+        jPanel30 = new javax.swing.JPanel();
+        jPanel32 = new javax.swing.JPanel();
+        jLabel15 = new javax.swing.JLabel();
+        jPanel26 = new javax.swing.JPanel();
+        jLabel16 = new javax.swing.JLabel();
+        jLabel18 = new javax.swing.JLabel();
+        jLabel19 = new javax.swing.JLabel();
+        jLabel20 = new javax.swing.JLabel();
+        jLabel28 = new javax.swing.JLabel();
+        jLabel29 = new javax.swing.JLabel();
         jPanel12 = new javax.swing.JPanel();
         jPanel13 = new javax.swing.JPanel();
         jLabel22 = new javax.swing.JLabel();
@@ -280,13 +315,13 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
         jPanel11.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 15, 1, 15));
         jPanel11.setPreferredSize(new java.awt.Dimension(396, 50));
 
-        jLabel21.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        jLabel21.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
         jLabel21.setForeground(new java.awt.Color(31, 41, 55));
-        jLabel21.setText("Ringkasan Jam");
+        jLabel21.setText("Pratinjau ID Card");
 
         jLabel27.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
         jLabel27.setForeground(new java.awt.Color(107, 114, 128));
-        jLabel27.setText("Tinjau kembali pengaturan sebelum menyimpan perubahan.");
+        jLabel27.setText("Tampilan depan dan belakang");
 
         javax.swing.GroupLayout jPanel11Layout = new javax.swing.GroupLayout(jPanel11);
         jPanel11.setLayout(jPanel11Layout);
@@ -296,7 +331,7 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
                 .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel21, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel27))
-                .addGap(0, 57, Short.MAX_VALUE))
+                .addGap(0, 210, Short.MAX_VALUE))
         );
         jPanel11Layout.setVerticalGroup(
             jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -311,7 +346,236 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
 
         jPanel19.setBackground(new java.awt.Color(255, 255, 255));
         jPanel19.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        jPanel19.setLayout(new java.awt.GridLayout(4, 1, 0, 5));
+        jPanel19.setLayout(new java.awt.BorderLayout());
+
+        jPanel20.setBackground(new java.awt.Color(231, 242, 233));
+        jPanel20.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        jPanel20.setLayout(new java.awt.GridLayout(2, 1, 0, 8));
+
+        idCardDepan.setBackground(new java.awt.Color(255, 255, 255));
+        idCardDepan.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 54, 32)));
+        idCardDepan.setLayout(new java.awt.BorderLayout());
+
+        jPanel24.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel24.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        jPanel24.setLayout(new java.awt.BorderLayout(0, 2));
+
+        jPanel23.setBackground(new java.awt.Color(0, 54, 32));
+        jPanel23.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 8, 1, 8));
+        jPanel23.setPreferredSize(new java.awt.Dimension(350, 35));
+        jPanel23.setLayout(new java.awt.BorderLayout(5, 0));
+
+        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/E-Madin Logo Id Card.png"))); // NOI18N
+        jPanel23.add(jLabel3, java.awt.BorderLayout.LINE_START);
+
+        jPanel25.setBackground(new java.awt.Color(0, 54, 32));
+        jPanel25.setLayout(new java.awt.GridLayout(2, 1));
+
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel8.setText("E-MADIN");
+        jPanel25.add(jLabel8);
+
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
+        jLabel7.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel7.setText("Madrasah Roudlotuth Tholibath");
+        jPanel25.add(jLabel7);
+
+        jPanel23.add(jPanel25, java.awt.BorderLayout.CENTER);
+
+        jPanel24.add(jPanel23, java.awt.BorderLayout.PAGE_START);
+
+        jPanel29.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel29.setLayout(new java.awt.BorderLayout());
+
+        jPanel31.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel31.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        jPanel31.setPreferredSize(new java.awt.Dimension(100, 80));
+        jPanel31.setLayout(new java.awt.BorderLayout());
+
+        jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Foto santri.png"))); // NOI18N
+        jPanel31.add(jLabel14, java.awt.BorderLayout.CENTER);
+
+        jPanel29.add(jPanel31, java.awt.BorderLayout.LINE_START);
+
+        jPanel21.setBackground(new java.awt.Color(255, 255, 255));
+
+        jLabel13.setFont(new java.awt.Font("Segoe UI", 1, 10)); // NOI18N
+        jLabel13.setForeground(new java.awt.Color(1, 87, 51));
+        jLabel13.setText("KARTU TANDA SANTRI");
+
+        jLabel17.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel17.setForeground(new java.awt.Color(31, 41, 55));
+        jLabel17.setText("Betrin Dina");
+
+        jLabel30.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
+        jLabel30.setText("NIS 2026005 • Kelas Shifir Awal A");
+
+        jLabel31.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
+        jLabel31.setText("Tempat Tanggal Lahir: Nganjuk, 06 Desember 2007");
+
+        jLabel32.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
+        jLabel32.setText("NIS 2026005 • Kelas Shifir Awal A");
+
+        jLabel34.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
+        jLabel34.setText("NIS 2026005 • Kelas Shifir Awal A");
+
+        javax.swing.GroupLayout jPanel21Layout = new javax.swing.GroupLayout(jPanel21);
+        jPanel21.setLayout(jPanel21Layout);
+        jPanel21Layout.setHorizontalGroup(
+            jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel21Layout.createSequentialGroup()
+                .addGroup(jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel17)
+                    .addComponent(jLabel13)
+                    .addComponent(jLabel30)
+                    .addComponent(jLabel31)
+                    .addComponent(jLabel32)
+                    .addComponent(jLabel34))
+                .addGap(0, 20, Short.MAX_VALUE))
+        );
+        jPanel21Layout.setVerticalGroup(
+            jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel21Layout.createSequentialGroup()
+                .addComponent(jLabel13)
+                .addGap(2, 2, 2)
+                .addComponent(jLabel17)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel30, javax.swing.GroupLayout.PREFERRED_SIZE, 14, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel31, javax.swing.GroupLayout.PREFERRED_SIZE, 14, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel32, javax.swing.GroupLayout.PREFERRED_SIZE, 14, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel34, javax.swing.GroupLayout.PREFERRED_SIZE, 14, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+
+        jPanel29.add(jPanel21, java.awt.BorderLayout.CENTER);
+
+        jPanel24.add(jPanel29, java.awt.BorderLayout.CENTER);
+
+        idCardDepan.add(jPanel24, java.awt.BorderLayout.CENTER);
+
+        jPanel20.add(idCardDepan);
+
+        jPanel22.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel22.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 54, 32)));
+        jPanel22.setLayout(new java.awt.BorderLayout());
+
+        idCardBelakang.setBackground(new java.awt.Color(255, 255, 255));
+        idCardBelakang.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        idCardBelakang.setLayout(new java.awt.BorderLayout(0, 2));
+
+        jPanel27.setBackground(new java.awt.Color(0, 54, 32));
+        jPanel27.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 8, 1, 8));
+        jPanel27.setPreferredSize(new java.awt.Dimension(350, 35));
+        jPanel27.setLayout(new java.awt.BorderLayout(5, 0));
+
+        jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/E-Madin Logo Id Card.png"))); // NOI18N
+        jPanel27.add(jLabel9, java.awt.BorderLayout.LINE_START);
+
+        jPanel28.setBackground(new java.awt.Color(0, 54, 32));
+        jPanel28.setLayout(new java.awt.GridLayout(2, 1));
+
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel10.setText("E-MADIN");
+        jPanel28.add(jLabel10);
+
+        jLabel12.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
+        jLabel12.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel12.setText("Madrasah Roudlotuth Tholibath");
+        jPanel28.add(jLabel12);
+
+        jPanel27.add(jPanel28, java.awt.BorderLayout.CENTER);
+
+        idCardBelakang.add(jPanel27, java.awt.BorderLayout.PAGE_START);
+
+        jPanel30.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel30.setLayout(new java.awt.BorderLayout());
+
+        jPanel32.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel32.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        jPanel32.setPreferredSize(new java.awt.Dimension(100, 80));
+        jPanel32.setLayout(new java.awt.BorderLayout());
+
+        jLabel15.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/QR Code.png"))); // NOI18N
+        jPanel32.add(jLabel15, java.awt.BorderLayout.CENTER);
+
+        jPanel30.add(jPanel32, java.awt.BorderLayout.LINE_START);
+
+        jPanel26.setBackground(new java.awt.Color(255, 255, 255));
+
+        jLabel16.setFont(new java.awt.Font("Segoe UI", 1, 8)); // NOI18N
+        jLabel16.setForeground(new java.awt.Color(1, 87, 51));
+        jLabel16.setText("Janji Santri");
+
+        jLabel18.setFont(new java.awt.Font("Segoe UI", 0, 8)); // NOI18N
+        jLabel18.setForeground(new java.awt.Color(31, 41, 55));
+        jLabel18.setText("1.Bertaqwa Kepada allah SWT dan rasulnya");
+
+        jLabel19.setFont(new java.awt.Font("Segoe UI", 0, 8)); // NOI18N
+        jLabel19.setForeground(new java.awt.Color(31, 41, 55));
+        jLabel19.setText("2.patuh dan taat pada agama,Kyai, Kepala Madrasah , & Guru");
+
+        jLabel20.setFont(new java.awt.Font("Segoe UI", 0, 8)); // NOI18N
+        jLabel20.setForeground(new java.awt.Color(31, 41, 55));
+        jLabel20.setText("3.Menjaga Nama Baik Madrasah Dan Pondok Pesantren");
+
+        jLabel28.setFont(new java.awt.Font("Segoe UI", 0, 8)); // NOI18N
+        jLabel28.setForeground(new java.awt.Color(31, 41, 55));
+        jLabel28.setText("4.Disiplin terhadap Peraturan Dan Tata Tertib Sekolah");
+
+        jLabel29.setFont(new java.awt.Font("Segoe UI", 0, 8)); // NOI18N
+        jLabel29.setForeground(new java.awt.Color(31, 41, 55));
+        jLabel29.setText("5.Bertaqwa , Berilmu,Bersabar,Beramal.");
+
+        javax.swing.GroupLayout jPanel26Layout = new javax.swing.GroupLayout(jPanel26);
+        jPanel26.setLayout(jPanel26Layout);
+        jPanel26Layout.setHorizontalGroup(
+            jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel26Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel16)
+                    .addComponent(jLabel18)
+                    .addComponent(jLabel19)
+                    .addComponent(jLabel20)
+                    .addComponent(jLabel28)
+                    .addComponent(jLabel29))
+                .addContainerGap(16, Short.MAX_VALUE))
+        );
+        jPanel26Layout.setVerticalGroup(
+            jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel26Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel16)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel19)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel20)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel28)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel29)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jPanel30.add(jPanel26, java.awt.BorderLayout.CENTER);
+
+        idCardBelakang.add(jPanel30, java.awt.BorderLayout.CENTER);
+
+        jPanel22.add(idCardBelakang, java.awt.BorderLayout.CENTER);
+
+        jPanel20.add(jPanel22);
+
+        jPanel19.add(jPanel20, java.awt.BorderLayout.CENTER);
+
         jPanel10.add(jPanel19, java.awt.BorderLayout.CENTER);
 
         jPanel8.add(jPanel10, java.awt.BorderLayout.LINE_END);
@@ -323,7 +587,7 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
         jPanel13.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 15, 1, 15));
         jPanel13.setPreferredSize(new java.awt.Dimension(601, 60));
 
-        jLabel22.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        jLabel22.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
         jLabel22.setForeground(new java.awt.Color(31, 41, 55));
         jLabel22.setText("Pilih Santri");
 
@@ -498,13 +762,25 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel idCardBelakang;
+    private javax.swing.JPanel idCardDepan;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel16;
+    private javax.swing.JLabel jLabel17;
+    private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
     private javax.swing.JLabel jLabel23;
@@ -512,10 +788,20 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel25;
     private javax.swing.JLabel jLabel26;
     private javax.swing.JLabel jLabel27;
+    private javax.swing.JLabel jLabel28;
+    private javax.swing.JLabel jLabel29;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel30;
+    private javax.swing.JLabel jLabel31;
+    private javax.swing.JLabel jLabel32;
     private javax.swing.JLabel jLabel33;
+    private javax.swing.JLabel jLabel34;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel11;
@@ -528,7 +814,20 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel18;
     private javax.swing.JPanel jPanel19;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel20;
+    private javax.swing.JPanel jPanel21;
+    private javax.swing.JPanel jPanel22;
+    private javax.swing.JPanel jPanel23;
+    private javax.swing.JPanel jPanel24;
+    private javax.swing.JPanel jPanel25;
+    private javax.swing.JPanel jPanel26;
+    private javax.swing.JPanel jPanel27;
+    private javax.swing.JPanel jPanel28;
+    private javax.swing.JPanel jPanel29;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel30;
+    private javax.swing.JPanel jPanel31;
+    private javax.swing.JPanel jPanel32;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
