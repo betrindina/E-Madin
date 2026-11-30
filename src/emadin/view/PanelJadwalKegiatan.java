@@ -130,7 +130,7 @@ public class PanelJadwalKegiatan extends javax.swing.JPanel {
         jPanel1.add(jPanel2, java.awt.BorderLayout.PAGE_START);
 
         jPanel3.setBackground(new java.awt.Color(248, 250, 247));
-        jPanel3.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 10, 50, 10));
+        jPanel3.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 48, 50, 48));
         jPanel3.setLayout(new java.awt.BorderLayout(8, 0));
 
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
@@ -218,7 +218,7 @@ public class PanelJadwalKegiatan extends javax.swing.JPanel {
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jLabel22, javax.swing.GroupLayout.DEFAULT_SIZE, 160, Short.MAX_VALUE)
                     .addComponent(jLabel21, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(0, 442, Short.MAX_VALUE))
+                .addGap(0, 366, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -244,7 +244,7 @@ public class PanelJadwalKegiatan extends javax.swing.JPanel {
         jPanel10.setLayout(jPanel10Layout);
         jPanel10Layout.setHorizontalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel23, javax.swing.GroupLayout.DEFAULT_SIZE, 602, Short.MAX_VALUE)
+            .addComponent(jLabel23, javax.swing.GroupLayout.DEFAULT_SIZE, 526, Short.MAX_VALUE)
         );
         jPanel10Layout.setVerticalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -256,7 +256,6 @@ public class PanelJadwalKegiatan extends javax.swing.JPanel {
 
         jPanel9.add(jPanel10, java.awt.BorderLayout.PAGE_END);
 
-        jTable1.setBackground(new java.awt.Color(255, 255, 255));
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},

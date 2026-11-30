@@ -32,6 +32,7 @@ public class PopUpTambahSantri extends javax.swing.JDialog {
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         jPanel5 = new javax.swing.JPanel();
@@ -66,7 +67,7 @@ public class PopUpTambahSantri extends javax.swing.JDialog {
         jPanel23 = new javax.swing.JPanel();
         jPanel24 = new javax.swing.JPanel();
         jLabel9 = new javax.swing.JLabel();
-        jDateChooser3 = new com.toedter.calendar.JDateChooser();
+        jTextField1 = new javax.swing.JTextField();
         jPanel25 = new javax.swing.JPanel();
         jPanel26 = new javax.swing.JPanel();
         jPanel27 = new javax.swing.JPanel();
@@ -108,6 +109,9 @@ public class PopUpTambahSantri extends javax.swing.JDialog {
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/JudulTambah Santri.png"))); // NOI18N
         jPanel2.add(jLabel1, java.awt.BorderLayout.LINE_START);
+
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/x.png"))); // NOI18N
+        jPanel2.add(jLabel4, java.awt.BorderLayout.LINE_END);
 
         jPanel1.add(jPanel2, java.awt.BorderLayout.PAGE_START);
 
@@ -275,12 +279,14 @@ public class PopUpTambahSantri extends javax.swing.JDialog {
         jPanel24.setLayout(new java.awt.BorderLayout());
 
         jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        jLabel9.setText("Tanggal Lahir ");
+        jLabel9.setText("Tempat Lahir");
         jLabel9.setMaximumSize(new java.awt.Dimension(31, 23));
         jLabel9.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel9.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel24.add(jLabel9, java.awt.BorderLayout.PAGE_START);
-        jPanel24.add(jDateChooser3, java.awt.BorderLayout.CENTER);
+
+        jTextField1.setText("jTextField1");
+        jPanel24.add(jTextField1, java.awt.BorderLayout.CENTER);
 
         jPanel22.add(jPanel24, java.awt.BorderLayout.CENTER);
 
@@ -479,7 +485,6 @@ public class PopUpTambahSantri extends javax.swing.JDialog {
     private javax.swing.JButton jButton3;
     private com.toedter.calendar.JDateChooser jDateChooser1;
     private com.toedter.calendar.JDateChooser jDateChooser2;
-    private com.toedter.calendar.JDateChooser jDateChooser3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -490,6 +495,7 @@ public class PopUpTambahSantri extends javax.swing.JDialog {
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
@@ -530,6 +536,7 @@ public class PopUpTambahSantri extends javax.swing.JDialog {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
+    private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField10;
     private javax.swing.JTextField jTextField11;
     private javax.swing.JTextField jTextField12;
