@@ -26,6 +26,7 @@ PanelJadwalKegiatan jadwalKegiatan = new PanelJadwalKegiatan();
 PanelManajemenPengguna pengguna = new PanelManajemenPengguna();
 PanelLaporan laporan = new PanelLaporan();
 PanelPengaturan pengaturan = new PanelPengaturan();
+PanelIdCardSantri idcard = new PanelIdCardSantri();
 
 // Memasukkan panel ke pContent
 pContent.add(dashboard, "dashboard");
@@ -37,6 +38,7 @@ pContent.add(jadwalKegiatan,"jadwalKegiatan");
 pContent.add(pengguna, "pengguna");
 pContent.add(laporan, "laporan");
 pContent.add(pengaturan,"pengaturan");
+pContent.add(idcard,"idcard");
 // Tampilan awal
 tampilPanel("dashboard");
     }
@@ -159,6 +161,7 @@ tampilPanel("dashboard");
         btnIdCard.setIconTextGap(15);
         btnIdCard.setPreferredSize(new java.awt.Dimension(188, 34));
         btnIdCard.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon ID CARD On.png"))); // NOI18N
+        btnIdCard.addActionListener(this::btnIdCardActionPerformed);
 
         btnJadwalKegiatan.setBackground(new java.awt.Color(1, 87, 51));
         ButtonSidebarGroup.add(btnJadwalKegiatan);
@@ -490,6 +493,11 @@ private void btnManajemenPenggunaActionPerformed(java.awt.event.ActionEvent evt)
         // TODO add your handling code here:
         tampilPanel("laporan");
     }//GEN-LAST:event_btnLaporanActionPerformed
+
+    private void btnIdCardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIdCardActionPerformed
+        // TODO add your handling code here:
+        tampilPanel("idcard");
+    }//GEN-LAST:event_btnIdCardActionPerformed
 
     /**
      * @param args the command line arguments
