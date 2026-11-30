@@ -32,6 +32,7 @@ public class PopUpTambahSantri extends javax.swing.JDialog {
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         jPanel5 = new javax.swing.JPanel();
@@ -108,6 +109,9 @@ public class PopUpTambahSantri extends javax.swing.JDialog {
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/JudulTambah Santri.png"))); // NOI18N
         jPanel2.add(jLabel1, java.awt.BorderLayout.LINE_START);
+
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/x.png"))); // NOI18N
+        jPanel2.add(jLabel4, java.awt.BorderLayout.LINE_END);
 
         jPanel1.add(jPanel2, java.awt.BorderLayout.PAGE_START);
 
@@ -491,6 +495,7 @@ public class PopUpTambahSantri extends javax.swing.JDialog {
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
