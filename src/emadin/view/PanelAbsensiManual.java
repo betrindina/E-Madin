@@ -177,7 +177,7 @@ public class PanelAbsensiManual extends javax.swing.JPanel {
         jLabel22.setPreferredSize(new java.awt.Dimension(13, 16));
         jPanel22.add(jLabel22, java.awt.BorderLayout.LINE_START);
 
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Semua Kelas", "S I", "S II", "S III", "Q 1", "Q II", "Q III" }));
         jPanel22.add(jComboBox2, java.awt.BorderLayout.CENTER);
 
         jLabel23.setBackground(new java.awt.Color(255, 255, 255));
@@ -191,7 +191,7 @@ public class PanelAbsensiManual extends javax.swing.JPanel {
         jPanel23.setPreferredSize(new java.awt.Dimension(155, 37));
         jPanel23.setLayout(new java.awt.BorderLayout());
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Semua Status", "Sakit", "Izin", "Alva" }));
         jPanel23.add(jComboBox1, java.awt.BorderLayout.CENTER);
 
         jPanel20.add(jPanel23, java.awt.BorderLayout.LINE_END);
