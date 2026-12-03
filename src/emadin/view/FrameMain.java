@@ -4,9 +4,10 @@ import javax.swing.UIManager;
 import javax.swing.*;
 import com.formdev.flatlaf.FlatLightLaf;
 import java.awt.CardLayout;
+import java.awt.Color;
 
 public class FrameMain extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrameMain.class.getName());
 
     /**
@@ -14,37 +15,108 @@ public class FrameMain extends javax.swing.JFrame {
      */
     public FrameMain() {
         initComponents();
+//        setActiveMenu(btnDashboard);
         pContent.setLayout(new java.awt.CardLayout());
-         
+// Mengatur warna tombol sidebar
+aturWarnaSidebar();
+
+// Menampilkan panel dengan layout CardLayout
+pContent.setLayout(new java.awt.CardLayout());
         // Membuat panel
-PanelDashboard dashboard = new PanelDashboard();
-PanelDataSantri dataSantri = new PanelDataSantri();
-PanelAbsensiSantri absensiSantri = new PanelAbsensiSantri();
-PanelDataGuru dataguru = new PanelDataGuru();
-PanelDataKelas dataKelas = new PanelDataKelas();
-PanelJadwalKegiatan jadwalKegiatan = new PanelJadwalKegiatan();
-PanelManajemenPengguna pengguna = new PanelManajemenPengguna();
-PanelLaporan laporan = new PanelLaporan();
-PanelPengaturan pengaturan = new PanelPengaturan();
-PanelIdCardSantri idcard = new PanelIdCardSantri();
+        PanelDashboard dashboard = new PanelDashboard();
+        PanelDataSantri dataSantri = new PanelDataSantri();
+        PanelAbsensiSantri absensiSantri = new PanelAbsensiSantri();
+        PanelDataGuru dataguru = new PanelDataGuru();
+        PanelDataKelas dataKelas = new PanelDataKelas();
+        PanelJadwalKegiatan jadwalKegiatan = new PanelJadwalKegiatan();
+        PanelManajemenPengguna pengguna = new PanelManajemenPengguna();
+        PanelLaporan laporan = new PanelLaporan();
+        PanelPengaturan pengaturan = new PanelPengaturan();
+        PanelIdCardSantri idcard = new PanelIdCardSantri();
 
 // Memasukkan panel ke pContent
-pContent.add(dashboard, "dashboard");
-pContent.add(dataSantri, "santri");
-pContent.add(absensiSantri, "absensiSantri");
-pContent.add(dataguru, "dataguru");
-pContent.add(dataKelas, "kelas");
-pContent.add(jadwalKegiatan,"jadwalKegiatan");
-pContent.add(pengguna, "pengguna");
-pContent.add(laporan, "laporan");
-pContent.add(pengaturan,"pengaturan");
-pContent.add(idcard,"idcard");
+        pContent.add(dashboard, "dashboard");
+        pContent.add(dataSantri, "santri");
+        pContent.add(absensiSantri, "absensiSantri");
+        pContent.add(dataguru, "dataguru");
+        pContent.add(dataKelas, "kelas");
+        pContent.add(jadwalKegiatan, "jadwalKegiatan");
+        pContent.add(pengguna, "pengguna");
+        pContent.add(laporan, "laporan");
+        pContent.add(pengaturan, "pengaturan");
+        pContent.add(idcard, "idcard");
 // Tampilan awal
-tampilPanel("dashboard");
+        tampilPanel("dashboard");
+    }
+  private void aturWarnaSidebar() {
+
+    Color warnaNormal = new Color(1, 87, 51);
+    Color warnaHover = new Color(46, 125, 50);
+    Color warnaSelected = new Color(255,255,255);
+
+    Color teksNormal = new Color(255,255,255);
+    Color teksSelected = new Color(1, 87, 51);
+
+
+    JToggleButton[] tombolSidebar = {
+        btnDashboard,
+        btnDataSantri,
+        btnDataKelas,
+        btnDataGuru,
+        btnIdCard,
+        btnJadwalKegiatan,
+        btnAbsensiSantri,
+        btnLaporan,
+        btnManajemenPengguna,
+        btnPengaturan
+    };
+
+    for (JToggleButton tombol : tombolSidebar) {
+
+        // Warna normal
+        tombol.setBackground(warnaNormal);
+        tombol.setForeground(teksNormal);
+        tombol.setOpaque(true);
+        tombol.setContentAreaFilled(true);
+
+        // Matikan rollover bawaan agar tidak bertabrakan
+        // dengan pengaturan warna hover manual
+        tombol.setRolloverEnabled(false);
+
+        // Warna saat tombol dipilih
+        tombol.addItemListener(e -> {
+            if (tombol.isSelected()) {
+                tombol.setBackground(warnaSelected);
+                tombol.setForeground(teksSelected);
+            } else {
+                tombol.setBackground(warnaNormal);
+                tombol.setForeground(teksNormal);
+            }
+        });
+
+        // Hover hijau muda tetap dipertahankan
+        tombol.addMouseListener(new java.awt.event.MouseAdapter() {
+
+            @Override
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                if (!tombol.isSelected()) {
+                    tombol.setBackground(warnaHover);
+                }
+            }
+
+            @Override
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                if (!tombol.isSelected()) {
+                    tombol.setBackground(warnaNormal);
+                }
+            }
+        });
     }
 
-    
-    
+    // Tombol Dashboard aktif saat aplikasi pertama dibuka
+    btnDashboard.setSelected(true);
+}
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -52,13 +124,14 @@ tampilPanel("dashboard");
      */
     private void tampilPanel(String namaPanel) {
 
-    CardLayout cl = (CardLayout) pContent.getLayout();
+        CardLayout cl = (CardLayout) pContent.getLayout();
 
-    cl.show(pContent, namaPanel);
+        cl.show(pContent, namaPanel);
 
-    pContent.revalidate();
-    pContent.repaint();
-}
+        pContent.revalidate();
+        pContent.repaint();
+    }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -221,6 +294,7 @@ tampilPanel("dashboard");
         jPanel8.setMinimumSize(new java.awt.Dimension(230, 518));
 
         btnDashboard.setBackground(new java.awt.Color(1, 87, 51));
+        ButtonSidebarGroup.add(btnDashboard);
         btnDashboard.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnDashboard.setForeground(new java.awt.Color(255, 255, 255));
         btnDashboard.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Dashboard.png"))); // NOI18N
@@ -234,6 +308,7 @@ tampilPanel("dashboard");
         jPanel8.add(btnDashboard);
 
         btnDataSantri.setBackground(new java.awt.Color(1, 87, 51));
+        ButtonSidebarGroup.add(btnDataSantri);
         btnDataSantri.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnDataSantri.setForeground(new java.awt.Color(255, 255, 255));
         btnDataSantri.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Data Santri.png"))); // NOI18N
@@ -247,6 +322,7 @@ tampilPanel("dashboard");
         jPanel8.add(btnDataSantri);
 
         btnDataKelas.setBackground(new java.awt.Color(1, 87, 51));
+        ButtonSidebarGroup.add(btnDataKelas);
         btnDataKelas.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnDataKelas.setForeground(new java.awt.Color(255, 255, 255));
         btnDataKelas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Data Kelas.png"))); // NOI18N
@@ -260,6 +336,7 @@ tampilPanel("dashboard");
         jPanel8.add(btnDataKelas);
 
         btnDataGuru.setBackground(new java.awt.Color(1, 87, 51));
+        ButtonSidebarGroup.add(btnDataGuru);
         btnDataGuru.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnDataGuru.setForeground(new java.awt.Color(255, 255, 255));
         btnDataGuru.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Data Guru.png"))); // NOI18N
@@ -273,6 +350,7 @@ tampilPanel("dashboard");
         jPanel8.add(btnDataGuru);
 
         btnIdCard.setBackground(new java.awt.Color(1, 87, 51));
+        ButtonSidebarGroup.add(btnIdCard);
         btnIdCard.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnIdCard.setForeground(new java.awt.Color(255, 255, 255));
         btnIdCard.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon ID Card Santri.png"))); // NOI18N
@@ -286,6 +364,7 @@ tampilPanel("dashboard");
         jPanel8.add(btnIdCard);
 
         btnJadwalKegiatan.setBackground(new java.awt.Color(1, 87, 51));
+        ButtonSidebarGroup.add(btnJadwalKegiatan);
         btnJadwalKegiatan.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnJadwalKegiatan.setForeground(new java.awt.Color(255, 255, 255));
         btnJadwalKegiatan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Jadwal Kegiatan.png"))); // NOI18N
@@ -299,6 +378,7 @@ tampilPanel("dashboard");
         jPanel8.add(btnJadwalKegiatan);
 
         btnAbsensiSantri.setBackground(new java.awt.Color(1, 87, 51));
+        ButtonSidebarGroup.add(btnAbsensiSantri);
         btnAbsensiSantri.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnAbsensiSantri.setForeground(new java.awt.Color(255, 255, 255));
         btnAbsensiSantri.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Absensi Santri.png"))); // NOI18N
@@ -312,6 +392,7 @@ tampilPanel("dashboard");
         jPanel8.add(btnAbsensiSantri);
 
         btnLaporan.setBackground(new java.awt.Color(1, 87, 51));
+        ButtonSidebarGroup.add(btnLaporan);
         btnLaporan.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnLaporan.setForeground(new java.awt.Color(255, 255, 255));
         btnLaporan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Laporan.png"))); // NOI18N
@@ -328,6 +409,7 @@ tampilPanel("dashboard");
         jPanel4.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 0, 0, 0, new java.awt.Color(255, 255, 255)));
 
         btnPengaturan.setBackground(new java.awt.Color(1, 87, 51));
+        ButtonSidebarGroup.add(btnPengaturan);
         btnPengaturan.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnPengaturan.setForeground(new java.awt.Color(255, 255, 255));
         btnPengaturan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Pengaturan.png"))); // NOI18N
@@ -340,6 +422,7 @@ tampilPanel("dashboard");
         btnPengaturan.addActionListener(this::btnPengaturanActionPerformed);
 
         btnManajemenPengguna.setBackground(new java.awt.Color(1, 87, 51));
+        ButtonSidebarGroup.add(btnManajemenPengguna);
         btnManajemenPengguna.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnManajemenPengguna.setForeground(new java.awt.Color(255, 255, 255));
         btnManajemenPengguna.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Manajemen Pengguna.png"))); // NOI18N
