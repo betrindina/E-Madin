@@ -3,6 +3,7 @@ package emadin.view;
 import javax.swing.UIManager;
 import javax.swing.*;
 import com.formdev.flatlaf.FlatLightLaf;
+import javax.swing.UnsupportedLookAndFeelException;
 import java.awt.CardLayout;
 import java.awt.Color;
 
@@ -15,13 +16,13 @@ public class FrameMain extends javax.swing.JFrame {
      */
     public FrameMain() {
         initComponents();
-//        setActiveMenu(btnDashboard);
+        //setActiveMenu(btnDashboard);
         pContent.setLayout(new java.awt.CardLayout());
 // Mengatur warna tombol sidebar
-aturWarnaSidebar();
+        aturWarnaSidebar();
 
 // Menampilkan panel dengan layout CardLayout
-pContent.setLayout(new java.awt.CardLayout());
+        pContent.setLayout(new java.awt.CardLayout());
         // Membuat panel
         PanelDashboard dashboard = new PanelDashboard();
         PanelDataSantri dataSantri = new PanelDataSantri();
@@ -48,74 +49,93 @@ pContent.setLayout(new java.awt.CardLayout());
 // Tampilan awal
         tampilPanel("dashboard");
     }
-  private void aturWarnaSidebar() {
 
-    Color warnaNormal = new Color(1, 87, 51);
-    Color warnaHover = new Color(46, 125, 50);
-    Color warnaSelected = new Color(255,255,255);
+    private void aturWarnaSidebar() {
 
-    Color teksNormal = new Color(255,255,255);
-    Color teksSelected = new Color(1, 87, 51);
+        Color warnaNormal = new Color(1, 87, 51);
+        Color warnaHover = new Color(46, 125, 50);
+        Color warnaSelected = new Color(255, 255, 255);
 
+        Color teksNormal = new Color(255, 255, 255);
+        Color teksSelected = new Color(1, 87, 51);
 
-    JToggleButton[] tombolSidebar = {
-        btnDashboard,
-        btnDataSantri,
-        btnDataKelas,
-        btnDataGuru,
-        btnIdCard,
-        btnJadwalKegiatan,
-        btnAbsensiSantri,
-        btnLaporan,
-        btnManajemenPengguna,
-        btnPengaturan
-    };
+        JToggleButton[] tombolSidebar = {
+            btnDashboard,
+            btnDataSantri,
+            btnDataKelas,
+            btnDataGuru,
+            btnIdCard,
+            btnJadwalKegiatan,
+            btnAbsensiSantri,
+            btnLaporan,
+            btnManajemenPengguna,
+            btnPengaturan
+        };
 
-    for (JToggleButton tombol : tombolSidebar) {
+        for (JToggleButton tombol : tombolSidebar) {
 
-        // Warna normal
-        tombol.setBackground(warnaNormal);
-        tombol.setForeground(teksNormal);
-        tombol.setOpaque(true);
-        tombol.setContentAreaFilled(true);
+            // Warna normal
+            tombol.setBackground(warnaNormal);
+            tombol.setForeground(teksNormal);
+            tombol.setOpaque(false);
+            tombol.setContentAreaFilled(true);
 
-        // Matikan rollover bawaan agar tidak bertabrakan
-        // dengan pengaturan warna hover manual
-        tombol.setRolloverEnabled(false);
+            // Bentuk tombol sidebar menjadi rounded
+            tombol.putClientProperty(
+                    "JButton.buttonType", "roundRect"
+            );
+            // Kembalikan border bawaan FlatLaf agar sudut tombol bisa rounded
+            tombol.setBorder(UIManager.getBorder("Button.border"));
 
-        // Warna saat tombol dipilih
-        tombol.addItemListener(e -> {
-            if (tombol.isSelected()) {
-                tombol.setBackground(warnaSelected);
-                tombol.setForeground(teksSelected);
-            } else {
-                tombol.setBackground(warnaNormal);
-                tombol.setForeground(teksNormal);
-            }
-        });
+            // Pertahankan jarak teks dari sisi kiri
+            tombol.setMargin(new java.awt.Insets(0, 10, 0, 0));
+            // Styling FlatLaf untuk semua tombol sidebar
+            tombol.putClientProperty(
+                    "FlatLaf.style",
+                    "arc: 15; borderWidth: 0; focusWidth: 0"
+            );
+            // Jangan hilangkan border FlatLaf
+            tombol.setBorderPainted(true);
+            tombol.setOpaque(false);
+            tombol.setContentAreaFilled(true);
 
-        // Hover hijau muda tetap dipertahankan
-        tombol.addMouseListener(new java.awt.event.MouseAdapter() {
+            // Matikan rollover bawaan agar tidak bertabrakan
+            // dengan pengaturan warna hover manual
+            tombol.setRolloverEnabled(false);
 
-            @Override
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                if (!tombol.isSelected()) {
-                    tombol.setBackground(warnaHover);
-                }
-            }
-
-            @Override
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                if (!tombol.isSelected()) {
+            // Warna saat tombol dipilih
+            tombol.addItemListener(e -> {
+                if (tombol.isSelected()) {
+                    tombol.setBackground(warnaSelected);
+                    tombol.setForeground(teksSelected);
+                } else {
                     tombol.setBackground(warnaNormal);
+                    tombol.setForeground(teksNormal);
                 }
-            }
-        });
-    }
+            });
 
-    // Tombol Dashboard aktif saat aplikasi pertama dibuka
-    btnDashboard.setSelected(true);
-}
+            // Hover hijau muda tetap dipertahankan
+            tombol.addMouseListener(new java.awt.event.MouseAdapter() {
+
+                @Override
+                public void mouseEntered(java.awt.event.MouseEvent evt) {
+                    if (!tombol.isSelected()) {
+                        tombol.setBackground(warnaHover);
+                    }
+                }
+
+                @Override
+                public void mouseExited(java.awt.event.MouseEvent evt) {
+                    if (!tombol.isSelected()) {
+                        tombol.setBackground(warnaNormal);
+                    }
+                }
+            });
+        }
+
+        // Tombol Dashboard aktif saat aplikasi pertama dibuka
+        btnDashboard.setSelected(true);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -582,8 +602,17 @@ pContent.setLayout(new java.awt.CardLayout());
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
          */
         try {
+            UIManager.put("Button.arc", 15);
+            UIManager.put("TextComponent.arc", 15);
+            UIManager.put("Button.borderWidth", 1);
+            UIManager.put("Component.borderWidth", 1);
+            UIManager.put("Component.focusWidth", 0);
+            UIManager.put("Component.innerFocusWidth", 0);
+
             UIManager.setLookAndFeel(new FlatLightLaf());
-        } catch (UnsupportedLookAndFeelException unsupportedLookAndFeelException) {
+
+        } catch (UnsupportedLookAndFeelException e) {
+            e.printStackTrace();
         }
         //</editor-fold>
 

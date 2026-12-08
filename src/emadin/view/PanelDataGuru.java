@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package emadin.view;
-
+import emadin.util.TableStyle;
 /**
  *
  * @author HP 14s Ryzen
@@ -15,6 +15,7 @@ public class PanelDataGuru extends javax.swing.JPanel {
      */
     public PanelDataGuru() {
         initComponents();
+        TableStyle.aturTabel(tblGuru);
     }
 
     /**
@@ -76,7 +77,7 @@ public class PanelDataGuru extends javax.swing.JPanel {
         jComboBox1 = new javax.swing.JComboBox<>();
         jPanel7 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        jTable2 = new javax.swing.JTable();
+        tblGuru = new javax.swing.JTable();
 
         setMaximumSize(new java.awt.Dimension(1060, 648));
         setMinimumSize(new java.awt.Dimension(1060, 648));
@@ -380,7 +381,7 @@ public class PanelDataGuru extends javax.swing.JPanel {
 
         jPanel7.setLayout(new java.awt.BorderLayout());
 
-        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+        tblGuru.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -391,7 +392,7 @@ public class PanelDataGuru extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane2.setViewportView(jTable2);
+        jScrollPane2.setViewportView(tblGuru);
 
         jPanel7.add(jScrollPane2, java.awt.BorderLayout.CENTER);
 
@@ -457,7 +458,7 @@ public class PanelDataGuru extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTable jTable2;
     private javax.swing.JTextField jTextField1;
+    private javax.swing.JTable tblGuru;
     // End of variables declaration//GEN-END:variables
 }

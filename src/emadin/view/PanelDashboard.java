@@ -15,6 +15,13 @@ public class PanelDashboard extends javax.swing.JPanel {
      */
     public PanelDashboard() {
         initComponents();
+        
+        borderLengkung();
+    }
+    
+    void borderLengkung(){
+        pHeader.putClientProperty("FlatLaf.style", "arc: 20");
+        btnMulaiScan.putClientProperty("FlatLaf.style", "arc: 20");
     }
 
     /**
@@ -28,7 +35,7 @@ public class PanelDashboard extends javax.swing.JPanel {
 
         jLabel28 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
-        jPanel2 = new javax.swing.JPanel();
+        pHeader = new javax.swing.JPanel();
         jLabel17 = new javax.swing.JLabel();
         jLabel18 = new javax.swing.JLabel();
         jLabel19 = new javax.swing.JLabel();
@@ -59,44 +66,12 @@ public class PanelDashboard extends javax.swing.JPanel {
         jPanel9 = new javax.swing.JPanel();
         jPanel13 = new javax.swing.JPanel();
         jLabel24 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
+        btnMulaiScan = new javax.swing.JButton();
         jPanel10 = new javax.swing.JPanel();
         jPanel11 = new javax.swing.JPanel();
         jLabel22 = new javax.swing.JLabel();
         jLabel23 = new javax.swing.JLabel();
         jPanel12 = new javax.swing.JPanel();
-        jPanel14 = new javax.swing.JPanel();
-        jPanel15 = new javax.swing.JPanel();
-        jPanel21 = new javax.swing.JPanel();
-        jProgressBar1 = new javax.swing.JProgressBar();
-        jProgressBar2 = new javax.swing.JProgressBar();
-        jProgressBar3 = new javax.swing.JProgressBar();
-        jProgressBar4 = new javax.swing.JProgressBar();
-        jPanel20 = new javax.swing.JPanel();
-        jProgressBar5 = new javax.swing.JProgressBar();
-        jProgressBar6 = new javax.swing.JProgressBar();
-        jProgressBar7 = new javax.swing.JProgressBar();
-        jProgressBar8 = new javax.swing.JProgressBar();
-        jPanel19 = new javax.swing.JPanel();
-        jProgressBar9 = new javax.swing.JProgressBar();
-        jProgressBar11 = new javax.swing.JProgressBar();
-        jProgressBar10 = new javax.swing.JProgressBar();
-        jProgressBar12 = new javax.swing.JProgressBar();
-        jPanel18 = new javax.swing.JPanel();
-        jProgressBar13 = new javax.swing.JProgressBar();
-        jProgressBar15 = new javax.swing.JProgressBar();
-        jProgressBar16 = new javax.swing.JProgressBar();
-        jProgressBar14 = new javax.swing.JProgressBar();
-        jPanel17 = new javax.swing.JPanel();
-        jProgressBar17 = new javax.swing.JProgressBar();
-        jProgressBar20 = new javax.swing.JProgressBar();
-        jProgressBar19 = new javax.swing.JProgressBar();
-        jProgressBar18 = new javax.swing.JProgressBar();
-        jPanel16 = new javax.swing.JPanel();
-        jProgressBar21 = new javax.swing.JProgressBar();
-        jProgressBar23 = new javax.swing.JProgressBar();
-        jProgressBar24 = new javax.swing.JProgressBar();
-        jProgressBar22 = new javax.swing.JProgressBar();
 
         jLabel28.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel28.setText("Rabu");
@@ -110,8 +85,8 @@ public class PanelDashboard extends javax.swing.JPanel {
         jPanel1.setPreferredSize(new java.awt.Dimension(1093, 648));
         jPanel1.setLayout(new java.awt.BorderLayout());
 
-        jPanel2.setBackground(new java.awt.Color(1, 87, 51));
-        jPanel2.setPreferredSize(new java.awt.Dimension(1040, 132));
+        pHeader.setBackground(new java.awt.Color(1, 87, 51));
+        pHeader.setPreferredSize(new java.awt.Dimension(1040, 132));
 
         jLabel17.setForeground(new java.awt.Color(255, 255, 255));
         jLabel17.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Kalender Di Dashboard.png"))); // NOI18N
@@ -136,15 +111,15 @@ public class PanelDashboard extends javax.swing.JPanel {
 
         jLabel21.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/dashboard welcome design.png"))); // NOI18N
 
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
+        javax.swing.GroupLayout pHeaderLayout = new javax.swing.GroupLayout(pHeader);
+        pHeader.setLayout(pHeaderLayout);
+        pHeaderLayout.setHorizontalGroup(
+            pHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pHeaderLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(pHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pHeaderLayout.createSequentialGroup()
+                        .addGroup(pHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jLabel18, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jLabel17, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGap(0, 0, 0)
@@ -154,16 +129,16 @@ public class PanelDashboard extends javax.swing.JPanel {
                 .addComponent(jLabel21, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
+        pHeaderLayout.setVerticalGroup(
+            pHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pHeaderLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel21, javax.swing.GroupLayout.DEFAULT_SIZE, 120, Short.MAX_VALUE)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
+                    .addGroup(pHeaderLayout.createSequentialGroup()
                         .addComponent(jLabel17)
                         .addGap(5, 5, 5)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(pHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel18)
                             .addComponent(jLabel20))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -172,7 +147,7 @@ public class PanelDashboard extends javax.swing.JPanel {
                 .addContainerGap())
         );
 
-        jPanel1.add(jPanel2, java.awt.BorderLayout.PAGE_START);
+        jPanel1.add(pHeader, java.awt.BorderLayout.PAGE_START);
 
         jPanel3.setBackground(new java.awt.Color(248, 250, 247));
         jPanel3.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
@@ -395,13 +370,14 @@ public class PanelDashboard extends javax.swing.JPanel {
         jLabel24.setText("Jadwal Dan Kegiatan");
         jLabel24.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 15, 1, 1));
 
-        jButton1.setBackground(new java.awt.Color(1, 87, 51));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Mulai Scan.png"))); // NOI18N
-        jButton1.setText("Mulai Scan");
-        jButton1.setIconTextGap(10);
-        jButton1.setPreferredSize(new java.awt.Dimension(138, 42));
+        btnMulaiScan.setBackground(new java.awt.Color(1, 87, 51));
+        btnMulaiScan.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnMulaiScan.setForeground(new java.awt.Color(255, 255, 255));
+        btnMulaiScan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Mulai Scan.png"))); // NOI18N
+        btnMulaiScan.setText("Mulai Scan");
+        btnMulaiScan.setIconTextGap(10);
+        btnMulaiScan.setPreferredSize(new java.awt.Dimension(138, 42));
+        btnMulaiScan.addActionListener(this::btnMulaiScanActionPerformed);
 
         javax.swing.GroupLayout jPanel13Layout = new javax.swing.GroupLayout(jPanel13);
         jPanel13.setLayout(jPanel13Layout);
@@ -412,7 +388,7 @@ public class PanelDashboard extends javax.swing.JPanel {
                 .addGap(0, 246, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel13Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnMulaiScan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(16, 16, 16))
         );
         jPanel13Layout.setVerticalGroup(
@@ -420,7 +396,7 @@ public class PanelDashboard extends javax.swing.JPanel {
             .addGroup(jPanel13Layout.createSequentialGroup()
                 .addComponent(jLabel24)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 242, Short.MAX_VALUE)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnMulaiScan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(15, 15, 15))
         );
 
@@ -465,132 +441,6 @@ public class PanelDashboard extends javax.swing.JPanel {
 
         jPanel12.setBackground(new java.awt.Color(255, 255, 255));
         jPanel12.setLayout(new java.awt.BorderLayout(0, 10));
-
-        jPanel14.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel14.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 20, 1, 20));
-        jPanel14.setPreferredSize(new java.awt.Dimension(585, 60));
-
-        javax.swing.GroupLayout jPanel14Layout = new javax.swing.GroupLayout(jPanel14);
-        jPanel14.setLayout(jPanel14Layout);
-        jPanel14Layout.setHorizontalGroup(
-            jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 512, Short.MAX_VALUE)
-        );
-        jPanel14Layout.setVerticalGroup(
-            jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 58, Short.MAX_VALUE)
-        );
-
-        jPanel12.add(jPanel14, java.awt.BorderLayout.PAGE_END);
-
-        jPanel15.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel15.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 20, 1, 20));
-        jPanel15.setLayout(new java.awt.GridLayout(1, 6, 30, 0));
-
-        jPanel21.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel21.setLayout(new java.awt.GridLayout(1, 4, 10, 0));
-
-        jProgressBar1.setBackground(new java.awt.Color(1, 87, 51));
-        jPanel21.add(jProgressBar1);
-
-        jProgressBar2.setBackground(new java.awt.Color(245, 158, 11));
-        jPanel21.add(jProgressBar2);
-
-        jProgressBar3.setBackground(new java.awt.Color(22, 163, 74));
-        jPanel21.add(jProgressBar3);
-
-        jProgressBar4.setBackground(new java.awt.Color(255, 56, 60));
-        jPanel21.add(jProgressBar4);
-
-        jPanel15.add(jPanel21);
-
-        jPanel20.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel20.setLayout(new java.awt.GridLayout(1, 4, 10, 0));
-
-        jProgressBar5.setBackground(new java.awt.Color(1, 87, 51));
-        jPanel20.add(jProgressBar5);
-
-        jProgressBar6.setBackground(new java.awt.Color(245, 158, 11));
-        jPanel20.add(jProgressBar6);
-
-        jProgressBar7.setBackground(new java.awt.Color(22, 163, 74));
-        jPanel20.add(jProgressBar7);
-
-        jProgressBar8.setBackground(new java.awt.Color(255, 56, 60));
-        jPanel20.add(jProgressBar8);
-
-        jPanel15.add(jPanel20);
-
-        jPanel19.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel19.setLayout(new java.awt.GridLayout(1, 4, 10, 0));
-
-        jProgressBar9.setBackground(new java.awt.Color(1, 87, 51));
-        jPanel19.add(jProgressBar9);
-
-        jProgressBar11.setBackground(new java.awt.Color(245, 158, 11));
-        jPanel19.add(jProgressBar11);
-
-        jProgressBar10.setBackground(new java.awt.Color(22, 163, 74));
-        jPanel19.add(jProgressBar10);
-
-        jProgressBar12.setBackground(new java.awt.Color(255, 56, 60));
-        jPanel19.add(jProgressBar12);
-
-        jPanel15.add(jPanel19);
-
-        jPanel18.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel18.setLayout(new java.awt.GridLayout(1, 4, 10, 0));
-
-        jProgressBar13.setBackground(new java.awt.Color(1, 87, 51));
-        jPanel18.add(jProgressBar13);
-
-        jProgressBar15.setBackground(new java.awt.Color(245, 158, 11));
-        jPanel18.add(jProgressBar15);
-
-        jProgressBar16.setBackground(new java.awt.Color(22, 163, 74));
-        jPanel18.add(jProgressBar16);
-
-        jProgressBar14.setBackground(new java.awt.Color(255, 56, 60));
-        jPanel18.add(jProgressBar14);
-
-        jPanel15.add(jPanel18);
-
-        jPanel17.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel17.setLayout(new java.awt.GridLayout(1, 4, 10, 0));
-
-        jProgressBar17.setBackground(new java.awt.Color(1, 87, 51));
-        jPanel17.add(jProgressBar17);
-
-        jProgressBar20.setBackground(new java.awt.Color(245, 158, 11));
-        jPanel17.add(jProgressBar20);
-
-        jProgressBar19.setBackground(new java.awt.Color(22, 163, 74));
-        jPanel17.add(jProgressBar19);
-
-        jProgressBar18.setBackground(new java.awt.Color(255, 56, 60));
-        jPanel17.add(jProgressBar18);
-
-        jPanel15.add(jPanel17);
-
-        jPanel16.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel16.setLayout(new java.awt.GridLayout(1, 4, 10, 0));
-
-        jProgressBar21.setBackground(new java.awt.Color(1, 87, 51));
-        jPanel16.add(jProgressBar21);
-
-        jProgressBar23.setBackground(new java.awt.Color(245, 158, 11));
-        jPanel16.add(jProgressBar23);
-
-        jProgressBar24.setBackground(new java.awt.Color(22, 163, 74));
-        jPanel16.add(jProgressBar24);
-
-        jProgressBar22.setBackground(new java.awt.Color(255, 56, 60));
-        jPanel16.add(jProgressBar22);
-
-        jPanel15.add(jPanel16);
-
-        jPanel12.add(jPanel15, java.awt.BorderLayout.CENTER);
-
         jPanel10.add(jPanel12, java.awt.BorderLayout.CENTER);
 
         jPanel9.add(jPanel10, java.awt.BorderLayout.CENTER);
@@ -602,9 +452,14 @@ public class PanelDashboard extends javax.swing.JPanel {
         add(jPanel1, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnMulaiScanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMulaiScanActionPerformed
+        // TODO add your handling code here:
+        
+    }//GEN-LAST:event_btnMulaiScanActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton btnMulaiScan;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -635,15 +490,6 @@ public class PanelDashboard extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel11;
     private javax.swing.JPanel jPanel12;
     private javax.swing.JPanel jPanel13;
-    private javax.swing.JPanel jPanel14;
-    private javax.swing.JPanel jPanel15;
-    private javax.swing.JPanel jPanel16;
-    private javax.swing.JPanel jPanel17;
-    private javax.swing.JPanel jPanel18;
-    private javax.swing.JPanel jPanel19;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel20;
-    private javax.swing.JPanel jPanel21;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
@@ -651,29 +497,6 @@ public class PanelDashboard extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
-    private javax.swing.JProgressBar jProgressBar1;
-    private javax.swing.JProgressBar jProgressBar10;
-    private javax.swing.JProgressBar jProgressBar11;
-    private javax.swing.JProgressBar jProgressBar12;
-    private javax.swing.JProgressBar jProgressBar13;
-    private javax.swing.JProgressBar jProgressBar14;
-    private javax.swing.JProgressBar jProgressBar15;
-    private javax.swing.JProgressBar jProgressBar16;
-    private javax.swing.JProgressBar jProgressBar17;
-    private javax.swing.JProgressBar jProgressBar18;
-    private javax.swing.JProgressBar jProgressBar19;
-    private javax.swing.JProgressBar jProgressBar2;
-    private javax.swing.JProgressBar jProgressBar20;
-    private javax.swing.JProgressBar jProgressBar21;
-    private javax.swing.JProgressBar jProgressBar22;
-    private javax.swing.JProgressBar jProgressBar23;
-    private javax.swing.JProgressBar jProgressBar24;
-    private javax.swing.JProgressBar jProgressBar3;
-    private javax.swing.JProgressBar jProgressBar4;
-    private javax.swing.JProgressBar jProgressBar5;
-    private javax.swing.JProgressBar jProgressBar6;
-    private javax.swing.JProgressBar jProgressBar7;
-    private javax.swing.JProgressBar jProgressBar8;
-    private javax.swing.JProgressBar jProgressBar9;
+    private javax.swing.JPanel pHeader;
     // End of variables declaration//GEN-END:variables
 }

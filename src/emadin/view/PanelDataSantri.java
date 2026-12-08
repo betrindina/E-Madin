@@ -1,8 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
- */
+
 package emadin.view;
+
+import emadin.util.TableStyle;
+import javax.swing.table.DefaultTableModel;
+import emadin.util.TableActionRenderer;
 
 /**
  *
@@ -15,6 +16,191 @@ public class PanelDataSantri extends javax.swing.JPanel {
      */
     public PanelDataSantri() {
         initComponents();
+        // Mengatur desain tabel dari class util
+        TableStyle.aturTabel(tblSantri);
+
+        // Nama kolom dan data tabel
+        aturModelTabel();
+        isiDataContoh();
+
+    }
+
+    // Menampilkan detail data santri
+    private void aksiDetail(int baris) {
+
+        String nis = tblSantri.getModel()
+                .getValueAt(baris, 0).toString();
+
+        String nama = tblSantri.getModel()
+                .getValueAt(baris, 1).toString();
+
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "NIS : " + nis + "\nNama : " + nama,
+                "Detail Santri",
+                javax.swing.JOptionPane.INFORMATION_MESSAGE
+        );
+    }
+
+// Mengubah nama pada data contoh
+    private void aksiUbah(int baris) {
+
+        String namaLama = tblSantri.getModel()
+                .getValueAt(baris, 1).toString();
+
+        String namaBaru = javax.swing.JOptionPane.showInputDialog(
+                this,
+                "Masukkan nama santri:",
+                namaLama
+        );
+
+        if (namaBaru != null && !namaBaru.trim().isEmpty()) {
+
+            tblSantri.getModel()
+                    .setValueAt(namaBaru, baris, 1);
+        }
+    }
+
+// Menghapus data contoh
+    private void aksiHapus(int baris) {
+
+        int konfirmasi = javax.swing.JOptionPane.showConfirmDialog(
+                this,
+                "Yakin ingin menghapus data santri ini?",
+                "Konfirmasi Hapus",
+                javax.swing.JOptionPane.YES_NO_OPTION
+        );
+
+        if (konfirmasi == javax.swing.JOptionPane.YES_OPTION) {
+
+            DefaultTableModel model
+                    = (DefaultTableModel) tblSantri.getModel();
+
+            model.removeRow(baris);
+
+            // Memperbarui jumlah santri
+            jLabel10.setText(
+                    tblSantri.getRowCount() + " Santri"
+            );
+        }
+    }
+
+// Mengatur nama kolom dan model tabel Santri
+    private void aturModelTabel() {
+
+        DefaultTableModel model = new DefaultTableModel(
+                new Object[][]{},
+                new String[]{
+                    "NIS",
+                    "Nama Santri",
+                    "Kelas",
+                    "Jenis Kelamin",
+                    "Status",
+                    "Aksi"
+                }
+        ) {
+
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                // Hanya kolom Aksi yang mengaktifkan editor
+                return column == 5;
+            }
+        };
+
+        tblSantri.setModel(model);
+
+        TableStyle.aturKolomAksi(tblSantri, 5, (baris, aksi) -> {
+
+            // Baris sudah berupa indeks model dari TableActionEditor
+            String nis = tblSantri.getModel()
+                    .getValueAt(baris, 0).toString();
+
+            switch (aksi) {
+                case "ubah":
+                    PopUpEditSantri popupEdit = new PopUpEditSantri(
+                            (java.awt.Frame) javax.swing.SwingUtilities
+                                    .getWindowAncestor(this),
+                            true
+                    );
+
+                    popupEdit.setLocationRelativeTo(this);
+                    popupEdit.setVisible(true);
+                    break;
+
+                case "detail":
+                    // Popup detail akan disambungkan setelah form detail
+                    // menggunakan JLabel untuk menampilkan data.
+                    System.out.println("Detail santri: " + nis);
+                    break;
+
+                case "hapus":
+                    int pilihan = javax.swing.JOptionPane.showConfirmDialog(
+                            this,
+                            "Apakah kamu yakin ingin menghapus data santri ini?",
+                            "Hapus Santri",
+                            javax.swing.JOptionPane.YES_NO_OPTION,
+                            javax.swing.JOptionPane.WARNING_MESSAGE
+                    );
+
+                    if (pilihan == javax.swing.JOptionPane.YES_OPTION) {
+                        System.out.println("Hapus santri: " + nis);
+                    }
+                    break;
+            }
+        });
+
+        // Mengatur lebar kolom Aksi
+        tblSantri.getColumnModel()
+                .getColumn(5)
+                .setPreferredWidth(130);
+
+        tblSantri.getColumnModel()
+                .getColumn(5)
+                .setMinWidth(130);
+
+        tblSantri.getColumnModel()
+                .getColumn(5)
+                .setMaxWidth(130);
+
+    }
+// Mengisi tabel dengan data contoh sementara
+
+    private void isiDataContoh() {
+
+        DefaultTableModel model
+                = (DefaultTableModel) tblSantri.getModel();
+
+        model.addRow(new Object[]{
+            "2026005",
+            "Betrin Dina",
+            "S1B",
+            "Perempuan",
+            "Aktif",
+            null
+        });
+
+        model.addRow(new Object[]{
+            "2026003",
+            "Natasza Amel",
+            "S1B",
+            "Perempuan",
+            "Aktif",
+            null
+        });
+
+        model.addRow(new Object[]{
+            "2026002",
+            "Siti Rahasyu",
+            "S1A",
+            "Perempuan",
+            "Aktif",
+            null
+        });
+
+        // Memperbarui jumlah santri
+        jLabel10.setText(
+                tblSantri.getRowCount() + " Santri"
+        );
     }
 
     /**
@@ -56,7 +242,7 @@ public class PanelDataSantri extends javax.swing.JPanel {
         jLabel10 = new javax.swing.JLabel();
         jPanel7 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        jTable2 = new javax.swing.JTable();
+        tblSantri = new javax.swing.JTable();
 
         setMaximumSize(new java.awt.Dimension(1060, 648));
         setMinimumSize(new java.awt.Dimension(1060, 648));
@@ -266,7 +452,7 @@ public class PanelDataSantri extends javax.swing.JPanel {
 
         jPanel7.setLayout(new java.awt.BorderLayout());
 
-        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+        tblSantri.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -277,7 +463,7 @@ public class PanelDataSantri extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane2.setViewportView(jTable2);
+        jScrollPane2.setViewportView(tblSantri);
 
         jPanel7.add(jScrollPane2, java.awt.BorderLayout.CENTER);
 
@@ -325,7 +511,7 @@ public class PanelDataSantri extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTable jTable2;
     private javax.swing.JTextField jTextField1;
+    private javax.swing.JTable tblSantri;
     // End of variables declaration//GEN-END:variables
 }

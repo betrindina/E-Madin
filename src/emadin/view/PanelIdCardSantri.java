@@ -187,7 +187,6 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
         jPanel5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(229, 231, 235)));
 
-        jComboBox1.setBackground(new java.awt.Color(255, 255, 255));
         jComboBox1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jComboBox1.setForeground(new java.awt.Color(31, 41, 55));
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Semua Santri / Per Kelas" }));
@@ -270,7 +269,6 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
         jButton4.setIconTextGap(10);
         jButton4.addActionListener(this::jButton4ActionPerformed);
 
-        jButton5.setBackground(new java.awt.Color(255, 255, 255));
         jButton5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButton5.setForeground(new java.awt.Color(31, 41, 55));
         jButton5.setText("Batal");
@@ -309,7 +307,6 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
 
         jPanel10.setBackground(new java.awt.Color(255, 255, 255));
         jPanel10.setPreferredSize(new java.awt.Dimension(396, 384));
-        jPanel10.setLayout(new java.awt.BorderLayout(0, 10));
 
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
         jPanel11.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 15, 1, 15));
@@ -341,8 +338,6 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel27))
         );
-
-        jPanel10.add(jPanel11, java.awt.BorderLayout.PAGE_START);
 
         jPanel19.setBackground(new java.awt.Color(255, 255, 255));
         jPanel19.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -576,7 +571,20 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
 
         jPanel19.add(jPanel20, java.awt.BorderLayout.CENTER);
 
-        jPanel10.add(jPanel19, java.awt.BorderLayout.CENTER);
+        javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
+        jPanel10.setLayout(jPanel10Layout);
+        jPanel10Layout.setHorizontalGroup(
+            jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(jPanel19, javax.swing.GroupLayout.PREFERRED_SIZE, 396, javax.swing.GroupLayout.PREFERRED_SIZE)
+        );
+        jPanel10Layout.setVerticalGroup(
+            jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel10Layout.createSequentialGroup()
+                .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(10, 10, 10)
+                .addComponent(jPanel19, javax.swing.GroupLayout.PREFERRED_SIZE, 381, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
 
         jPanel8.add(jPanel10, java.awt.BorderLayout.LINE_END);
 
@@ -595,7 +603,6 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
         jLabel23.setForeground(new java.awt.Color(107, 114, 128));
         jLabel23.setText("Pilih nama untuk melihat pratinjau kartu.");
 
-        jButton1.setBackground(new java.awt.Color(255, 255, 255));
         jButton1.setForeground(new java.awt.Color(31, 41, 55));
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/printer abu abu.png"))); // NOI18N
         jButton1.setText("Cetak Semua");
@@ -644,7 +651,6 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
         jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/search.png"))); // NOI18N
 
-        jTextField1.setBackground(new java.awt.Color(255, 255, 255));
         jTextField1.setText("Cari nama atau NIS...");
         jTextField1.setBorder(null);
 
