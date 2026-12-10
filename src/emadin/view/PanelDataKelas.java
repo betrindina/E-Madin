@@ -29,12 +29,13 @@ public class PanelDataKelas extends javax.swing.JPanel {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
+        jPanel25 = new javax.swing.JPanel();
+        jButton1 = new javax.swing.JButton();
         jPanel8 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
         jPanel9 = new javax.swing.JPanel();
-        jLabel4 = new javax.swing.JLabel();
+        jButton2 = new javax.swing.JButton();
+        jPanel24 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
@@ -86,38 +87,45 @@ public class PanelDataKelas extends javax.swing.JPanel {
         jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 48, 1, 48));
         jPanel1.setMaximumSize(new java.awt.Dimension(1060, 96));
         jPanel1.setMinimumSize(new java.awt.Dimension(1060, 96));
-        jPanel1.setLayout(new java.awt.BorderLayout());
+        jPanel1.setPreferredSize(new java.awt.Dimension(96, 100));
+        jPanel1.setLayout(new java.awt.BorderLayout(8, 0));
 
-        jPanel8.setMinimumSize(new java.awt.Dimension(136, 96));
-        jPanel8.setPreferredSize(new java.awt.Dimension(136, 96));
+        jPanel25.setBorder(javax.swing.BorderFactory.createEmptyBorder(30, 1, 30, 1));
+        jPanel25.setPreferredSize(new java.awt.Dimension(135, 98));
+        jPanel25.setLayout(new java.awt.BorderLayout());
+
+        jButton1.setBackground(new java.awt.Color(1, 87, 51));
+        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton1.setForeground(new java.awt.Color(255, 255, 255));
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/tambahSantri.png"))); // NOI18N
+        jButton1.setText("Tambah Kelas");
+        jButton1.setIconTextGap(8);
+        jPanel25.add(jButton1, java.awt.BorderLayout.CENTER);
+
+        jPanel1.add(jPanel25, java.awt.BorderLayout.LINE_END);
+
         jPanel8.setLayout(new java.awt.BorderLayout());
 
-        jLabel1.setMaximumSize(new java.awt.Dimension(37, 27));
-        jLabel1.setMinimumSize(new java.awt.Dimension(37, 27));
-        jLabel1.setPreferredSize(new java.awt.Dimension(37, 27));
-        jPanel8.add(jLabel1, java.awt.BorderLayout.PAGE_END);
-
-        jLabel2.setMaximumSize(new java.awt.Dimension(37, 33));
-        jLabel2.setMinimumSize(new java.awt.Dimension(37, 33));
-        jLabel2.setPreferredSize(new java.awt.Dimension(37, 33));
-        jPanel8.add(jLabel2, java.awt.BorderLayout.PAGE_START);
-
-        jButton2.setBackground(new java.awt.Color(1, 87, 51));
-        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/tambahSantri.png"))); // NOI18N
-        jButton2.setText("Tambah Kelas");
-        jButton2.setIconTextGap(10);
-        jPanel8.add(jButton2, java.awt.BorderLayout.CENTER);
-
-        jPanel1.add(jPanel8, java.awt.BorderLayout.LINE_END);
-
+        jPanel9.setBorder(javax.swing.BorderFactory.createEmptyBorder(30, 1, 30, 1));
+        jPanel9.setPreferredSize(new java.awt.Dimension(95, 98));
         jPanel9.setLayout(new java.awt.BorderLayout());
 
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/teks DataKelas.png"))); // NOI18N
-        jPanel9.add(jLabel4, java.awt.BorderLayout.CENTER);
+        jButton2.setBackground(new java.awt.Color(255, 255, 255));
+        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton2.setForeground(new java.awt.Color(1, 87, 51));
+        jButton2.setText("Naik Kelas");
+        jPanel9.add(jButton2, java.awt.BorderLayout.CENTER);
 
-        jPanel1.add(jPanel9, java.awt.BorderLayout.CENTER);
+        jPanel8.add(jPanel9, java.awt.BorderLayout.LINE_END);
+
+        jPanel24.setLayout(new java.awt.BorderLayout());
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/teks DataKelas.png"))); // NOI18N
+        jPanel24.add(jLabel1, java.awt.BorderLayout.CENTER);
+
+        jPanel8.add(jPanel24, java.awt.BorderLayout.CENTER);
+
+        jPanel1.add(jPanel8, java.awt.BorderLayout.CENTER);
 
         add(jPanel1, java.awt.BorderLayout.PAGE_START);
 
@@ -405,6 +413,7 @@ public class PanelDataKelas extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JComboBox<String> jComboBox2;
@@ -419,11 +428,9 @@ public class PanelDataKelas extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
@@ -445,6 +452,8 @@ public class PanelDataKelas extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel21;
     private javax.swing.JPanel jPanel22;
     private javax.swing.JPanel jPanel23;
+    private javax.swing.JPanel jPanel24;
+    private javax.swing.JPanel jPanel25;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
