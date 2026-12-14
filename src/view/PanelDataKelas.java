@@ -79,8 +79,8 @@ public class PanelDataKelas extends javax.swing.JPanel {
         jScrollPane2 = new javax.swing.JScrollPane();
         tblKelas = new javax.swing.JTable();
 
-        setMaximumSize(new java.awt.Dimension(1060, 648));
-        setMinimumSize(new java.awt.Dimension(1060, 648));
+        setMaximumSize(new java.awt.Dimension(1093, 621));
+        setMinimumSize(new java.awt.Dimension(1093, 621));
         setLayout(new java.awt.BorderLayout());
 
         jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 48, 1, 48));
@@ -129,7 +129,7 @@ public class PanelDataKelas extends javax.swing.JPanel {
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1011, Short.MAX_VALUE)
+            .addGap(0, 1044, Short.MAX_VALUE)
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

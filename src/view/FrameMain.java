@@ -28,7 +28,7 @@ public class FrameMain extends javax.swing.JFrame {
         PanelDataSantri dataSantri = new PanelDataSantri();
         PanelAbsensiSantri absensiSantri = new PanelAbsensiSantri();
         PanelDataGuru dataguru = new PanelDataGuru();
-        PanelDataKelas dataKelas = new PanelDataKelas();
+        PanelKelasUtama dataKelas = new PanelKelasUtama();
         PanelJadwalKegiatan jadwalKegiatan = new PanelJadwalKegiatan();
         PanelManajemenPengguna pengguna = new PanelManajemenPengguna();
         PanelLaporan laporan = new PanelLaporan();
