@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
- */
 package popUp;
 
 /**
@@ -11,13 +7,24 @@ package popUp;
 public class PopUpTambahSantri extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PopUpTambahSantri.class.getName());
-
+private boolean disimpan = false;
     /**
      * Creates new form PopUpTambahSantri
      */
     public PopUpTambahSantri(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
+        
         initComponents();
+         // Event tombol simpan
+    jButton2.addActionListener(e -> {
+        disimpan = true;
+        dispose();
+    });
+
+    // Event tombol batal
+    jButton3.addActionListener(e -> {
+        dispose();
+    });
     }
 
     /**

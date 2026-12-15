@@ -1,10 +1,13 @@
-
 package view;
 
 import popUp.PopUpEditSantri;
 import util.TableStyle;
 import javax.swing.table.DefaultTableModel;
 import util.TableActionRenderer;
+import controller.controllerSantri;
+import models.modelSantri;
+import java.util.List;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -15,194 +18,87 @@ public class PanelDataSantri extends javax.swing.JPanel {
     /**
      * Creates new form DataSantri
      */
+     private controllerSantri controller;
+
     public PanelDataSantri() {
         initComponents();
         // Mengatur desain tabel dari class util
         TableStyle.aturTabel(tblSantri);
-
-        // Nama kolom dan data tabel
-        aturModelTabel();
-        isiDataContoh();
-
+// Membuat dan menjalankan controller
+        controller = new controllerSantri(this);
+         // Mengatur model tabel
+    aturModelTabel();
+     // Menampilkan data dari database
+        controller.tampilDataSantri();
     }
+ 
+   // Mengatur nama kolom dan model tabel Santri
+private void aturModelTabel() {
 
-    // Menampilkan detail data santri
-    private void aksiDetail(int baris) {
-
-        String nis = tblSantri.getModel()
-                .getValueAt(baris, 0).toString();
-
-        String nama = tblSantri.getModel()
-                .getValueAt(baris, 1).toString();
-
-        javax.swing.JOptionPane.showMessageDialog(
-                this,
-                "NIS : " + nis + "\nNama : " + nama,
-                "Detail Santri",
-                javax.swing.JOptionPane.INFORMATION_MESSAGE
-        );
-    }
-
-// Mengubah nama pada data contoh
-    private void aksiUbah(int baris) {
-
-        String namaLama = tblSantri.getModel()
-                .getValueAt(baris, 1).toString();
-
-        String namaBaru = javax.swing.JOptionPane.showInputDialog(
-                this,
-                "Masukkan nama santri:",
-                namaLama
-        );
-
-        if (namaBaru != null && !namaBaru.trim().isEmpty()) {
-
-            tblSantri.getModel()
-                    .setValueAt(namaBaru, baris, 1);
-        }
-    }
-
-// Menghapus data contoh
-    private void aksiHapus(int baris) {
-
-        int konfirmasi = javax.swing.JOptionPane.showConfirmDialog(
-                this,
-                "Yakin ingin menghapus data santri ini?",
-                "Konfirmasi Hapus",
-                javax.swing.JOptionPane.YES_NO_OPTION
-        );
-
-        if (konfirmasi == javax.swing.JOptionPane.YES_OPTION) {
-
-            DefaultTableModel model
-                    = (DefaultTableModel) tblSantri.getModel();
-
-            model.removeRow(baris);
-
-            // Memperbarui jumlah santri
-            jLabel10.setText(
-                    tblSantri.getRowCount() + " Santri"
-            );
-        }
-    }
-
-// Mengatur nama kolom dan model tabel Santri
-    private void aturModelTabel() {
-
-        DefaultTableModel model = new DefaultTableModel(
-                new Object[][]{},
-                new String[]{
-                    "NIS",
-                    "Nama Santri",
-                    "Kelas",
-                    "Jenis Kelamin",
-                    "Status",
-                    "Aksi"
-                }
-        ) {
-
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                // Hanya kolom Aksi yang mengaktifkan editor
-                return column == 5;
+    DefaultTableModel model = new DefaultTableModel(
+            new Object[][]{},
+            new String[]{
+                "ID",
+                "NIS",
+                "Nama Santri",
+                "Kelas",
+                "Jenis Kelamin",
+                "Status",
+                "Aksi"
             }
-        };
+    ) {
+        @Override
+        public boolean isCellEditable(int row, int column) {
+            return column == 6;
+        }
+    };
 
-        tblSantri.setModel(model);
+    tblSantri.setModel(model);
 
-        TableStyle.aturKolomAksi(tblSantri, 5, (baris, aksi) -> {
+    // Menghubungkan tombol aksi dengan controller
+    TableStyle.aturKolomAksi(tblSantri, 6, (baris, aksi) -> {
+        controller.aksiSantri(baris, aksi);
+    });
 
-            // Baris sudah berupa indeks model dari TableActionEditor
-            String nis = tblSantri.getModel()
-                    .getValueAt(baris, 0).toString();
+    // Mengatur lebar kolom Aksi
+    tblSantri.getColumnModel().getColumn(6).setPreferredWidth(130);
+    tblSantri.getColumnModel().getColumn(6).setMinWidth(130);
+    tblSantri.getColumnModel().getColumn(6).setMaxWidth(130);
 
-            switch (aksi) {
-                case "ubah":
-                    PopUpEditSantri popupEdit = new PopUpEditSantri(
-                            (java.awt.Frame) javax.swing.SwingUtilities
-                                    .getWindowAncestor(this),
-                            true
-                    );
+    // Menyembunyikan kolom ID
+    tblSantri.getColumnModel().getColumn(0).setMinWidth(0);
+    tblSantri.getColumnModel().getColumn(0).setMaxWidth(0);
+    tblSantri.getColumnModel().getColumn(0).setPreferredWidth(0);
+}
 
-                    popupEdit.setLocationRelativeTo(this);
-                    popupEdit.setVisible(true);
-                    break;
+// Menampilkan data santri dari controller ke JTable
+    public void tampilkanDataSantri(List<modelSantri> daftar) {
 
-                case "detail":
-                    // Popup detail akan disambungkan setelah form detail
-                    // menggunakan JLabel untuk menampilkan data.
-                    System.out.println("Detail santri: " + nis);
-                    break;
+        DefaultTableModel model = (DefaultTableModel) tblSantri.getModel();
 
-                case "hapus":
-                    int pilihan = javax.swing.JOptionPane.showConfirmDialog(
-                            this,
-                            "Apakah kamu yakin ingin menghapus data santri ini?",
-                            "Hapus Santri",
-                            javax.swing.JOptionPane.YES_NO_OPTION,
-                            javax.swing.JOptionPane.WARNING_MESSAGE
-                    );
+        // Mengosongkan tabel sebelum menampilkan data
+        model.setRowCount(0);
 
-                    if (pilihan == javax.swing.JOptionPane.YES_OPTION) {
-                        System.out.println("Hapus santri: " + nis);
-                    }
-                    break;
-            }
-        });
+        for (modelSantri data : daftar) {
 
-        // Mengatur lebar kolom Aksi
-        tblSantri.getColumnModel()
-                .getColumn(5)
-                .setPreferredWidth(130);
+            model.addRow(new Object[]{
+                data.getNis(),
+                data.getNama(),
+                data.getIdKelas(),
+                data.getJenisKelamin(),
+                data.getStatus(),
+                null
+            });
+        }
 
-        tblSantri.getColumnModel()
-                .getColumn(5)
-                .setMinWidth(130);
-
-        tblSantri.getColumnModel()
-                .getColumn(5)
-                .setMaxWidth(130);
-
+        // Memperbarui jumlah data santri
+        jLabel10.setText(tblSantri.getRowCount() + " Santri");
     }
-// Mengisi tabel dengan data contoh sementara
 
-    private void isiDataContoh() {
-
-        DefaultTableModel model
-                = (DefaultTableModel) tblSantri.getModel();
-
-        model.addRow(new Object[]{
-            "2026005",
-            "Betrin Dina",
-            "S1B",
-            "Perempuan",
-            "Aktif",
-            null
-        });
-
-        model.addRow(new Object[]{
-            "2026003",
-            "Natasza Amel",
-            "S1B",
-            "Perempuan",
-            "Aktif",
-            null
-        });
-
-        model.addRow(new Object[]{
-            "2026002",
-            "Siti Rahasyu",
-            "S1A",
-            "Perempuan",
-            "Aktif",
-            null
-        });
-
-        // Memperbarui jumlah santri
-        jLabel10.setText(
-                tblSantri.getRowCount() + " Santri"
-        );
-    }
+// Mengambil ID santri berdasarkan baris tabel
+public String getIdSantri(int baris) {
+    return tblSantri.getModel().getValueAt(baris, 0).toString();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
