@@ -68,7 +68,7 @@ public class PanelDataGuru extends javax.swing.JPanel {
         jPanel20 = new javax.swing.JPanel();
         jPanel21 = new javax.swing.JPanel();
         jLabel20 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        tcari = new javax.swing.JTextField();
         jPanel22 = new javax.swing.JPanel();
         jLabel21 = new javax.swing.JLabel();
         jLabel22 = new javax.swing.JLabel();
@@ -335,13 +335,13 @@ public class PanelDataGuru extends javax.swing.JPanel {
         jLabel20.setPreferredSize(new java.awt.Dimension(30, 16));
         jPanel21.add(jLabel20, java.awt.BorderLayout.LINE_START);
 
-        jTextField1.setEditable(false);
-        jTextField1.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField1.setForeground(new java.awt.Color(107, 114, 128));
-        jTextField1.setText("Cari nama atau NIS santri");
-        jTextField1.setBorder(null);
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
-        jPanel21.add(jTextField1, java.awt.BorderLayout.CENTER);
+        tcari.setEditable(false);
+        tcari.setBackground(new java.awt.Color(255, 255, 255));
+        tcari.setForeground(new java.awt.Color(107, 114, 128));
+        tcari.setText("Cari nama atau NIS santri");
+        tcari.setBorder(null);
+        tcari.addActionListener(this::tcariActionPerformed);
+        jPanel21.add(tcari, java.awt.BorderLayout.CENTER);
 
         jPanel20.add(jPanel21, java.awt.BorderLayout.LINE_START);
 
@@ -403,9 +403,9 @@ public class PanelDataGuru extends javax.swing.JPanel {
         add(jPanel5, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void tcariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tcariActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_tcariActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -458,7 +458,7 @@ public class PanelDataGuru extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTextField jTextField1;
     private javax.swing.JTable tblGuru;
+    private javax.swing.JTextField tcari;
     // End of variables declaration//GEN-END:variables
 }
