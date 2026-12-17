@@ -152,7 +152,7 @@ public class PanelAbsensiManual extends javax.swing.JPanel {
 
         jLabel20.setBackground(new java.awt.Color(255, 255, 255));
         jLabel20.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel20.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/cari.png"))); // NOI18N
+        jLabel20.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/cari.png"))); // NOI18N
         jLabel20.setMaximumSize(new java.awt.Dimension(30, 16));
         jLabel20.setMinimumSize(new java.awt.Dimension(30, 16));
         jLabel20.setPreferredSize(new java.awt.Dimension(30, 16));

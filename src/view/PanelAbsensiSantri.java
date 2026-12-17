@@ -218,7 +218,7 @@ public class PanelAbsensiSantri extends javax.swing.JPanel {
         jButton1.setBackground(new java.awt.Color(1, 87, 51));
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Plus.png"))); // NOI18N
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Plus.png"))); // NOI18N
         jButton1.setText("Catat Kehadiran");
         jButton1.setIconTextGap(10);
 
@@ -306,7 +306,7 @@ public class PanelAbsensiSantri extends javax.swing.JPanel {
         jLabel7.setForeground(new java.awt.Color(107, 114, 128));
         jLabel7.setText("Santri Hadir");
 
-        jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Hadir.png"))); // NOI18N
+        jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Hadir.png"))); // NOI18N
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);
@@ -350,7 +350,7 @@ public class PanelAbsensiSantri extends javax.swing.JPanel {
         jLabel11.setForeground(new java.awt.Color(107, 114, 128));
         jLabel11.setText("Izin");
 
-        jLabel12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Izin.png"))); // NOI18N
+        jLabel12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Izin.png"))); // NOI18N
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
         jPanel7.setLayout(jPanel7Layout);
@@ -384,7 +384,7 @@ public class PanelAbsensiSantri extends javax.swing.JPanel {
         jPanel8.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
         jPanel8.setPreferredSize(new java.awt.Dimension(252, 100));
 
-        jLabel13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Sakit.png"))); // NOI18N
+        jLabel13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Sakit.png"))); // NOI18N
 
         jLabel14.setForeground(new java.awt.Color(107, 114, 128));
         jLabel14.setText("Sakit");
@@ -428,7 +428,7 @@ public class PanelAbsensiSantri extends javax.swing.JPanel {
         jPanel9.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
         jPanel9.setPreferredSize(new java.awt.Dimension(252, 100));
 
-        jLabel17.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Alfa.png"))); // NOI18N
+        jLabel17.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Alfa.png"))); // NOI18N
 
         jLabel18.setForeground(new java.awt.Color(107, 114, 128));
         jLabel18.setText("Alfa");

@@ -315,7 +315,7 @@ public String getIdSantri(int baris) {
         btnTambahSantri.setBackground(new java.awt.Color(1, 87, 51));
         btnTambahSantri.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnTambahSantri.setForeground(new java.awt.Color(255, 255, 255));
-        btnTambahSantri.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/tambahSantri.png"))); // NOI18N
+        btnTambahSantri.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/tambahSantri.png"))); // NOI18N
         btnTambahSantri.setText("Tambah Santri");
         btnTambahSantri.setIconTextGap(10);
         btnTambahSantri.addActionListener(this::btnTambahSantriActionPerformed);
@@ -327,7 +327,7 @@ public String getIdSantri(int baris) {
         jPanel9.setLayout(new java.awt.BorderLayout());
 
         jLabel4.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/tulisanDataSantri.png"))); // NOI18N
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/tulisanDataSantri.png"))); // NOI18N
         jPanel9.add(jLabel4, java.awt.BorderLayout.CENTER);
 
         jPanel1.add(jPanel9, java.awt.BorderLayout.CENTER);
@@ -341,7 +341,7 @@ public String getIdSantri(int baris) {
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(107, 114, 128));
-        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Data notice.png"))); // NOI18N
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Data notice.png"))); // NOI18N
         jLabel3.setText("jLabel3");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -429,7 +429,7 @@ public String getIdSantri(int baris) {
 
         jLabel9.setBackground(new java.awt.Color(255, 255, 255));
         jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/cari.png"))); // NOI18N
+        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/cari.png"))); // NOI18N
         jLabel9.setMaximumSize(new java.awt.Dimension(30, 16));
         jLabel9.setMinimumSize(new java.awt.Dimension(30, 16));
         jLabel9.setPreferredSize(new java.awt.Dimension(30, 16));

@@ -52,12 +52,14 @@ public class modelKelas {
 
         return id;
     }
-    // Mengambil daftar kelas yang aktif
+   // Mengambil daftar kelas aktif yang belum memiliki wali kelas.
 public List<String> tampilNamaKelas() {
     List<String> daftar = new ArrayList<>();
 
+    // Hanya mengambil kelas yang belum memiliki wali kelas.
     String sql = "SELECT nama_kelas FROM kelas "
                + "WHERE status = 'AKTIF' "
+               + "AND id_guru IS NULL "
                + "ORDER BY nama_kelas ASC";
 
     try {
@@ -70,6 +72,7 @@ public List<String> tampilNamaKelas() {
         try (PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
+            // Memasukkan nama kelas yang tersedia ke dalam daftar.
             while (rs.next()) {
                 daftar.add(rs.getString("nama_kelas"));
             }
@@ -83,5 +86,92 @@ public List<String> tampilNamaKelas() {
     }
 
     return daftar;
+}
+
+// Menghubungkan guru sebagai wali kelas
+public boolean aturWaliKelas(String idKelas, String idGuru) {
+    String sql = "UPDATE kelas SET id_guru = ? "
+               + "WHERE id_kelas = ? AND id_guru IS NULL";
+
+    try {
+        Connection conn = koneksi.getConnection();
+
+        if (conn == null) {
+            return false;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, idGuru);
+            ps.setString(2, idKelas);
+
+            return ps.executeUpdate() > 0;
+
+        } finally {
+            conn.close();
+        }
+
+    } catch (SQLException e) {
+        System.out.println("Gagal mengatur wali kelas: " + e.getMessage());
+        return false;
+    }
+}
+// Mencari ID kelas berdasarkan ID guru yang menjadi wali kelas.
+public String cariIdKelasBerdasarkanGuru(String idGuru) {
+
+    String id = null;
+
+    String sql = "SELECT id_kelas FROM kelas WHERE id_guru = ?";
+
+    try {
+        Connection conn = koneksi.getConnection();
+
+        if (conn == null) {
+            return null;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, idGuru);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    id = rs.getString("id_kelas");
+                }
+            }
+
+        } finally {
+            conn.close();
+        }
+
+    } catch (SQLException e) {
+        System.out.println("Gagal mencari kelas wali: " + e.getMessage());
+    }
+
+    return id;
+}
+
+// Melepaskan penugasan guru dari kelas sebelumnya.
+public boolean lepasWaliKelas(String idGuru) {
+
+    String sql = "UPDATE kelas SET id_guru = NULL WHERE id_guru = ?";
+
+    try {
+        Connection conn = koneksi.getConnection();
+
+        if (conn == null) {
+            return false;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, idGuru);
+            return ps.executeUpdate() >= 0;
+
+        } finally {
+            conn.close();
+        }
+
+    } catch (SQLException e) {
+        System.out.println("Gagal melepas wali kelas: " + e.getMessage());
+        return false;
+    }
 }
 }

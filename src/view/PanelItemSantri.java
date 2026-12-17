@@ -88,7 +88,7 @@ public class PanelItemSantri extends javax.swing.JPanel {
         jButton1.setBackground(new java.awt.Color(1, 87, 51));
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/printer white.png"))); // NOI18N
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/printer white.png"))); // NOI18N
         jButton1.setText("Cetak");
         jButton1.setIconTextGap(8);
 

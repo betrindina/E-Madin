@@ -133,10 +133,10 @@ public class PopUpUbahKeteranganAbsensi extends javax.swing.JDialog {
         jPanel5.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 1, 20, 1));
         jPanel5.setLayout(new java.awt.BorderLayout());
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/judulPopUpUbahKeterangan.png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/judulPopUpUbahKeterangan.png"))); // NOI18N
         jPanel5.add(jLabel1, java.awt.BorderLayout.CENTER);
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Silang Pop up.png"))); // NOI18N
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Silang Pop up.png"))); // NOI18N
         jLabel2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jLabel2.setPreferredSize(new java.awt.Dimension(25, 18));
         jPanel5.add(jLabel2, java.awt.BorderLayout.LINE_END);
@@ -205,7 +205,7 @@ public class PopUpUbahKeteranganAbsensi extends javax.swing.JDialog {
         jPanel10.setPreferredSize(new java.awt.Dimension(568, 40));
         jPanel10.setLayout(new java.awt.BorderLayout());
 
-        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Informasi Pop Up catat ketidakhadiran.png"))); // NOI18N
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Informasi Pop Up catat ketidakhadiran.png"))); // NOI18N
         jPanel10.add(jLabel3, java.awt.BorderLayout.CENTER);
 
         jPanel9.add(jPanel10, java.awt.BorderLayout.PAGE_END);

@@ -115,13 +115,13 @@ btnHapus = new JButton(ambilIkon("hapus.png"));
   // Mengambil gambar ikon dari package emadin.asset
 private ImageIcon ambilIkon(String namaFile) {
     java.net.URL lokasi = getClass().getResource(
-            "/asset/" + namaFile
+            "/emadin/asset/" + namaFile
     );
 
     // Memastikan file ikon ditemukan
     if (lokasi == null) {
         throw new IllegalArgumentException(
-                "Ikon tidak ditemukan: /asset/" + namaFile
+                "Ikon tidak ditemukan: /emadin/asset/" + namaFile
         );
     }
 

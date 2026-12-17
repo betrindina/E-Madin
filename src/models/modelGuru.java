@@ -18,17 +18,37 @@ import java.util.UUID;
  */
 public class modelGuru {
         // Atribut untuk menyimpan data guru
-    private String idGuru, nama, telepon, status;
+    private String idGuru, nama, jenisKelamin, telepon, alamat, status;
+     private String namaKelas;
      
     public modelGuru() {
     }
 
-    public modelGuru(String idGuru, String nama, String telepon, String status) {
-        this.idGuru = idGuru;
-        this.nama = nama;
-        this.telepon = telepon;
-        this.status = status;
-    }
+    public modelGuru(String idGuru, String nama, String jenisKelamin,
+        String telepon, String alamat, String status) {
+    this.idGuru = idGuru;
+    this.nama = nama;
+    this.jenisKelamin = jenisKelamin;
+    this.telepon = telepon;
+    this.alamat = alamat;
+    this.status = status;
+}
+    // Constructor untuk menampilkan data guru beserta wali kelas.
+public modelGuru(String idGuru, String nama, String jenisKelamin,
+        String telepon, String alamat, String status, String namaKelas) {
+
+    this.idGuru = idGuru;
+    this.nama = nama;
+    this.jenisKelamin = jenisKelamin;
+    this.telepon = telepon;
+    this.alamat = alamat;
+    this.status = status;
+    this.namaKelas = namaKelas;
+}
+// Mengambil nama kelas yang menjadi tanggung jawab guru.
+public String getNamaKelas() {
+    return namaKelas;
+}
         public String getIdGuru() {
         return idGuru;
     }
@@ -60,18 +80,37 @@ public class modelGuru {
     public void setStatus(String status) {
         this.status = status;
     }
+    public String getJenisKelamin() {
+    return jenisKelamin;
+}
+
+public void setJenisKelamin(String jenisKelamin) {
+    this.jenisKelamin = jenisKelamin;
+}
+
+public String getAlamat() {
+    return alamat;
+}
+
+public void setAlamat(String alamat) {
+    this.alamat = alamat;
+}
         public boolean tambah() {
-        String sql = "INSERT INTO guru (id_guru, nama, telepon, status) VALUES (?, ?, ?, ?)";
+       String sql = "INSERT INTO guru "
+        + "(id_guru, nama, jenis_kelamin, telepon, alamat, status) "
+        + "VALUES (?, ?, ?, ?, ?, ?)";
 
         try {
             Connection conn = koneksi.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql);
 
-            ps.setString(1, idGuru);
-            ps.setString(2, nama);
-            ps.setString(3, telepon);
-            ps.setString(4, status);
-
+           ps.setString(1, idGuru);
+ps.setString(2, nama);
+ps.setString(3, jenisKelamin);
+ps.setString(4, telepon);
+ps.setString(5, alamat);
+ps.setString(6, status);;
+       
             return ps.executeUpdate() > 0;
 
         } catch (SQLException e) {
@@ -80,16 +119,19 @@ public class modelGuru {
         }
     }
             public boolean ubah() {
-        String sql = "UPDATE guru SET nama=?, telepon=?, status=? WHERE id_guru=?";
+       String sql = "UPDATE guru SET nama=?, jenis_kelamin=?, "
+        + "telepon=?, alamat=?, status=? WHERE id_guru=?";
 
         try {
             Connection conn = koneksi.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql);
 
             ps.setString(1, nama);
-            ps.setString(2, telepon);
-            ps.setString(3, status);
-            ps.setString(4, idGuru);
+ps.setString(2, jenisKelamin);
+ps.setString(3, telepon);
+ps.setString(4, alamat);
+ps.setString(5, status);
+ps.setString(6, idGuru);
 
             return ps.executeUpdate() > 0;
 
@@ -114,34 +156,50 @@ public class modelGuru {
             return false;
         }
     }
-        // Menampilkan seluruh data guru berdasarkan urutan nama
-        public List<modelGuru> tampilSemua() {
-        List<modelGuru> daftar = new ArrayList<>();
+      // Menampilkan seluruh data guru beserta nama wali kelas.
+public List<modelGuru> tampilSemua() {
+    List<modelGuru> daftar = new ArrayList<>();
 
-        String sql = "SELECT * FROM guru";
+    String sql = "SELECT g.*, k.nama_kelas AS nama_kelas_wali "
+            + "FROM guru g "
+            + "LEFT JOIN kelas k ON g.id_guru = k.id_guru "
+            + "ORDER BY g.nama ASC";
 
-        try {
-            Connection conn = koneksi.getConnection();
-            PreparedStatement ps = conn.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();
+    try {
+        Connection conn = koneksi.getConnection();
+
+        if (conn == null) {
+            return daftar;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                 // Membuat objek guru menggunakan constructor berparameter
+                // Membuat objek guru dari hasil query.
                 modelGuru guru = new modelGuru(
                         rs.getString("id_guru"),
                         rs.getString("nama"),
+                        rs.getString("jenis_kelamin"),
                         rs.getString("telepon"),
-                        rs.getString("status")
+                        rs.getString("alamat"),
+                        rs.getString("status"),
+                        rs.getString("nama_kelas_wali")
                 );
 
                 daftar.add(guru);
             }
 
-        } catch (SQLException e) {
-            System.out.println("TGagal menampilkan guru" + e.getMessage());
+        } finally {
+            conn.close();
         }
 
-        return daftar;
+    } catch (SQLException e) {
+        System.out.println("Gagal menampilkan guru: " + e.getMessage());
     }
+
+    return daftar;
+}
+
 }
 

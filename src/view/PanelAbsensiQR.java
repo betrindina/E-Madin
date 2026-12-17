@@ -136,7 +136,7 @@ public class PanelAbsensiQR extends javax.swing.JPanel {
         lStatusCamera.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(154, 188, 159)));
 
         pCamera.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        pCamera.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Camera attendance viewport.png"))); // NOI18N
+        pCamera.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Camera attendance viewport.png"))); // NOI18N
         pCamera.setPreferredSize(new java.awt.Dimension(150, 150));
 
         bCamera.setBackground(new java.awt.Color(1, 87, 51));

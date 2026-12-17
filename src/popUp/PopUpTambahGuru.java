@@ -3,13 +3,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package popUp;
-
+import java.util.List;
+import javax.swing.JOptionPane;
 /**
  *
  * @author HP 14s Ryzen
  */
 public class PopUpTambahGuru extends javax.swing.JDialog {
-    
+    private boolean disimpan = false;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PopUpTambahGuru.class.getName());
 
     /**
@@ -18,7 +19,133 @@ public class PopUpTambahGuru extends javax.swing.JDialog {
     public PopUpTambahGuru(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+         aturComboBox();
+
+         // Mengatur ukuran popup agar lebih lebar dan nyaman dilihat.
+    setSize(750, 430);
+
+    // Memastikan popup tampil di tengah layar.
+    setLocationRelativeTo(parent);
+    
+    jButton2.addActionListener(e -> simpanForm());
     }
+    // Mengatur pilihan ComboBox
+private void aturComboBox() {
+    jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(
+            new String[]{ "Laki-laki", "Perempuan"}
+    ));
+
+    jComboBox3.setModel(new javax.swing.DefaultComboBoxModel<>(
+            new String[]{ "AKTIF", "NONAKTIF"}
+    ));
+
+    jComboBox1.removeAllItems();
+    jComboBox1.addItem("Tidak menjadi wali kelas");
+}
+// Mengisi daftar kelas yang tersedia sebagai wali kelas
+public void setDaftarKelas(List<String> daftarKelas) {
+    jComboBox1.removeAllItems();
+    jComboBox1.addItem("Tidak menjadi wali kelas");
+
+    for (String kelas : daftarKelas) {
+        jComboBox1.addItem(kelas);
+    }
+   
+}
+public String getJenisKelamin() {
+    String jenisKelamin = jComboBox2.getSelectedItem().toString();
+
+    if (jenisKelamin.equals("Laki-laki")) {
+        return "L";
+    } else if (jenisKelamin.equals("Perempuan")) {
+        return "P";
+    }
+
+    return null;
+}
+ public String getNama() {
+    return jTextField2.getText().trim();
+}
+public String getTelepon() {
+    return jTextField4.getText().trim();
+}
+
+public String getAlamat() {
+    return jTextField5.getText().trim();
+}
+
+public String getWaliKelas() {
+    String kelas = (String) jComboBox1.getSelectedItem();
+
+    if (kelas == null || kelas.equals("Tidak menjadi wali kelas")) {
+        return null;
+    }
+
+    return kelas;
+}
+
+public String getStatus() {
+    String status = (String) jComboBox3.getSelectedItem();
+
+    if (status == null || status.equals("Pilih Status")) {
+        return null;
+    }
+
+    return status;
+}
+
+public boolean isDisimpan() {
+    return disimpan;
+}
+// Validasi input sebelum diteruskan ke controller
+private void simpanForm() {
+    if (getNama().isEmpty()) {
+        JOptionPane.showMessageDialog(this,
+                "Nama lengkap wajib diisi!",
+                "Peringatan",
+                JOptionPane.WARNING_MESSAGE);
+        jTextField2.requestFocus();
+        return;
+    }
+
+    if (getJenisKelamin() == null) {
+        JOptionPane.showMessageDialog(this,
+                "Silakan pilih jenis kelamin!",
+                "Peringatan",
+                JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    if (getTelepon().isEmpty()) {
+        JOptionPane.showMessageDialog(this,
+                "Nomor telepon wajib diisi!",
+                "Peringatan",
+                JOptionPane.WARNING_MESSAGE);
+        jTextField4.requestFocus();
+        return;
+    }
+
+    if (!getTelepon().matches("[0-9]{1,20}")) {
+        JOptionPane.showMessageDialog(this,
+                "Nomor telepon hanya boleh berisi angka, maksimal 20 digit!",
+                "Peringatan",
+                JOptionPane.WARNING_MESSAGE);
+        jTextField4.requestFocus();
+        return;
+    }
+
+    if (getStatus() == null) {
+        JOptionPane.showMessageDialog(this,
+                "Silakan pilih status guru!",
+                "Peringatan",
+                JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    disimpan = true;
+    dispose();
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -62,17 +189,18 @@ public class PopUpTambahGuru extends javax.swing.JDialog {
         getContentPane().setLayout(new java.awt.CardLayout());
 
         jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 15, 15, 15));
-        jPanel1.setMinimumSize(new java.awt.Dimension(600, 447));
+        jPanel1.setMaximumSize(new java.awt.Dimension(630, 347));
+        jPanel1.setMinimumSize(new java.awt.Dimension(630, 347));
         jPanel1.setLayout(new java.awt.BorderLayout());
 
         jPanel2.setMinimumSize(new java.awt.Dimension(600, 68));
         jPanel2.setPreferredSize(new java.awt.Dimension(600, 68));
         jPanel2.setLayout(new java.awt.BorderLayout());
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Tambah Guru.png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Tambah Guru.png"))); // NOI18N
         jPanel2.add(jLabel1, java.awt.BorderLayout.LINE_START);
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/x.png"))); // NOI18N
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/x.png"))); // NOI18N
         jPanel2.add(jLabel2, java.awt.BorderLayout.LINE_END);
 
         jPanel1.add(jPanel2, java.awt.BorderLayout.PAGE_START);
@@ -81,7 +209,7 @@ public class PopUpTambahGuru extends javax.swing.JDialog {
         jPanel3.setMinimumSize(new java.awt.Dimension(600, 100));
         jPanel3.setLayout(new java.awt.BorderLayout());
 
-        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Account notice.png"))); // NOI18N
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Account notice.png"))); // NOI18N
         jPanel3.add(jLabel3, java.awt.BorderLayout.PAGE_START);
 
         jButton1.setText("Batal");
@@ -90,7 +218,7 @@ public class PopUpTambahGuru extends javax.swing.JDialog {
 
         jButton2.setBackground(new java.awt.Color(1, 87, 51));
         jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/check.png"))); // NOI18N
+        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/check.png"))); // NOI18N
         jButton2.setText("Simpan Guru");
         jButton2.setPreferredSize(new java.awt.Dimension(106, 36));
 
@@ -99,7 +227,7 @@ public class PopUpTambahGuru extends javax.swing.JDialog {
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
-                .addContainerGap(369, Short.MAX_VALUE)
+                .addContainerGap(399, Short.MAX_VALUE)
                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -128,8 +256,6 @@ public class PopUpTambahGuru extends javax.swing.JDialog {
         jLabel5.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel5.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel12.add(jLabel5, java.awt.BorderLayout.PAGE_START);
-
-        jTextField2.setText("Nama Lengkap Guru");
         jPanel12.add(jTextField2, java.awt.BorderLayout.CENTER);
 
         jPanel5.add(jPanel12);
@@ -156,8 +282,6 @@ public class PopUpTambahGuru extends javax.swing.JDialog {
         jLabel7.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel7.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel14.add(jLabel7, java.awt.BorderLayout.PAGE_START);
-
-        jTextField4.setText("jTextField1");
         jPanel14.add(jTextField4, java.awt.BorderLayout.CENTER);
 
         jPanel5.add(jPanel14);
@@ -170,8 +294,6 @@ public class PopUpTambahGuru extends javax.swing.JDialog {
         jLabel8.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel8.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel15.add(jLabel8, java.awt.BorderLayout.PAGE_START);
-
-        jTextField5.setText("jTextField1");
         jPanel15.add(jTextField5, java.awt.BorderLayout.CENTER);
 
         jPanel5.add(jPanel15);
@@ -213,6 +335,9 @@ public class PopUpTambahGuru extends javax.swing.JDialog {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
+        // Menutup popup tanpa menyimpan data guru.
+    disimpan = false;
+    dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**

@@ -19,7 +19,54 @@ public class PopUpDetailGuru extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
     }
+// Mengisi informasi detail guru dari database.
+public void isiDetailGuru(models.modelGuru data) {
 
+    // Menampilkan nama lengkap guru.
+    lNamaLengkap.setText(data.getNama());
+    lNama.setText(data.getNama());
+
+    // Menampilkan informasi singkat di bagian atas.
+    jLabel6.setText(
+            "Telepon " + data.getTelepon()
+            + " • Status " + data.getStatus()
+    );
+
+    // Menampilkan jenis kelamin.
+    String jenisKelamin = "P".equals(data.getJenisKelamin())
+            ? "Perempuan" : "Laki-laki";
+
+    lJenisKelamin.setText(jenisKelamin);
+
+    // Menampilkan nomor telepon.
+    lNo.setText(data.getTelepon());
+
+    // Menampilkan alamat.
+    lAlamat.setText(
+            data.getAlamat() == null || data.getAlamat().isEmpty()
+            ? "-" : data.getAlamat()
+    );
+
+    // Menampilkan kelas yang menjadi tanggung jawab guru.
+    lKelas.setText(
+            data.getNamaKelas() == null
+            ? "-" : data.getNamaKelas()
+    );
+
+    // Menampilkan status guru.
+    lStatus.setText(data.getStatus());
+
+    // Mengatur warna status sesuai kondisi guru.
+    if ("AKTIF".equalsIgnoreCase(data.getStatus())) {
+        lStatus.setForeground(new java.awt.Color(22, 163, 74));
+        jLabel4.setText("• Aktif");
+        jLabel4.setForeground(new java.awt.Color(22, 163, 74));
+    } else {
+        lStatus.setForeground(new java.awt.Color(220, 38, 38));
+        jLabel4.setText("• Nonaktif");
+        jLabel4.setForeground(new java.awt.Color(220, 38, 38));
+    }
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -33,33 +80,30 @@ public class PopUpDetailGuru extends javax.swing.JDialog {
         jPanel2 = new javax.swing.JPanel();
         jPanel5 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
+        btnTutup = new javax.swing.JButton();
         jPanel6 = new javax.swing.JPanel();
         jPanel7 = new javax.swing.JPanel();
-        jPanel8 = new javax.swing.JPanel();
-        jLabel3 = new javax.swing.JLabel();
         jPanel9 = new javax.swing.JPanel();
         jPanel11 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
         jPanel10 = new javax.swing.JPanel();
-        jLabel5 = new javax.swing.JLabel();
+        lNamaLengkap = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         jPanel12 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
+        lNama = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
-        jLabel13 = new javax.swing.JLabel();
+        lJenisKelamin = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
+        lNo = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
+        lAlamat = new javax.swing.JLabel();
         jLabel17 = new javax.swing.JLabel();
-        jLabel15 = new javax.swing.JLabel();
+        lKelas = new javax.swing.JLabel();
         jLabel16 = new javax.swing.JLabel();
-        jLabel18 = new javax.swing.JLabel();
+        lStatus = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -75,13 +119,8 @@ public class PopUpDetailGuru extends javax.swing.JDialog {
         jPanel5.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(229, 231, 235)));
         jPanel5.setLayout(new java.awt.BorderLayout());
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Header Detail Guru.png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Header Detail Guru.png"))); // NOI18N
         jPanel5.add(jLabel1, java.awt.BorderLayout.CENTER);
-
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Close X.png"))); // NOI18N
-        jLabel2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jLabel2.setPreferredSize(new java.awt.Dimension(25, 18));
-        jPanel5.add(jLabel2, java.awt.BorderLayout.LINE_END);
 
         jPanel2.add(jPanel5, java.awt.BorderLayout.CENTER);
 
@@ -94,21 +133,22 @@ public class PopUpDetailGuru extends javax.swing.JDialog {
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
         jPanel4.setPreferredSize(new java.awt.Dimension(410, 40));
 
-        jButton1.setText("Tutup");
-        jButton1.setPreferredSize(new java.awt.Dimension(58, 36));
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        btnTutup.setText("Tutup");
+        btnTutup.setPreferredSize(new java.awt.Dimension(58, 36));
+        btnTutup.addActionListener(this::btnTutupActionPerformed);
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                .addGap(0, 336, Short.MAX_VALUE)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(157, Short.MAX_VALUE)
+                .addComponent(btnTutup, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(139, 139, 139))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
+            .addComponent(btnTutup, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
         );
 
         jPanel3.add(jPanel4, java.awt.BorderLayout.PAGE_END);
@@ -119,18 +159,6 @@ public class PopUpDetailGuru extends javax.swing.JDialog {
         jPanel7.setBackground(new java.awt.Color(255, 255, 255));
         jPanel7.setPreferredSize(new java.awt.Dimension(410, 45));
         jPanel7.setLayout(new java.awt.BorderLayout(2, 0));
-
-        jPanel8.setBackground(new java.awt.Color(231, 242, 233));
-        jPanel8.setPreferredSize(new java.awt.Dimension(45, 45));
-        jPanel8.setLayout(new java.awt.BorderLayout());
-
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(0, 54, 32));
-        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel3.setText("UA");
-        jPanel8.add(jLabel3, java.awt.BorderLayout.CENTER);
-
-        jPanel7.add(jPanel8, java.awt.BorderLayout.LINE_START);
 
         jPanel9.setBackground(new java.awt.Color(255, 255, 255));
         jPanel9.setBorder(javax.swing.BorderFactory.createEmptyBorder(11, 1, 11, 1));
@@ -153,10 +181,10 @@ public class PopUpDetailGuru extends javax.swing.JDialog {
         jPanel10.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 10, 1, 1));
         jPanel10.setLayout(new java.awt.GridLayout(2, 1));
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(31, 41, 55));
-        jLabel5.setText("Ust. Afif Bagastama, S.Pd.");
-        jPanel10.add(jLabel5);
+        lNamaLengkap.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        lNamaLengkap.setForeground(new java.awt.Color(31, 41, 55));
+        lNamaLengkap.setText("Ust. Afif Bagastama, S.Pd.");
+        jPanel10.add(lNamaLengkap);
 
         jLabel6.setText("Telepon 081234560001 • Status Aktif");
         jPanel10.add(jLabel6);
@@ -173,65 +201,65 @@ public class PopUpDetailGuru extends javax.swing.JDialog {
         jLabel7.setText("Nama Lengkap");
         jPanel12.add(jLabel7);
 
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(31, 41, 55));
-        jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        jLabel8.setText("Ust. Afif Bagastama, S.Pd.");
-        jPanel12.add(jLabel8);
+        lNama.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lNama.setForeground(new java.awt.Color(31, 41, 55));
+        lNama.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lNama.setText("Ust. Afif Bagastama, S.Pd.");
+        jPanel12.add(lNama);
 
         jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel11.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel11.setText("Jenis Kelamin");
         jPanel12.add(jLabel11);
 
-        jLabel13.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel13.setForeground(new java.awt.Color(31, 41, 55));
-        jLabel13.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        jLabel13.setText("Laki-laki");
-        jPanel12.add(jLabel13);
+        lJenisKelamin.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lJenisKelamin.setForeground(new java.awt.Color(31, 41, 55));
+        lJenisKelamin.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lJenisKelamin.setText("Laki-laki");
+        jPanel12.add(lJenisKelamin);
 
         jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel12.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel12.setText("Nomor telepon");
         jPanel12.add(jLabel12);
 
-        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(31, 41, 55));
-        jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        jLabel10.setText("081234560001");
-        jPanel12.add(jLabel10);
+        lNo.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lNo.setForeground(new java.awt.Color(31, 41, 55));
+        lNo.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lNo.setText("081234560001");
+        jPanel12.add(lNo);
 
         jLabel14.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel14.setText("Alamat");
         jPanel12.add(jLabel14);
 
-        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel9.setForeground(new java.awt.Color(31, 41, 55));
-        jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        jLabel9.setText("Tanjunganom, Nganjuk");
-        jPanel12.add(jLabel9);
+        lAlamat.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lAlamat.setForeground(new java.awt.Color(31, 41, 55));
+        lAlamat.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lAlamat.setText("Tanjunganom, Nganjuk");
+        jPanel12.add(lAlamat);
 
         jLabel17.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel17.setText("Kelas");
         jPanel12.add(jLabel17);
 
-        jLabel15.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel15.setForeground(new java.awt.Color(31, 41, 55));
-        jLabel15.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        jLabel15.setText("S1A");
-        jPanel12.add(jLabel15);
+        lKelas.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lKelas.setForeground(new java.awt.Color(31, 41, 55));
+        lKelas.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lKelas.setText("S1A");
+        jPanel12.add(lKelas);
 
         jLabel16.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel16.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel16.setText("Status");
         jPanel12.add(jLabel16);
 
-        jLabel18.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel18.setForeground(new java.awt.Color(31, 41, 55));
-        jLabel18.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        jLabel18.setText("Aktif");
-        jPanel12.add(jLabel18);
+        lStatus.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lStatus.setForeground(new java.awt.Color(31, 41, 55));
+        lStatus.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lStatus.setText("Aktif");
+        jPanel12.add(lStatus);
 
         jPanel6.add(jPanel12, java.awt.BorderLayout.CENTER);
 
@@ -244,9 +272,10 @@ public class PopUpDetailGuru extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnTutupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTutupActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnTutupActionPerformed
 
     /**
      * @param args the command line arguments
@@ -286,25 +315,16 @@ public class PopUpDetailGuru extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton btnTutup;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
-    private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
-    private javax.swing.JLabel jLabel18;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel11;
@@ -315,7 +335,13 @@ public class PopUpDetailGuru extends javax.swing.JDialog {
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
-    private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
+    private javax.swing.JLabel lAlamat;
+    private javax.swing.JLabel lJenisKelamin;
+    private javax.swing.JLabel lKelas;
+    private javax.swing.JLabel lNama;
+    private javax.swing.JLabel lNamaLengkap;
+    private javax.swing.JLabel lNo;
+    private javax.swing.JLabel lStatus;
     // End of variables declaration//GEN-END:variables
 }

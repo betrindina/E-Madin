@@ -193,7 +193,7 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
         jComboBox1.setBorder(null);
 
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/filter.png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/filter.png"))); // NOI18N
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
@@ -264,7 +264,7 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
         jButton4.setBackground(new java.awt.Color(1, 87, 51));
         jButton4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButton4.setForeground(new java.awt.Color(255, 255, 255));
-        jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Save.png"))); // NOI18N
+        jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Save.png"))); // NOI18N
         jButton4.setText("Simpan Perubahan");
         jButton4.setIconTextGap(10);
         jButton4.addActionListener(this::jButton4ActionPerformed);
@@ -361,7 +361,7 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
         jPanel23.setLayout(new java.awt.BorderLayout(5, 0));
 
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/E-Madin Logo Id Card.png"))); // NOI18N
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/E-Madin Logo Id Card.png"))); // NOI18N
         jPanel23.add(jLabel3, java.awt.BorderLayout.LINE_START);
 
         jPanel25.setBackground(new java.awt.Color(0, 54, 32));
@@ -389,7 +389,7 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
         jPanel31.setLayout(new java.awt.BorderLayout());
 
         jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Foto santri.png"))); // NOI18N
+        jLabel14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Foto santri.png"))); // NOI18N
         jPanel31.add(jLabel14, java.awt.BorderLayout.CENTER);
 
         jPanel29.add(jPanel31, java.awt.BorderLayout.LINE_START);
@@ -469,7 +469,7 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
         jPanel27.setLayout(new java.awt.BorderLayout(5, 0));
 
         jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/E-Madin Logo Id Card.png"))); // NOI18N
+        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/E-Madin Logo Id Card.png"))); // NOI18N
         jPanel27.add(jLabel9, java.awt.BorderLayout.LINE_START);
 
         jPanel28.setBackground(new java.awt.Color(0, 54, 32));
@@ -497,7 +497,7 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
         jPanel32.setLayout(new java.awt.BorderLayout());
 
         jLabel15.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/QR Code.png"))); // NOI18N
+        jLabel15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/QR Code.png"))); // NOI18N
         jPanel32.add(jLabel15, java.awt.BorderLayout.CENTER);
 
         jPanel30.add(jPanel32, java.awt.BorderLayout.LINE_START);
@@ -604,7 +604,7 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
         jLabel23.setText("Pilih nama untuk melihat pratinjau kartu.");
 
         jButton1.setForeground(new java.awt.Color(31, 41, 55));
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/printer abu abu.png"))); // NOI18N
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/printer abu abu.png"))); // NOI18N
         jButton1.setText("Cetak Semua");
         jButton1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(229, 231, 235)));
         jButton1.setIconTextGap(8);
@@ -649,7 +649,7 @@ public class PanelIdCardSantri extends javax.swing.JPanel {
         jPanel16.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(229, 231, 235)));
 
         jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/search.png"))); // NOI18N
+        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/search.png"))); // NOI18N
 
         jTextField1.setText("Cari nama atau NIS...");
         jTextField1.setBorder(null);

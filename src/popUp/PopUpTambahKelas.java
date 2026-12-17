@@ -62,9 +62,9 @@ public class PopUpTambahKelas extends javax.swing.JDialog {
         jPanel2.setMinimumSize(new java.awt.Dimension(520, 90));
         jPanel2.setPreferredSize(new java.awt.Dimension(520, 90));
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Judul Kelas.png"))); // NOI18N
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Judul Kelas.png"))); // NOI18N
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/icondelete.png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/icondelete.png"))); // NOI18N
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);

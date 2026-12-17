@@ -197,7 +197,7 @@ public class FrameMain extends javax.swing.JFrame {
         jPanel3.setBackground(new java.awt.Color(1, 87, 51));
 
         jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Logo E Madin.png"))); // NOI18N
+        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Logo E Madin.png"))); // NOI18N
 
         jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(255, 255, 255));
@@ -240,7 +240,7 @@ public class FrameMain extends javax.swing.JFrame {
         btnLogout.setBackground(new java.awt.Color(254, 226, 226));
         btnLogout.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnLogout.setForeground(new java.awt.Color(185, 28, 28));
-        btnLogout.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Log Out.png"))); // NOI18N
+        btnLogout.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Log Out.png"))); // NOI18N
         btnLogout.setText("Log Out");
         btnLogout.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 0));
         btnLogout.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -317,13 +317,13 @@ public class FrameMain extends javax.swing.JFrame {
         ButtonSidebarGroup.add(btnDashboard);
         btnDashboard.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnDashboard.setForeground(new java.awt.Color(255, 255, 255));
-        btnDashboard.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Dashboard.png"))); // NOI18N
+        btnDashboard.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Dashboard.png"))); // NOI18N
         btnDashboard.setText("Dashboard");
         btnDashboard.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 0));
         btnDashboard.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnDashboard.setIconTextGap(15);
         btnDashboard.setPreferredSize(new java.awt.Dimension(188, 34));
-        btnDashboard.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Dashboard On.png"))); // NOI18N
+        btnDashboard.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Dashboard On.png"))); // NOI18N
         btnDashboard.addActionListener(this::btnDashboardActionPerformed);
         jPanel8.add(btnDashboard);
 
@@ -331,13 +331,13 @@ public class FrameMain extends javax.swing.JFrame {
         ButtonSidebarGroup.add(btnDataSantri);
         btnDataSantri.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnDataSantri.setForeground(new java.awt.Color(255, 255, 255));
-        btnDataSantri.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Data Santri.png"))); // NOI18N
+        btnDataSantri.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Data Santri.png"))); // NOI18N
         btnDataSantri.setText("Data Santri");
         btnDataSantri.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 0));
         btnDataSantri.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnDataSantri.setIconTextGap(15);
         btnDataSantri.setPreferredSize(new java.awt.Dimension(188, 34));
-        btnDataSantri.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Data Santri On.png"))); // NOI18N
+        btnDataSantri.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Data Santri On.png"))); // NOI18N
         btnDataSantri.addActionListener(this::btnDataSantriActionPerformed);
         jPanel8.add(btnDataSantri);
 
@@ -345,13 +345,13 @@ public class FrameMain extends javax.swing.JFrame {
         ButtonSidebarGroup.add(btnDataKelas);
         btnDataKelas.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnDataKelas.setForeground(new java.awt.Color(255, 255, 255));
-        btnDataKelas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Data Kelas.png"))); // NOI18N
+        btnDataKelas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Data Kelas.png"))); // NOI18N
         btnDataKelas.setText("Data Kelas");
         btnDataKelas.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 0));
         btnDataKelas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnDataKelas.setIconTextGap(15);
         btnDataKelas.setPreferredSize(new java.awt.Dimension(188, 34));
-        btnDataKelas.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Data Kelas On.png"))); // NOI18N
+        btnDataKelas.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Data Kelas On.png"))); // NOI18N
         btnDataKelas.addActionListener(this::btnDataKelasActionPerformed);
         jPanel8.add(btnDataKelas);
 
@@ -359,13 +359,13 @@ public class FrameMain extends javax.swing.JFrame {
         ButtonSidebarGroup.add(btnDataGuru);
         btnDataGuru.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnDataGuru.setForeground(new java.awt.Color(255, 255, 255));
-        btnDataGuru.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Data Guru.png"))); // NOI18N
+        btnDataGuru.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Data Guru.png"))); // NOI18N
         btnDataGuru.setText("Data Guru");
         btnDataGuru.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 0));
         btnDataGuru.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnDataGuru.setIconTextGap(15);
         btnDataGuru.setPreferredSize(new java.awt.Dimension(188, 34));
-        btnDataGuru.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Data Guru On.png"))); // NOI18N
+        btnDataGuru.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Data Guru On.png"))); // NOI18N
         btnDataGuru.addActionListener(this::btnDataGuruActionPerformed);
         jPanel8.add(btnDataGuru);
 
@@ -373,13 +373,13 @@ public class FrameMain extends javax.swing.JFrame {
         ButtonSidebarGroup.add(btnIdCard);
         btnIdCard.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnIdCard.setForeground(new java.awt.Color(255, 255, 255));
-        btnIdCard.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon ID Card Santri.png"))); // NOI18N
+        btnIdCard.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon ID Card Santri.png"))); // NOI18N
         btnIdCard.setText("ID Card Santri");
         btnIdCard.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 0));
         btnIdCard.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnIdCard.setIconTextGap(15);
         btnIdCard.setPreferredSize(new java.awt.Dimension(188, 34));
-        btnIdCard.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon ID CARD On.png"))); // NOI18N
+        btnIdCard.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon ID CARD On.png"))); // NOI18N
         btnIdCard.addActionListener(this::btnIdCardActionPerformed);
         jPanel8.add(btnIdCard);
 
@@ -387,13 +387,13 @@ public class FrameMain extends javax.swing.JFrame {
         ButtonSidebarGroup.add(btnJadwalKegiatan);
         btnJadwalKegiatan.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnJadwalKegiatan.setForeground(new java.awt.Color(255, 255, 255));
-        btnJadwalKegiatan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Jadwal Kegiatan.png"))); // NOI18N
+        btnJadwalKegiatan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Jadwal Kegiatan.png"))); // NOI18N
         btnJadwalKegiatan.setText("Jadwal Kegiatan");
         btnJadwalKegiatan.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 0));
         btnJadwalKegiatan.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnJadwalKegiatan.setIconTextGap(15);
         btnJadwalKegiatan.setPreferredSize(new java.awt.Dimension(188, 34));
-        btnJadwalKegiatan.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Jadwal Kegiatan On.png"))); // NOI18N
+        btnJadwalKegiatan.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Jadwal Kegiatan On.png"))); // NOI18N
         btnJadwalKegiatan.addActionListener(this::btnJadwalKegiatanActionPerformed);
         jPanel8.add(btnJadwalKegiatan);
 
@@ -401,13 +401,13 @@ public class FrameMain extends javax.swing.JFrame {
         ButtonSidebarGroup.add(btnAbsensiSantri);
         btnAbsensiSantri.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnAbsensiSantri.setForeground(new java.awt.Color(255, 255, 255));
-        btnAbsensiSantri.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Absensi Santri.png"))); // NOI18N
+        btnAbsensiSantri.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Absensi Santri.png"))); // NOI18N
         btnAbsensiSantri.setText("Absensi Santri");
         btnAbsensiSantri.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 0));
         btnAbsensiSantri.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnAbsensiSantri.setIconTextGap(15);
         btnAbsensiSantri.setPreferredSize(new java.awt.Dimension(188, 34));
-        btnAbsensiSantri.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Absensi Santri On.png"))); // NOI18N
+        btnAbsensiSantri.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Absensi Santri On.png"))); // NOI18N
         btnAbsensiSantri.addActionListener(this::btnAbsensiSantriActionPerformed);
         jPanel8.add(btnAbsensiSantri);
 
@@ -415,13 +415,13 @@ public class FrameMain extends javax.swing.JFrame {
         ButtonSidebarGroup.add(btnLaporan);
         btnLaporan.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnLaporan.setForeground(new java.awt.Color(255, 255, 255));
-        btnLaporan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Laporan.png"))); // NOI18N
+        btnLaporan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Laporan.png"))); // NOI18N
         btnLaporan.setText("Laporan");
         btnLaporan.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 0));
         btnLaporan.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnLaporan.setIconTextGap(15);
         btnLaporan.setPreferredSize(new java.awt.Dimension(188, 34));
-        btnLaporan.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Laporan On.png"))); // NOI18N
+        btnLaporan.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Laporan On.png"))); // NOI18N
         btnLaporan.addActionListener(this::btnLaporanActionPerformed);
         jPanel8.add(btnLaporan);
 
@@ -432,26 +432,26 @@ public class FrameMain extends javax.swing.JFrame {
         ButtonSidebarGroup.add(btnPengaturan);
         btnPengaturan.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnPengaturan.setForeground(new java.awt.Color(255, 255, 255));
-        btnPengaturan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Pengaturan.png"))); // NOI18N
+        btnPengaturan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Pengaturan.png"))); // NOI18N
         btnPengaturan.setText("Pengaturan");
         btnPengaturan.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 0));
         btnPengaturan.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnPengaturan.setIconTextGap(15);
         btnPengaturan.setPreferredSize(new java.awt.Dimension(188, 34));
-        btnPengaturan.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Pengaturan On.png"))); // NOI18N
+        btnPengaturan.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Pengaturan On.png"))); // NOI18N
         btnPengaturan.addActionListener(this::btnPengaturanActionPerformed);
 
         btnManajemenPengguna.setBackground(new java.awt.Color(1, 87, 51));
         ButtonSidebarGroup.add(btnManajemenPengguna);
         btnManajemenPengguna.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnManajemenPengguna.setForeground(new java.awt.Color(255, 255, 255));
-        btnManajemenPengguna.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Manajemen Pengguna.png"))); // NOI18N
+        btnManajemenPengguna.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Manajemen Pengguna.png"))); // NOI18N
         btnManajemenPengguna.setText("Manajemen Pengguna");
         btnManajemenPengguna.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 0));
         btnManajemenPengguna.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnManajemenPengguna.setIconTextGap(15);
         btnManajemenPengguna.setPreferredSize(new java.awt.Dimension(188, 34));
-        btnManajemenPengguna.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Manajemen Pengguna On.png"))); // NOI18N
+        btnManajemenPengguna.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Manajemen Pengguna On.png"))); // NOI18N
         btnManajemenPengguna.addActionListener(this::btnManajemenPenggunaActionPerformed);
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);

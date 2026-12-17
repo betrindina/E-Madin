@@ -106,7 +106,7 @@ public class PanelPengaturanJam extends javax.swing.JPanel {
         jButton4.setBackground(new java.awt.Color(1, 87, 51));
         jButton4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButton4.setForeground(new java.awt.Color(255, 255, 255));
-        jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Save.png"))); // NOI18N
+        jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Save.png"))); // NOI18N
         jButton4.setText("Simpan Perubahan");
         jButton4.setIconTextGap(10);
         jButton4.addActionListener(this::jButton4ActionPerformed);
@@ -376,7 +376,7 @@ public class PanelPengaturanJam extends javax.swing.JPanel {
         jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 15, 1, 15));
         jPanel1.setPreferredSize(new java.awt.Dimension(601, 60));
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Time icon.png"))); // NOI18N
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Time icon.png"))); // NOI18N
 
         jLabel22.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         jLabel22.setForeground(new java.awt.Color(31, 41, 55));
@@ -424,7 +424,7 @@ public class PanelPengaturanJam extends javax.swing.JPanel {
         jPanel3.setBackground(new java.awt.Color(231, 242, 233));
 
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/globe.png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/globe.png"))); // NOI18N
 
         jLabel3.setForeground(new java.awt.Color(0, 54, 32));
         jLabel3.setText("Semua jam menggunakan zona waktu WIB (UTC+7).");

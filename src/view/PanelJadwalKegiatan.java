@@ -72,7 +72,7 @@ public class PanelJadwalKegiatan extends javax.swing.JPanel {
         jButton2.setBackground(new java.awt.Color(255, 56, 60));
         jButton2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Hapus.png"))); // NOI18N
+        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Hapus.png"))); // NOI18N
         jButton2.setText("Tambah Dosen");
         jButton2.setIconTextGap(10);
         jButton2.addActionListener(this::jButton2ActionPerformed);
@@ -80,7 +80,7 @@ public class PanelJadwalKegiatan extends javax.swing.JPanel {
         jButton3.setBackground(new java.awt.Color(255, 141, 40));
         jButton3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButton3.setForeground(new java.awt.Color(255, 255, 255));
-        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Edit.png"))); // NOI18N
+        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Edit.png"))); // NOI18N
         jButton3.setText("Tambah Dosen");
         jButton3.setIconTextGap(10);
         jButton3.addActionListener(this::jButton3ActionPerformed);
@@ -88,7 +88,7 @@ public class PanelJadwalKegiatan extends javax.swing.JPanel {
         jButton4.setBackground(new java.awt.Color(1, 87, 51));
         jButton4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButton4.setForeground(new java.awt.Color(255, 255, 255));
-        jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/tambahSantri.png"))); // NOI18N
+        jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/tambahSantri.png"))); // NOI18N
         jButton4.setText("Tambah Dosen");
         jButton4.setIconTextGap(10);
         jButton4.addActionListener(this::jButton4ActionPerformed);

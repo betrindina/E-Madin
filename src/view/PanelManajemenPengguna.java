@@ -85,7 +85,7 @@ public class PanelManajemenPengguna extends javax.swing.JPanel {
         jButton2.setBackground(new java.awt.Color(1, 87, 51));
         jButton2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/tambahSantri.png"))); // NOI18N
+        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/tambahSantri.png"))); // NOI18N
         jButton2.setText("Tambah Pengguna");
         jButton2.setIconTextGap(10);
         jButton2.addActionListener(this::jButton2ActionPerformed);
@@ -97,7 +97,7 @@ public class PanelManajemenPengguna extends javax.swing.JPanel {
         jPanel9.setLayout(new java.awt.BorderLayout());
 
         jLabel4.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/ManajemenPengguna.png"))); // NOI18N
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/ManajemenPengguna.png"))); // NOI18N
         jPanel9.add(jLabel4, java.awt.BorderLayout.CENTER);
 
         jPanel1.add(jPanel9, java.awt.BorderLayout.CENTER);
@@ -194,7 +194,7 @@ public class PanelManajemenPengguna extends javax.swing.JPanel {
 
         jLabel9.setBackground(new java.awt.Color(255, 255, 255));
         jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/cari.png"))); // NOI18N
+        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/cari.png"))); // NOI18N
         jLabel9.setMaximumSize(new java.awt.Dimension(30, 16));
         jLabel9.setMinimumSize(new java.awt.Dimension(30, 16));
         jLabel9.setPreferredSize(new java.awt.Dimension(30, 16));

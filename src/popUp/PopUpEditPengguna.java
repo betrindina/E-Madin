@@ -69,10 +69,10 @@ public class PopUpEditPengguna extends javax.swing.JDialog {
         jPanel2.setPreferredSize(new java.awt.Dimension(600, 68));
         jPanel2.setLayout(new java.awt.BorderLayout());
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/editPengguna.png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/editPengguna.png"))); // NOI18N
         jPanel2.add(jLabel1, java.awt.BorderLayout.LINE_START);
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/x.png"))); // NOI18N
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/x.png"))); // NOI18N
         jPanel2.add(jLabel2, java.awt.BorderLayout.LINE_END);
 
         jPanel1.add(jPanel2, java.awt.BorderLayout.PAGE_START);
@@ -90,7 +90,7 @@ public class PopUpEditPengguna extends javax.swing.JDialog {
 
         jButton2.setBackground(new java.awt.Color(1, 87, 51));
         jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/check.png"))); // NOI18N
+        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/check.png"))); // NOI18N
         jButton2.setText("Simpan Pengguna");
         jButton2.setPreferredSize(new java.awt.Dimension(106, 36));
 

@@ -20,13 +20,29 @@ public popHapus(java.awt.Frame parent, boolean modal, String namaData) {
 public void setNamaSantri(String nama) {
     lblInfo.setText(
         "<html><div style='text-align:center; width:300px;'>"
-        + "Apakah Anda yakin ingin menghapus data santri "
+        + "Apakah Anda yakin ingin menghapus data santri<br> "
         + "<b>" + nama + "</b>?"
         + "</div></html>"
     );
 }
+// Mengatur keterangan popup sesuai jenis data.
+public void setNamaData(String jenisData, String nama) {
+    lblInfo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+
+    lblInfo.setText(
+            "<html><div style='text-align:center;'>"
+            + "Apakah Anda yakin ingin menghapus data"
+            + jenisData + "<br>"
+            + "<b>" + nama + "</b>?"
+            + "</div></html>"
+    );
+}
 // Mengecek apakah tombol Hapus ditekan
 public boolean isDikonfirmasi() {
+    return dikonfirmasi;
+}
+// Mengambil hasil konfirmasi penghapusan.
+public boolean isKonfirmasi() {
     return dikonfirmasi;
 }
 
@@ -51,7 +67,7 @@ public boolean isDikonfirmasi() {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Container (1).png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Container (1).png"))); // NOI18N
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel2.setText("Konfirmasi Hapus");

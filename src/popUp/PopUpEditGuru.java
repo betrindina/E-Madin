@@ -3,13 +3,19 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package popUp;
-
+import java.util.List;
+import javax.swing.JOptionPane;
+import models.modelGuru;
 /**
  *
  * @author HP 14s Ryzen
  */
 public class PopUpEditGuru extends javax.swing.JDialog {
-    
+    // Menyimpan ID guru yang sedang diedit.
+private String idGuru;
+
+// Menandai apakah perubahan data disimpan.
+private boolean disimpan = false;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PopUpEditGuru.class.getName());
 
     /**
@@ -18,7 +24,122 @@ public class PopUpEditGuru extends javax.swing.JDialog {
     public PopUpEditGuru(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+         // Mengatur pilihan jenis kelamin.
+    cJenisKelamin.setModel(new javax.swing.DefaultComboBoxModel<>(
+            new String[]{"Laki-laki", "Perempuan"}
+    ));
+
+    // Mengatur pilihan status.
+    cStatus.setModel(new javax.swing.DefaultComboBoxModel<>(
+            new String[]{"AKTIF", "NONAKTIF"}
+    ));
+
+    // Menghubungkan tombol Simpan dan Batal.
+    btnSimpan.addActionListener(e -> simpanForm());
+    btnBatal.addActionListener(e -> dispose());
     }
+
+    // Mengisi daftar kelas yang tersedia sebagai wali kelas.
+public void setDaftarKelas(List<String> daftarKelas) {
+    jComboBox1.removeAllItems();
+    jComboBox1.addItem("Tidak menjadi wali kelas");
+
+    for (String kelas : daftarKelas) {
+        jComboBox1.addItem(kelas);
+    }
+}
+
+// Mengisi form dengan data guru yang akan diedit.
+public void isiDataGuru(modelGuru data) {
+
+    idGuru = data.getIdGuru();
+
+    tNama.setText(data.getNama());
+    tNoTelpon.setText(data.getTelepon());
+    tAlamat.setText(data.getAlamat());
+
+    // Menyesuaikan pilihan jenis kelamin.
+    cJenisKelamin.setSelectedItem(
+            "P".equals(data.getJenisKelamin())
+            ? "Perempuan" : "Laki-laki"
+    );
+
+    // Menampilkan wali kelas sebelumnya.
+    jComboBox1.setSelectedItem(
+            data.getNamaKelas() == null
+            ? "Tidak menjadi wali kelas" : data.getNamaKelas()
+    );
+
+    // Menampilkan status sebelumnya.
+    cStatus.setSelectedItem(data.getStatus());
+}
+// Mengambil ID guru yang sedang diedit.
+public String getIdGuru() {
+    return idGuru;
+}
+
+// Mengambil nama guru.
+public String getNama() {
+    return tNama.getText().trim();
+}
+
+// Mengambil jenis kelamin.
+public String getJenisKelamin() {
+    return "Perempuan".equals(cJenisKelamin.getSelectedItem())
+            ? "P" : "L";
+}
+
+// Mengambil nomor telepon.
+public String getTelepon() {
+    return tNoTelpon.getText().trim();
+}
+
+// Mengambil alamat.
+public String getAlamat() {
+    return tAlamat.getText().trim();
+}
+
+// Mengambil pilihan wali kelas.
+public String getWaliKelas() {
+    String kelas = (String) jComboBox1.getSelectedItem();
+
+    if (kelas == null || kelas.equals("Tidak menjadi wali kelas")) {
+        return null;
+    }
+
+    return kelas;
+}
+
+// Mengambil status guru.
+public String getStatus() {
+    return (String) cStatus.getSelectedItem();
+}
+
+// Memeriksa apakah perubahan disimpan.
+public boolean isDisimpan() {
+    return disimpan;
+}
+
+// Memvalidasi data sebelum diteruskan ke controller.
+private void simpanForm() {
+
+    if (getNama().isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Nama lengkap wajib diisi!");
+        tNama.requestFocus();
+        return;
+    }
+
+    if (getTelepon().isEmpty()
+            || !getTelepon().matches("[0-9]{1,20}")) {
+        JOptionPane.showMessageDialog(this,
+                "Nomor telepon wajib diisi dan hanya boleh berisi angka, maksimal 20 digit!");
+        tNoTelpon.requestFocus();
+        return;
+    }
+
+    disimpan = true;
+    dispose();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -36,27 +157,27 @@ public class PopUpEditGuru extends javax.swing.JDialog {
         jPanel3 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        btnBatal = new javax.swing.JButton();
+        btnSimpan = new javax.swing.JButton();
         jPanel5 = new javax.swing.JPanel();
         jPanel12 = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
+        tNama = new javax.swing.JTextField();
         jPanel13 = new javax.swing.JPanel();
         jLabel6 = new javax.swing.JLabel();
-        jComboBox2 = new javax.swing.JComboBox<>();
+        cJenisKelamin = new javax.swing.JComboBox<>();
         jPanel14 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
-        jTextField4 = new javax.swing.JTextField();
+        tNoTelpon = new javax.swing.JTextField();
         jPanel15 = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
-        jTextField5 = new javax.swing.JTextField();
+        tAlamat = new javax.swing.JTextField();
         jPanel16 = new javax.swing.JPanel();
         jLabel9 = new javax.swing.JLabel();
         jComboBox1 = new javax.swing.JComboBox<>();
         jPanel17 = new javax.swing.JPanel();
         jLabel10 = new javax.swing.JLabel();
-        jComboBox3 = new javax.swing.JComboBox<>();
+        cStatus = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         getContentPane().setLayout(new java.awt.CardLayout());
@@ -69,10 +190,10 @@ public class PopUpEditGuru extends javax.swing.JDialog {
         jPanel2.setPreferredSize(new java.awt.Dimension(600, 68));
         jPanel2.setLayout(new java.awt.BorderLayout());
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/JudulPopUpEditGuru.png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/JudulPopUpEditGuru.png"))); // NOI18N
         jPanel2.add(jLabel1, java.awt.BorderLayout.LINE_START);
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/x.png"))); // NOI18N
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/x.png"))); // NOI18N
         jPanel2.add(jLabel2, java.awt.BorderLayout.LINE_END);
 
         jPanel1.add(jPanel2, java.awt.BorderLayout.PAGE_START);
@@ -81,18 +202,18 @@ public class PopUpEditGuru extends javax.swing.JDialog {
         jPanel3.setMinimumSize(new java.awt.Dimension(600, 100));
         jPanel3.setLayout(new java.awt.BorderLayout());
 
-        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Account notice.png"))); // NOI18N
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Account notice.png"))); // NOI18N
         jPanel3.add(jLabel3, java.awt.BorderLayout.PAGE_START);
 
-        jButton1.setText("Batal");
-        jButton1.setPreferredSize(new java.awt.Dimension(58, 36));
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        btnBatal.setText("Batal");
+        btnBatal.setPreferredSize(new java.awt.Dimension(58, 36));
+        btnBatal.addActionListener(this::btnBatalActionPerformed);
 
-        jButton2.setBackground(new java.awt.Color(1, 87, 51));
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/check.png"))); // NOI18N
-        jButton2.setText("Simpan Perubahan");
-        jButton2.setPreferredSize(new java.awt.Dimension(106, 36));
+        btnSimpan.setBackground(new java.awt.Color(1, 87, 51));
+        btnSimpan.setForeground(new java.awt.Color(255, 255, 255));
+        btnSimpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/check.png"))); // NOI18N
+        btnSimpan.setText("Simpan Perubahan");
+        btnSimpan.setPreferredSize(new java.awt.Dimension(106, 36));
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -100,17 +221,17 @@ public class PopUpEditGuru extends javax.swing.JDialog {
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addContainerGap(325, Short.MAX_VALUE)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(btnSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addContainerGap(21, Short.MAX_VALUE)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
 
@@ -128,9 +249,7 @@ public class PopUpEditGuru extends javax.swing.JDialog {
         jLabel5.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel5.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel12.add(jLabel5, java.awt.BorderLayout.PAGE_START);
-
-        jTextField2.setText("Nama Lengkap Guru");
-        jPanel12.add(jTextField2, java.awt.BorderLayout.CENTER);
+        jPanel12.add(tNama, java.awt.BorderLayout.CENTER);
 
         jPanel5.add(jPanel12);
 
@@ -143,8 +262,8 @@ public class PopUpEditGuru extends javax.swing.JDialog {
         jLabel6.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel13.add(jLabel6, java.awt.BorderLayout.PAGE_START);
 
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jPanel13.add(jComboBox2, java.awt.BorderLayout.CENTER);
+        cJenisKelamin.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jPanel13.add(cJenisKelamin, java.awt.BorderLayout.CENTER);
 
         jPanel5.add(jPanel13);
 
@@ -156,9 +275,7 @@ public class PopUpEditGuru extends javax.swing.JDialog {
         jLabel7.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel7.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel14.add(jLabel7, java.awt.BorderLayout.PAGE_START);
-
-        jTextField4.setText("jTextField1");
-        jPanel14.add(jTextField4, java.awt.BorderLayout.CENTER);
+        jPanel14.add(tNoTelpon, java.awt.BorderLayout.CENTER);
 
         jPanel5.add(jPanel14);
 
@@ -170,9 +287,7 @@ public class PopUpEditGuru extends javax.swing.JDialog {
         jLabel8.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel8.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel15.add(jLabel8, java.awt.BorderLayout.PAGE_START);
-
-        jTextField5.setText("jTextField1");
-        jPanel15.add(jTextField5, java.awt.BorderLayout.CENTER);
+        jPanel15.add(tAlamat, java.awt.BorderLayout.CENTER);
 
         jPanel5.add(jPanel15);
 
@@ -199,8 +314,8 @@ public class PopUpEditGuru extends javax.swing.JDialog {
         jLabel10.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel17.add(jLabel10, java.awt.BorderLayout.PAGE_START);
 
-        jComboBox3.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jPanel17.add(jComboBox3, java.awt.BorderLayout.CENTER);
+        cStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jPanel17.add(cStatus, java.awt.BorderLayout.CENTER);
 
         jPanel5.add(jPanel17);
 
@@ -211,9 +326,9 @@ public class PopUpEditGuru extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatalActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_btnBatalActionPerformed
 
     /**
      * @param args the command line arguments
@@ -253,11 +368,11 @@ public class PopUpEditGuru extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
+    private javax.swing.JButton btnBatal;
+    private javax.swing.JButton btnSimpan;
+    private javax.swing.JComboBox<String> cJenisKelamin;
+    private javax.swing.JComboBox<String> cStatus;
     private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JComboBox<String> jComboBox2;
-    private javax.swing.JComboBox<String> jComboBox3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;
@@ -278,8 +393,8 @@ public class PopUpEditGuru extends javax.swing.JDialog {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
+    private javax.swing.JTextField tAlamat;
+    private javax.swing.JTextField tNama;
+    private javax.swing.JTextField tNoTelpon;
     // End of variables declaration//GEN-END:variables
 }

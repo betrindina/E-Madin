@@ -45,7 +45,7 @@ public class popUpLogout extends javax.swing.JDialog {
         jPanel1.setMinimumSize(new java.awt.Dimension(612, 468));
         jPanel1.setPreferredSize(new java.awt.Dimension(612, 468));
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/aplikasilaundry/asset/icon/Frame 383.png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/aplikasilaundry/emadin/asset/icon/Frame 383.png"))); // NOI18N
         jLabel1.setText(" ");
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -65,7 +65,7 @@ public class popUpLogout extends javax.swing.JDialog {
         btnLogout.setBackground(new java.awt.Color(225, 46, 55));
         btnLogout.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnLogout.setForeground(new java.awt.Color(255, 255, 255));
-        btnLogout.setIcon(new javax.swing.ImageIcon(getClass().getResource("/aplikasilaundry/asset/icon/Frame (18).png"))); // NOI18N
+        btnLogout.setIcon(new javax.swing.ImageIcon(getClass().getResource("/aplikasilaundry/emadin/asset/icon/Frame (18).png"))); // NOI18N
         btnLogout.setText("Logout");
         btnLogout.setBorder(null);
         btnLogout.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));

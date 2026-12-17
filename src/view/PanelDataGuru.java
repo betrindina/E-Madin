@@ -3,19 +3,279 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view;
+
+import controller.controllerGuru;
+import popUp.PopUpTambahGuru;
 import util.TableStyle;
+import javax.swing.table.DefaultTableModel;
+import models.modelGuru;
+import javax.swing.table.TableRowSorter;
+import javax.swing.RowFilter;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.TreeSet;
+// Menggunakan renderer status yang sama dengan tabel Santri
+import util.RendererStatus;
+
 /**
  *
  * @author HP 14s Ryzen
  */
 public class PanelDataGuru extends javax.swing.JPanel {
 
+    private controllerGuru controller;
+// Menyimpan pengaturan penyaringan tabel Guru.
+    private TableRowSorter<DefaultTableModel> sorter;
+
     /**
      * Creates new form DataSantri
      */
     public PanelDataGuru() {
         initComponents();
+        // Mengatur desain tabel dari class util.
         TableStyle.aturTabel(tblGuru);
+
+        // Membuat controller dan menghubungkannya dengan panel.
+        controller = new controllerGuru(this);
+
+        // Mengatur nama kolom dan model tabel.
+        aturModelTabel();
+        // Mengatur pencarian dan filter data Guru.
+        aturPencarianDanFilter();
+
+        // Menampilkan data guru dari database.
+        controller.tampilDataGuru();
+    }
+    // Mengatur pencarian nama guru dan filter wali kelas serta status.
+
+    private void aturPencarianDanFilter() {
+
+        DefaultTableModel model = (DefaultTableModel) tblGuru.getModel();
+
+        // Mengaktifkan penyaringan pada tabel.
+        sorter = new TableRowSorter<>(model);
+        tblGuru.setRowSorter(sorter);
+
+        // Mengatur teks pencarian.
+        tcari.setEditable(true);
+        tcari.setText("");
+        tcari.setToolTipText("Cari nama guru");
+
+        // Mengatur pilihan filter wali kelas.
+        jComboBox2.removeAllItems();
+        jComboBox2.addItem("Semua Wali Kelas");
+        jComboBox2.addItem("Tanpa Wali Kelas");
+
+        // Mengatur pilihan filter status.
+        jComboBox1.removeAllItems();
+        jComboBox1.addItem("Semua Status");
+        jComboBox1.addItem("AKTIF");
+        jComboBox1.addItem("NONAKTIF");
+
+        // Memperbarui penyaringan ketika teks pencarian berubah.
+        tcari.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                terapkanFilter();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                terapkanFilter();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                terapkanFilter();
+            }
+        });
+
+        // Memperbarui penyaringan ketika wali kelas dipilih.
+        jComboBox2.addActionListener(e -> terapkanFilter());
+
+        // Memperbarui penyaringan ketika status dipilih.
+        jComboBox1.addActionListener(e -> terapkanFilter());
+    }
+
+// Menggabungkan pencarian nama, wali kelas, dan status.
+    private void terapkanFilter() {
+
+        List<RowFilter<Object, Object>> filters = new ArrayList<>();
+
+        String cari = tcari.getText().trim();
+
+        // Mencari berdasarkan nama guru pada kolom indeks 1.
+        if (!cari.isEmpty()) {
+            filters.add(RowFilter.regexFilter(
+                    "(?i)" + java.util.regex.Pattern.quote(cari), 1
+            ));
+        }
+
+        String waliKelas = (String) jComboBox2.getSelectedItem();
+
+        // Memfilter guru berdasarkan wali kelas.
+        if (waliKelas != null && !waliKelas.equals("Semua Wali Kelas")) {
+            if (waliKelas.equals("Tanpa Wali Kelas")) {
+                filters.add(RowFilter.regexFilter("^-$", 2));
+            } else {
+                filters.add(RowFilter.regexFilter(
+                        "^" + java.util.regex.Pattern.quote(waliKelas) + "$", 2
+                ));
+            }
+        }
+
+        String status = (String) jComboBox1.getSelectedItem();
+
+        // Memfilter guru berdasarkan status.
+        if (status != null && !status.equals("Semua Status")) {
+            filters.add(RowFilter.regexFilter(
+                    "^" + status + "$", 4
+            ));
+        }
+
+        // Menerapkan seluruh filter secara bersamaan.
+        sorter.setRowFilter(filters.isEmpty()
+                ? null : RowFilter.andFilter(filters));
+    }
+// Mengatur nama kolom dan model tabel Guru.
+
+    private void aturModelTabel() {
+
+        DefaultTableModel model = new DefaultTableModel(
+                new Object[][]{},
+                new String[]{
+                    "ID",
+                    "Nama Guru",
+                    "Wali Kelas",
+                    "Telepon",
+                    "Status",
+                    "Aksi"
+                }
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                // Hanya kolom Aksi yang bisa diinteraksikan.
+                return column == 5;
+            }
+        };
+
+       
+        tblGuru.setModel(model);
+
+        // Mengatur tombol aksi pada tabel Guru.
+      // Menghubungkan tombol aksi tabel dengan controller.
+TableStyle.aturKolomAksi(tblGuru, 5, (baris, aksi) -> {
+
+    // Mengambil ID dan nama guru dari baris tabel.
+    String idGuru = tblGuru.getModel()
+            .getValueAt(baris, 0).toString();
+
+    String namaGuru = tblGuru.getModel()
+            .getValueAt(baris, 1).toString();
+
+    // Menjalankan aksi sesuai ikon yang dipilih.
+    switch (aksi) {
+
+        case "detail":
+            controller.detailGuru(idGuru);
+            break;
+
+        case "hapus":
+            controller.hapusGuru(idGuru, namaGuru);
+            break;
+
+       case "ubah":
+    controller.editGuru(idGuru, this);
+    break;
+    }
+});
+        // Mengatur lebar kolom Aksi.
+        tblGuru.getColumnModel().getColumn(5).setPreferredWidth(130);
+        tblGuru.getColumnModel().getColumn(5).setMinWidth(130);
+        tblGuru.getColumnModel().getColumn(5).setMaxWidth(130);
+
+        // Mengatur warna status Guru seperti pada tabel Santri
+tblGuru.getColumnModel().getColumn(4)
+        .setCellRenderer(new RendererStatus());
+
+        // Menyembunyikan kolom ID.
+        tblGuru.getColumnModel().getColumn(0).setMinWidth(0);
+        tblGuru.getColumnModel().getColumn(0).setMaxWidth(0);
+        tblGuru.getColumnModel().getColumn(0).setPreferredWidth(0);
+        
+        
+    }
+
+    public void tampilkanDataGuru(List<modelGuru> daftar) {
+        // Mengambil model tabel yang sedang digunakan.
+        DefaultTableModel model = (DefaultTableModel) tblGuru.getModel();
+
+        // Mengosongkan tabel sebelum mengisi data terbaru.
+        model.setRowCount(0);
+// Memasukkan data guru ke dalam tabel.
+        for (modelGuru data : daftar) {
+            model.addRow(new Object[]{
+                data.getIdGuru(),
+                data.getNama(),
+                data.getNamaKelas() == null ? "-" : data.getNamaKelas(),
+                data.getTelepon(),
+                data.getStatus(),
+                null
+            });
+
+        }
+// Mengambil daftar wali kelas yang tersedia untuk filter.
+        TreeSet<String> daftarWaliKelas = new TreeSet<>();
+
+        for (modelGuru data : daftar) {
+            if (data.getNamaKelas() != null
+                    && !data.getNamaKelas().isEmpty()) {
+                daftarWaliKelas.add(data.getNamaKelas());
+            }
+        }
+
+// Memperbarui pilihan ComboBox wali kelas.
+        String pilihanWali = (String) jComboBox2.getSelectedItem();
+
+        jComboBox2.removeAllItems();
+        jComboBox2.addItem("Semua Wali Kelas");
+        jComboBox2.addItem("Tanpa Wali Kelas");
+
+        for (String namaKelas : daftarWaliKelas) {
+            jComboBox2.addItem(namaKelas);
+        }
+
+        jComboBox2.setSelectedItem(pilihanWali == null
+                ? "Semua Wali Kelas" : pilihanWali);
+
+// Memperbarui hasil penyaringan.
+        terapkanFilter();
+        // Menghitung jumlah seluruh guru, guru aktif, dan wali kelas.
+        int totalGuru = daftar.size();
+        int totalAktif = 0;
+        int totalWaliKelas = 0;
+
+        for (modelGuru data : daftar) {
+
+            // Menghitung guru dengan status aktif.
+            if ("AKTIF".equalsIgnoreCase(data.getStatus())) {
+                totalAktif++;
+            }
+
+            // Menghitung guru yang sudah menjadi wali kelas.
+            if (data.getNamaKelas() != null
+                    && !data.getNamaKelas().isEmpty()) {
+                totalWaliKelas++;
+            }
+        }
+
+// Memperbarui angka pada kartu statistik.
+        jLabel9.setText(String.valueOf(totalGuru));
+        jLabel13.setText(String.valueOf(totalAktif));
+        jLabel17.setText(String.valueOf(totalWaliKelas));
     }
 
     /**
@@ -105,16 +365,17 @@ public class PanelDataGuru extends javax.swing.JPanel {
         jButton2.setBackground(new java.awt.Color(1, 87, 51));
         jButton2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/tambahSantri.png"))); // NOI18N
+        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/tambahSantri.png"))); // NOI18N
         jButton2.setText("Tambah Guru");
         jButton2.setIconTextGap(10);
+        jButton2.addActionListener(this::jButton2ActionPerformed);
         jPanel8.add(jButton2, java.awt.BorderLayout.CENTER);
 
         jPanel1.add(jPanel8, java.awt.BorderLayout.LINE_END);
 
         jPanel9.setLayout(new java.awt.BorderLayout());
 
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/DataGuru.png"))); // NOI18N
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/DataGuru.png"))); // NOI18N
         jPanel9.add(jLabel4, java.awt.BorderLayout.CENTER);
 
         jPanel1.add(jPanel9, java.awt.BorderLayout.CENTER);
@@ -127,7 +388,7 @@ public class PanelDataGuru extends javax.swing.JPanel {
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(107, 114, 128));
-        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Keterangan Data Guru.png"))); // NOI18N
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Keterangan Data Guru.png"))); // NOI18N
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -191,7 +452,7 @@ public class PanelDataGuru extends javax.swing.JPanel {
         jPanel11.setMinimumSize(new java.awt.Dimension(312, 86));
         jPanel11.setLayout(new java.awt.BorderLayout());
 
-        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/totalGuru.png"))); // NOI18N
+        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/totalGuru.png"))); // NOI18N
         jPanel11.add(jLabel6, java.awt.BorderLayout.LINE_END);
 
         jPanel12.setBackground(new java.awt.Color(255, 255, 255));
@@ -225,7 +486,7 @@ public class PanelDataGuru extends javax.swing.JPanel {
         jPanel13.setMinimumSize(new java.awt.Dimension(312, 86));
         jPanel13.setLayout(new java.awt.BorderLayout());
 
-        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Guru Aktif.png"))); // NOI18N
+        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Guru Aktif.png"))); // NOI18N
         jPanel13.add(jLabel10, java.awt.BorderLayout.LINE_END);
 
         jPanel14.setBackground(new java.awt.Color(255, 255, 255));
@@ -259,7 +520,7 @@ public class PanelDataGuru extends javax.swing.JPanel {
         jPanel15.setMinimumSize(new java.awt.Dimension(312, 86));
         jPanel15.setLayout(new java.awt.BorderLayout());
 
-        jLabel14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Wali Kelas.png"))); // NOI18N
+        jLabel14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Wali Kelas.png"))); // NOI18N
         jPanel15.add(jLabel14, java.awt.BorderLayout.LINE_END);
 
         jPanel16.setBackground(new java.awt.Color(255, 255, 255));
@@ -329,7 +590,7 @@ public class PanelDataGuru extends javax.swing.JPanel {
 
         jLabel20.setBackground(new java.awt.Color(255, 255, 255));
         jLabel20.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel20.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/cari.png"))); // NOI18N
+        jLabel20.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/cari.png"))); // NOI18N
         jLabel20.setMaximumSize(new java.awt.Dimension(30, 16));
         jLabel20.setMinimumSize(new java.awt.Dimension(30, 16));
         jLabel20.setPreferredSize(new java.awt.Dimension(30, 16));
@@ -406,6 +667,24 @@ public class PanelDataGuru extends javax.swing.JPanel {
     private void tcariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tcariActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_tcariActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+        PopUpTambahGuru popup = new PopUpTambahGuru(
+                (java.awt.Frame) javax.swing.SwingUtilities
+                        .getWindowAncestor(this),
+                true
+        );
+
+        controller.tampilDaftarKelas(popup);
+
+        popup.setLocationRelativeTo(this);
+        popup.setVisible(true);
+
+        if (popup.isDisimpan()) {
+            controller.simpanGuru(popup);
+        }
+    }//GEN-LAST:event_jButton2ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

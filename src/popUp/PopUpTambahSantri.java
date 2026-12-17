@@ -222,10 +222,10 @@ public class PopUpTambahSantri extends javax.swing.JDialog {
         jPanel2.setPreferredSize(new java.awt.Dimension(600, 100));
         jPanel2.setLayout(new java.awt.BorderLayout());
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/JudulTambah Santri.png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/JudulTambah Santri.png"))); // NOI18N
         jPanel2.add(jLabel1, java.awt.BorderLayout.LINE_START);
 
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/x.png"))); // NOI18N
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/x.png"))); // NOI18N
         jPanel2.add(jLabel4, java.awt.BorderLayout.LINE_END);
 
         jPanel1.add(jPanel2, java.awt.BorderLayout.PAGE_START);
@@ -240,12 +240,12 @@ public class PopUpTambahSantri extends javax.swing.JDialog {
         jPanel5.setPreferredSize(new java.awt.Dimension(60, 60));
         jPanel5.setLayout(new java.awt.CardLayout());
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/TambahFoto.png"))); // NOI18N
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/TambahFoto.png"))); // NOI18N
         jPanel5.add(jLabel2, "card2");
 
         jPanel4.add(jPanel5, java.awt.BorderLayout.LINE_START);
 
-        btnUnggahFoto.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/upload - Copy.png"))); // NOI18N
+        btnUnggahFoto.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/upload - Copy.png"))); // NOI18N
         btnUnggahFoto.setText("Unggah Foto");
         btnUnggahFoto.setPreferredSize(new java.awt.Dimension(126, 36));
         btnUnggahFoto.addActionListener(this::btnUnggahFotoActionPerformed);
@@ -504,7 +504,7 @@ public class PopUpTambahSantri extends javax.swing.JDialog {
 
         btnSimpan.setBackground(new java.awt.Color(1, 87, 51));
         btnSimpan.setForeground(new java.awt.Color(255, 255, 255));
-        btnSimpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/save.png"))); // NOI18N
+        btnSimpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/save.png"))); // NOI18N
         btnSimpan.setText("Simpan Santri");
         btnSimpan.setIconTextGap(10);
         btnSimpan.setPreferredSize(new java.awt.Dimension(133, 36));

@@ -81,13 +81,13 @@ public class TableActionRenderer extends JPanel
     private ImageIcon ambilIkon(String namaFile) {
 
         URL lokasi = getClass().getResource(
-                "/asset/" + namaFile
+                "/emadin/asset/" + namaFile
         );
 
         // Memastikan file ikon ditemukan
         if (lokasi == null) {
             throw new IllegalArgumentException(
-                    "Ikon tidak ditemukan: /asset/"
+                    "Ikon tidak ditemukan: /emadin/asset/"
                     + namaFile
             );
         }

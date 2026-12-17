@@ -168,7 +168,7 @@ public class PanelLaporan extends javax.swing.JPanel {
         jLabel4.setText("Rekap data kehadiran santri secara cepat dan akurat.");
 
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/export.png"))); // NOI18N
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/export.png"))); // NOI18N
         jButton1.setText("Export Excel");
         jButton1.setIconTextGap(10);
         jButton1.setMaximumSize(new java.awt.Dimension(132, 36));
@@ -176,7 +176,7 @@ public class PanelLaporan extends javax.swing.JPanel {
 
         jButton2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jButton2.setForeground(new java.awt.Color(31, 41, 55));
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/printer.png"))); // NOI18N
+        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/printer.png"))); // NOI18N
         jButton2.setText("Cetak PDF");
         jButton2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(229, 231, 235)));
         jButton2.setMaximumSize(new java.awt.Dimension(120, 36));

@@ -50,7 +50,7 @@ public class FrameLogin extends javax.swing.JFrame {
         jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 676, 260, 20));
 
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Logo E Madin.png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Logo E Madin.png"))); // NOI18N
         jLabel1.setPreferredSize(new java.awt.Dimension(50, 50));
         jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 120, -1, -1));
 
@@ -58,17 +58,17 @@ public class FrameLogin extends javax.swing.JFrame {
         jTextField1.setBorder(null);
         jPanel2.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 290, 290, 30));
 
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/loginUsername.png"))); // NOI18N
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/loginUsername.png"))); // NOI18N
         jPanel2.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 280, 410, -1));
 
         jPasswordField1.setText("jPasswordField1");
         jPasswordField1.setBorder(null);
         jPanel2.add(jPasswordField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 390, 280, 30));
 
-        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/MataLogin.png"))); // NOI18N
+        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/MataLogin.png"))); // NOI18N
         jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(1120, 390, 20, 30));
 
-        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/loginPaswword.png"))); // NOI18N
+        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/loginPaswword.png"))); // NOI18N
         jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 380, -1, -1));
 
         jLabel6.setForeground(new java.awt.Color(255, 255, 255));
@@ -81,7 +81,7 @@ public class FrameLogin extends javax.swing.JFrame {
         jButton1.setText("Masuk");
         jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 490, 400, 50));
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/framelogin.png"))); // NOI18N
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/framelogin.png"))); // NOI18N
         jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1280, 720));
 
         getContentPane().add(jPanel2, java.awt.BorderLayout.CENTER);
