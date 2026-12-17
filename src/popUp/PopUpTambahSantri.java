@@ -1,30 +1,137 @@
 package popUp;
 
+import javax.swing.ImageIcon;
+import java.io.File;
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import util.CircularImageIcon;
+
 /**
  *
  * @author HP 14s Ryzen
  */
 public class PopUpTambahSantri extends javax.swing.JDialog {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PopUpTambahSantri.class.getName());
-private boolean disimpan = false;
+    private boolean disimpan = false;
+    private File fileFotoDipilih;
+
     /**
      * Creates new form PopUpTambahSantri
      */
     public PopUpTambahSantri(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
-        
-        initComponents();
-         // Event tombol simpan
-    jButton2.addActionListener(e -> {
-        disimpan = true;
-        dispose();
-    });
 
-    // Event tombol batal
-    jButton3.addActionListener(e -> {
-        dispose();
-    });
+        initComponents();
+        // Mengatur pilihan jenis kelamin
+        cJenisKelamin.removeAllItems();
+        cJenisKelamin.addItem("Laki-laki");
+        cJenisKelamin.addItem("Perempuan");
+
+        // Event tombol simpan
+        btnSimpan.addActionListener(e -> {
+
+            // Validasi input wajib
+            if (getNis().isEmpty()
+                    || getNama().isEmpty()
+                    || getKelas().isEmpty()
+                    || getJenisKelamin().isEmpty()) {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "NIS, nama, kelas, dan jenis kelamin wajib diisi."
+                );
+                return;
+            }
+
+            disimpan = true;
+            dispose();
+        });
+    }
+
+    // Mengecek apakah tombol Simpan Santri ditekan
+    public boolean isDisimpan() {
+        return disimpan;
+    }
+
+    // Mengambil data identitas santri
+    public String getNis() {
+        return tNIS.getText().trim();
+    }
+
+    public String getNama() {
+        return tNama.getText().trim();
+    }
+
+    public String getKelas() {
+        if (cKelas.getSelectedItem() != null) {
+            return cKelas.getSelectedItem().toString();
+        }
+        return "";
+    }
+
+    public String getJenisKelamin() {
+        if (cJenisKelamin.getSelectedIndex() == 0) {
+            return "L";
+        } else if (cJenisKelamin.getSelectedIndex() == 1) {
+            return "P";
+        }
+
+        return "";
+    }
+
+    // Mengambil data biodata santri
+    public String getTempatLahir() {
+        return tTempatLahir.getText().trim();
+    }
+
+    public java.sql.Date getTanggalLahir() {
+        if (dTanggalLahir.getDate() != null) {
+            return new java.sql.Date(dTanggalLahir.getDate().getTime());
+        }
+        return null;
+    }
+
+    public String getNamaAyah() {
+        return tNamaAyah.getText().trim();
+    }
+
+    public String getNamaIbu() {
+        return tNamaIbu.getText().trim();
+    }
+
+    public String getNamaWali() {
+        return tNamaWali.getText().trim();
+    }
+
+    public String getNoHpWali() {
+        return tNomorTelpon.getText().trim();
+    }
+
+    public String getAlamat() {
+        return tAlamat.getText().trim();
+    }
+
+    // Mengambil file foto yang dipilih
+    public File getFileFotoDipilih() {
+        return fileFotoDipilih;
+    }
+
+    public java.sql.Date getTanggalMasuk() {
+        if (dTanggalMasuk.getDate() != null) {
+            return new java.sql.Date(dTanggalMasuk.getDate().getTime());
+        }
+        return null;
+    }
+    // Mengisi pilihan kelas pada ComboBox
+
+    public void setDaftarKelas(java.util.List<String> daftarKelas) {
+        cKelas.removeAllItems();
+
+        for (String namaKelas : daftarKelas) {
+            cKelas.addItem(namaKelas);
+        }
     }
 
     /**
@@ -45,7 +152,7 @@ private boolean disimpan = false;
         jPanel5 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         jPanel6 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
+        btnUnggahFoto = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
         jPanel7 = new javax.swing.JPanel();
         jPanel8 = new javax.swing.JPanel();
@@ -54,54 +161,55 @@ private boolean disimpan = false;
         jPanel11 = new javax.swing.JPanel();
         jPanel12 = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
+        tNIS = new javax.swing.JTextField();
         jPanel13 = new javax.swing.JPanel();
         jPanel14 = new javax.swing.JPanel();
         jPanel15 = new javax.swing.JPanel();
         jLabel6 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
+        tNama = new javax.swing.JTextField();
         jPanel16 = new javax.swing.JPanel();
         jPanel17 = new javax.swing.JPanel();
         jPanel18 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
-        jTextField4 = new javax.swing.JTextField();
+        cKelas = new javax.swing.JComboBox<>();
         jPanel19 = new javax.swing.JPanel();
         jPanel20 = new javax.swing.JPanel();
         jPanel21 = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
-        jTextField5 = new javax.swing.JTextField();
+        cJenisKelamin = new javax.swing.JComboBox<>();
         jPanel22 = new javax.swing.JPanel();
         jPanel23 = new javax.swing.JPanel();
         jPanel24 = new javax.swing.JPanel();
         jLabel9 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        tTempatLahir = new javax.swing.JTextField();
         jPanel25 = new javax.swing.JPanel();
         jPanel26 = new javax.swing.JPanel();
         jPanel27 = new javax.swing.JPanel();
         jLabel10 = new javax.swing.JLabel();
-        jDateChooser2 = new com.toedter.calendar.JDateChooser();
+        dTanggalLahir = new com.toedter.calendar.JDateChooser();
         jPanel28 = new javax.swing.JPanel();
         jLabel11 = new javax.swing.JLabel();
-        jTextField8 = new javax.swing.JTextField();
+        tNamaAyah = new javax.swing.JTextField();
         jPanel29 = new javax.swing.JPanel();
         jLabel12 = new javax.swing.JLabel();
-        jTextField9 = new javax.swing.JTextField();
+        tNamaIbu = new javax.swing.JTextField();
         jPanel30 = new javax.swing.JPanel();
         jLabel13 = new javax.swing.JLabel();
-        jTextField10 = new javax.swing.JTextField();
+        tNamaWali = new javax.swing.JTextField();
         jPanel31 = new javax.swing.JPanel();
         jLabel14 = new javax.swing.JLabel();
-        jTextField11 = new javax.swing.JTextField();
+        tNomorTelpon = new javax.swing.JTextField();
         jPanel32 = new javax.swing.JPanel();
         jLabel15 = new javax.swing.JLabel();
-        jTextField12 = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tAlamat = new javax.swing.JTextArea();
         jPanel33 = new javax.swing.JPanel();
         jLabel16 = new javax.swing.JLabel();
-        jDateChooser1 = new com.toedter.calendar.JDateChooser();
+        dTanggalMasuk = new com.toedter.calendar.JDateChooser();
         jPanel34 = new javax.swing.JPanel();
         jPanel35 = new javax.swing.JPanel();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        btnSimpan = new javax.swing.JButton();
+        btnBatal = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -137,10 +245,10 @@ private boolean disimpan = false;
 
         jPanel4.add(jPanel5, java.awt.BorderLayout.LINE_START);
 
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/upload - Copy.png"))); // NOI18N
-        jButton1.setText("Unggah Foto");
-        jButton1.setPreferredSize(new java.awt.Dimension(126, 36));
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        btnUnggahFoto.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/upload - Copy.png"))); // NOI18N
+        btnUnggahFoto.setText("Unggah Foto");
+        btnUnggahFoto.setPreferredSize(new java.awt.Dimension(126, 36));
+        btnUnggahFoto.addActionListener(this::btnUnggahFotoActionPerformed);
 
         jLabel3.setForeground(new java.awt.Color(107, 114, 128));
         jLabel3.setText("JPG atau PNG. Maksimal 2 MB.");
@@ -155,7 +263,7 @@ private boolean disimpan = false;
             .addGroup(jPanel6Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnUnggahFoto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 238, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -163,7 +271,7 @@ private boolean disimpan = false;
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel6Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnUnggahFoto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
                 .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
@@ -199,9 +307,7 @@ private boolean disimpan = false;
         jLabel5.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel5.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel12.add(jLabel5, java.awt.BorderLayout.PAGE_START);
-
-        jTextField2.setText("jTextField1");
-        jPanel12.add(jTextField2, java.awt.BorderLayout.CENTER);
+        jPanel12.add(tNIS, java.awt.BorderLayout.CENTER);
 
         jPanel10.add(jPanel12, java.awt.BorderLayout.CENTER);
 
@@ -222,9 +328,7 @@ private boolean disimpan = false;
         jLabel6.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel6.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel15.add(jLabel6, java.awt.BorderLayout.PAGE_START);
-
-        jTextField3.setText("jTextField1");
-        jPanel15.add(jTextField3, java.awt.BorderLayout.CENTER);
+        jPanel15.add(tNama, java.awt.BorderLayout.CENTER);
 
         jPanel13.add(jPanel15, java.awt.BorderLayout.CENTER);
 
@@ -246,8 +350,8 @@ private boolean disimpan = false;
         jLabel7.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel18.add(jLabel7, java.awt.BorderLayout.PAGE_START);
 
-        jTextField4.setText("jTextField1");
-        jPanel18.add(jTextField4, java.awt.BorderLayout.CENTER);
+        cKelas.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jPanel18.add(cKelas, java.awt.BorderLayout.CENTER);
 
         jPanel16.add(jPanel18, java.awt.BorderLayout.CENTER);
 
@@ -269,8 +373,8 @@ private boolean disimpan = false;
         jLabel8.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel21.add(jLabel8, java.awt.BorderLayout.PAGE_START);
 
-        jTextField5.setText("jTextField1");
-        jPanel21.add(jTextField5, java.awt.BorderLayout.CENTER);
+        cJenisKelamin.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jPanel21.add(cJenisKelamin, java.awt.BorderLayout.CENTER);
 
         jPanel19.add(jPanel21, java.awt.BorderLayout.CENTER);
 
@@ -291,9 +395,7 @@ private boolean disimpan = false;
         jLabel9.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel9.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel24.add(jLabel9, java.awt.BorderLayout.PAGE_START);
-
-        jTextField1.setText("jTextField1");
-        jPanel24.add(jTextField1, java.awt.BorderLayout.CENTER);
+        jPanel24.add(tTempatLahir, java.awt.BorderLayout.CENTER);
 
         jPanel22.add(jPanel24, java.awt.BorderLayout.CENTER);
 
@@ -314,7 +416,7 @@ private boolean disimpan = false;
         jLabel10.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel10.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel27.add(jLabel10, java.awt.BorderLayout.PAGE_START);
-        jPanel27.add(jDateChooser2, java.awt.BorderLayout.CENTER);
+        jPanel27.add(dTanggalLahir, java.awt.BorderLayout.CENTER);
 
         jPanel25.add(jPanel27, java.awt.BorderLayout.CENTER);
 
@@ -328,9 +430,7 @@ private boolean disimpan = false;
         jLabel11.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel11.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel28.add(jLabel11, java.awt.BorderLayout.PAGE_START);
-
-        jTextField8.setText("jTextField1");
-        jPanel28.add(jTextField8, java.awt.BorderLayout.CENTER);
+        jPanel28.add(tNamaAyah, java.awt.BorderLayout.CENTER);
 
         jPanel3.add(jPanel28);
 
@@ -342,9 +442,7 @@ private boolean disimpan = false;
         jLabel12.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel12.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel29.add(jLabel12, java.awt.BorderLayout.PAGE_START);
-
-        jTextField9.setText("jTextField1");
-        jPanel29.add(jTextField9, java.awt.BorderLayout.CENTER);
+        jPanel29.add(tNamaIbu, java.awt.BorderLayout.CENTER);
 
         jPanel3.add(jPanel29);
 
@@ -356,9 +454,7 @@ private boolean disimpan = false;
         jLabel13.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel13.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel30.add(jLabel13, java.awt.BorderLayout.PAGE_START);
-
-        jTextField10.setText("jTextField1");
-        jPanel30.add(jTextField10, java.awt.BorderLayout.CENTER);
+        jPanel30.add(tNamaWali, java.awt.BorderLayout.CENTER);
 
         jPanel3.add(jPanel30);
 
@@ -370,9 +466,7 @@ private boolean disimpan = false;
         jLabel14.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel14.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel31.add(jLabel14, java.awt.BorderLayout.PAGE_START);
-
-        jTextField11.setText("jTextField1");
-        jPanel31.add(jTextField11, java.awt.BorderLayout.CENTER);
+        jPanel31.add(tNomorTelpon, java.awt.BorderLayout.CENTER);
 
         jPanel3.add(jPanel31);
 
@@ -385,8 +479,11 @@ private boolean disimpan = false;
         jLabel15.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel32.add(jLabel15, java.awt.BorderLayout.PAGE_START);
 
-        jTextField12.setText("jTextField1");
-        jPanel32.add(jTextField12, java.awt.BorderLayout.CENTER);
+        tAlamat.setColumns(20);
+        tAlamat.setRows(5);
+        jScrollPane1.setViewportView(tAlamat);
+
+        jPanel32.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
         jPanel3.add(jPanel32);
 
@@ -398,22 +495,23 @@ private boolean disimpan = false;
         jLabel16.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel16.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel33.add(jLabel16, java.awt.BorderLayout.PAGE_START);
-        jPanel33.add(jDateChooser1, java.awt.BorderLayout.CENTER);
+        jPanel33.add(dTanggalMasuk, java.awt.BorderLayout.CENTER);
 
         jPanel3.add(jPanel33);
 
         jPanel34.setLayout(new java.awt.BorderLayout());
         jPanel3.add(jPanel34);
 
-        jButton2.setBackground(new java.awt.Color(1, 87, 51));
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/save.png"))); // NOI18N
-        jButton2.setText("Simpan Santri");
-        jButton2.setIconTextGap(10);
-        jButton2.setPreferredSize(new java.awt.Dimension(133, 36));
+        btnSimpan.setBackground(new java.awt.Color(1, 87, 51));
+        btnSimpan.setForeground(new java.awt.Color(255, 255, 255));
+        btnSimpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/save.png"))); // NOI18N
+        btnSimpan.setText("Simpan Santri");
+        btnSimpan.setIconTextGap(10);
+        btnSimpan.setPreferredSize(new java.awt.Dimension(133, 36));
 
-        jButton3.setText("Batal");
-        jButton3.setPreferredSize(new java.awt.Dimension(133, 36));
+        btnBatal.setText("Batal");
+        btnBatal.setPreferredSize(new java.awt.Dimension(133, 36));
+        btnBatal.addActionListener(this::btnBatalActionPerformed);
 
         javax.swing.GroupLayout jPanel35Layout = new javax.swing.GroupLayout(jPanel35);
         jPanel35.setLayout(jPanel35Layout);
@@ -421,9 +519,9 @@ private boolean disimpan = false;
             jPanel35Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel35Layout.createSequentialGroup()
                 .addContainerGap(72, Short.MAX_VALUE)
-                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         jPanel35Layout.setVerticalGroup(
@@ -431,8 +529,8 @@ private boolean disimpan = false;
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel35Layout.createSequentialGroup()
                 .addContainerGap(16, Short.MAX_VALUE)
                 .addGroup(jPanel35Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(15, 15, 15))
         );
 
@@ -445,9 +543,63 @@ private boolean disimpan = false;
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnUnggahFotoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUnggahFotoActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+        // Membuka file chooser untuk memilih foto
+        JFileChooser chooser = new JFileChooser();
+
+        // Membatasi file yang dapat dipilih
+        FileNameExtensionFilter filter = new FileNameExtensionFilter(
+                "File Gambar (JPG, JPEG, PNG)",
+                "jpg", "jpeg", "png"
+        );
+
+        chooser.setFileFilter(filter);
+
+        int hasil = chooser.showOpenDialog(this);
+
+        if (hasil == JFileChooser.APPROVE_OPTION) {
+
+            File file = chooser.getSelectedFile();
+            // Memeriksa ukuran file maksimal 2 MB
+            if (file.length() > 2 * 1024 * 1024) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Ukuran foto maksimal 2 MB."
+                );
+                return;
+            }
+
+            try {
+                // Memeriksa apakah file benar-benar gambar
+                java.awt.image.BufferedImage gambar
+                        = javax.imageio.ImageIO.read(file);
+
+                if (gambar == null) {
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "File yang dipilih bukan gambar yang valid."
+                    );
+                    return;
+                }
+                // Menampilkan foto dalam bentuk lingkaran
+                jLabel2.setIcon(new CircularImageIcon(gambar, 60));
+                jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+                jLabel2.setVerticalAlignment(javax.swing.SwingConstants.CENTER);
+                jLabel2.setText("");
+            } catch (java.io.IOException e) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Gagal membaca foto: " + e.getMessage()
+                );
+            }
+        }
+    }//GEN-LAST:event_btnUnggahFotoActionPerformed
+
+    private void btnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatalActionPerformed
+        // TODO add your handling code here:
+        dispose();
+    }//GEN-LAST:event_btnBatalActionPerformed
 
     /**
      * @param args the command line arguments
@@ -487,11 +639,13 @@ private boolean disimpan = false;
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private com.toedter.calendar.JDateChooser jDateChooser1;
-    private com.toedter.calendar.JDateChooser jDateChooser2;
+    private javax.swing.JButton btnBatal;
+    private javax.swing.JButton btnSimpan;
+    private javax.swing.JButton btnUnggahFoto;
+    private javax.swing.JComboBox<String> cJenisKelamin;
+    private javax.swing.JComboBox<String> cKelas;
+    private com.toedter.calendar.JDateChooser dTanggalLahir;
+    private com.toedter.calendar.JDateChooser dTanggalMasuk;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -543,15 +697,14 @@ private boolean disimpan = false;
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField10;
-    private javax.swing.JTextField jTextField11;
-    private javax.swing.JTextField jTextField12;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
-    private javax.swing.JTextField jTextField8;
-    private javax.swing.JTextField jTextField9;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTextArea tAlamat;
+    private javax.swing.JTextField tNIS;
+    private javax.swing.JTextField tNama;
+    private javax.swing.JTextField tNamaAyah;
+    private javax.swing.JTextField tNamaIbu;
+    private javax.swing.JTextField tNamaWali;
+    private javax.swing.JTextField tNomorTelpon;
+    private javax.swing.JTextField tTempatLahir;
     // End of variables declaration//GEN-END:variables
 }

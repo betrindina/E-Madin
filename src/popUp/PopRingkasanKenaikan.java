@@ -49,7 +49,7 @@ public class PopRingkasanKenaikan extends javax.swing.JPanel {
 
         jLabel1.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(62, 180, 137));
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/icons8-notebook-40.png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/icons8-notebook-40.png"))); // NOI18N
         jLabel1.setText("RINGKASAN KENAIKAN");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);

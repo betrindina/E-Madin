@@ -8,7 +8,16 @@ import controller.controllerSantri;
 import models.modelSantri;
 import java.util.List;
 import javax.swing.JOptionPane;
-
+import popUp.PopUpTambahSantri;
+import util.RendererFotoNama;
+import javax.swing.table.TableRowSorter;
+import javax.swing.RowFilter;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
+import util.RendererStatus;
 /**
  *
  * @author HP 14s Ryzen
@@ -19,7 +28,8 @@ public class PanelDataSantri extends javax.swing.JPanel {
      * Creates new form DataSantri
      */
      private controllerSantri controller;
-
+// Mengatur pencarian dan filter tabel
+private TableRowSorter<DefaultTableModel> sorter;
     public PanelDataSantri() {
         initComponents();
         // Mengatur desain tabel dari class util
@@ -28,6 +38,7 @@ public class PanelDataSantri extends javax.swing.JPanel {
         controller = new controllerSantri(this);
          // Mengatur model tabel
     aturModelTabel();
+    aturFilter();
      // Menampilkan data dari database
         controller.tampilDataSantri();
     }
@@ -44,7 +55,8 @@ private void aturModelTabel() {
                 "Kelas",
                 "Jenis Kelamin",
                 "Status",
-                "Aksi"
+                "Aksi",
+                "Foto"
             }
     ) {
         @Override
@@ -54,6 +66,19 @@ private void aturModelTabel() {
     };
 
     tblSantri.setModel(model);
+
+    // Menampilkan foto dan nama dalam satu kolom
+tblSantri.getColumnModel()
+        .getColumn(2)
+        .setCellRenderer(new RendererFotoNama(7));
+
+// Mengatur warna status Aktif dan Nonaktif
+tblSantri.getColumnModel()
+        .getColumn(5)
+        .setCellRenderer(new RendererStatus());
+
+// Mengatur tinggi baris agar foto terlihat jelas
+tblSantri.setRowHeight(48);
 
     // Menghubungkan tombol aksi dengan controller
     TableStyle.aturKolomAksi(tblSantri, 6, (baris, aksi) -> {
@@ -69,8 +94,98 @@ private void aturModelTabel() {
     tblSantri.getColumnModel().getColumn(0).setMinWidth(0);
     tblSantri.getColumnModel().getColumn(0).setMaxWidth(0);
     tblSantri.getColumnModel().getColumn(0).setPreferredWidth(0);
+    
+    // Menyembunyikan kolom Foto
+tblSantri.getColumnModel().getColumn(7).setMinWidth(0);
+tblSantri.getColumnModel().getColumn(7).setMaxWidth(0);
+tblSantri.getColumnModel().getColumn(7).setPreferredWidth(0);
 }
+// Mengatur pencarian dan filter data santri
+private void aturFilter() {
 
+    DefaultTableModel model = (DefaultTableModel) tblSantri.getModel();
+
+    // Mengaktifkan pengurutan dan penyaringan tabel
+    sorter = new TableRowSorter<>(model);
+    tblSantri.setRowSorter(sorter);
+
+    // Mengatur pilihan filter kelas dan status
+    jComboBox2.removeAllItems();
+    jComboBox2.addItem("Semua Kelas");
+
+    jComboBox1.removeAllItems();
+    jComboBox1.addItem("Semua Status");
+    jComboBox1.addItem("AKTIF");
+    jComboBox1.addItem("NONAKTIF");
+
+    // Mengaktifkan pencarian
+    jTextField1.setEditable(true);
+    jTextField1.setText("");
+
+    // Mencari berdasarkan nama atau NIS
+    jTextField1.getDocument().addDocumentListener(new DocumentListener() {
+        @Override
+        public void insertUpdate(DocumentEvent e) {
+            terapkanFilter();
+        }
+
+        @Override
+        public void removeUpdate(DocumentEvent e) {
+            terapkanFilter();
+        }
+
+        @Override
+        public void changedUpdate(DocumentEvent e) {
+            terapkanFilter();
+        }
+    });
+
+    // Filter kelas
+    jComboBox2.addActionListener(e -> terapkanFilter());
+
+    // Filter status
+    jComboBox1.addActionListener(e -> terapkanFilter());
+}
+// Menerapkan pencarian dan filter secara bersamaan
+private void terapkanFilter() {
+
+    List<RowFilter<Object, Object>> filters = new ArrayList<>();
+
+    String pencarian = jTextField1.getText().trim();
+
+    // Filter pencarian berdasarkan NIS atau nama
+    if (!pencarian.isEmpty()) {
+        filters.add(RowFilter.regexFilter(
+                "(?i)" + java.util.regex.Pattern.quote(pencarian),
+                1, 2
+        ));
+    }
+
+    // Filter berdasarkan kelas
+    String kelas = jComboBox2.getSelectedItem() == null
+            ? "Semua Kelas" : jComboBox2.getSelectedItem().toString();
+
+    if (!kelas.equals("Semua Kelas")) {
+        filters.add(RowFilter.regexFilter(
+                "^" + java.util.regex.Pattern.quote(kelas) + "$",
+                3
+        ));
+    }
+
+    // Filter berdasarkan status
+    String status = jComboBox1.getSelectedItem() == null
+            ? "Semua Status" : jComboBox1.getSelectedItem().toString();
+
+    if (!status.equals("Semua Status")) {
+        filters.add(RowFilter.regexFilter(
+                "^" + java.util.regex.Pattern.quote(status) + "$",
+                5
+        ));
+    }
+
+    sorter.setRowFilter(filters.isEmpty()
+            ? null : RowFilter.andFilter(filters));
+}
 // Menampilkan data santri dari controller ke JTable
     public void tampilkanDataSantri(List<modelSantri> daftar) {
 
@@ -80,23 +195,52 @@ private void aturModelTabel() {
         model.setRowCount(0);
 
         for (modelSantri data : daftar) {
+String jenisKelamin = data.getJenisKelamin().equals("P")
+        ? "Perempuan" : "Laki-laki";
+
 
             model.addRow(new Object[]{
-                data.getNis(),
-                data.getNama(),
-                data.getIdKelas(),
-                data.getJenisKelamin(),
-                data.getStatus(),
-                null
-            });
+    data.getIdSantri(),
+    data.getNis(),
+    data.getNama(),
+    data.getNamaKelas(),
+   jenisKelamin,
+    data.getStatus(),
+    null,
+                    data.getFoto()
+});
         }
+// Mengisi pilihan kelas berdasarkan data santri
+String kelasTerpilih = jComboBox2.getSelectedItem() == null
+        ? "Semua Kelas" : jComboBox2.getSelectedItem().toString();
 
+Set<String> daftarKelas = new HashSet<>();
+
+for (modelSantri data : daftar) {
+    if (data.getNamaKelas() != null
+            && !data.getNamaKelas().isEmpty()) {
+        daftarKelas.add(data.getNamaKelas());
+    }
+}
+
+jComboBox2.removeAllItems();
+jComboBox2.addItem("Semua Kelas");
+
+for (String kelas : daftarKelas) {
+    jComboBox2.addItem(kelas);
+}
+
+jComboBox2.setSelectedItem(
+        daftarKelas.contains(kelasTerpilih)
+                ? kelasTerpilih : "Semua Kelas"
+);
         // Memperbarui jumlah data santri
         jLabel10.setText(tblSantri.getRowCount() + " Santri");
     }
 
 // Mengambil ID santri berdasarkan baris tabel
 public String getIdSantri(int baris) {
+     int barisModel = tblSantri.convertRowIndexToModel(baris);
     return tblSantri.getModel().getValueAt(baris, 0).toString();
 }
 
@@ -113,7 +257,7 @@ public String getIdSantri(int baris) {
         jPanel8 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
+        btnTambahSantri = new javax.swing.JButton();
         jPanel9 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
@@ -168,14 +312,14 @@ public String getIdSantri(int baris) {
         jLabel2.setPreferredSize(new java.awt.Dimension(37, 33));
         jPanel8.add(jLabel2, java.awt.BorderLayout.PAGE_START);
 
-        jButton2.setBackground(new java.awt.Color(1, 87, 51));
-        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/tambahSantri.png"))); // NOI18N
-        jButton2.setText("Tambah Santri");
-        jButton2.setIconTextGap(10);
-        jButton2.addActionListener(this::jButton2ActionPerformed);
-        jPanel8.add(jButton2, java.awt.BorderLayout.CENTER);
+        btnTambahSantri.setBackground(new java.awt.Color(1, 87, 51));
+        btnTambahSantri.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnTambahSantri.setForeground(new java.awt.Color(255, 255, 255));
+        btnTambahSantri.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/tambahSantri.png"))); // NOI18N
+        btnTambahSantri.setText("Tambah Santri");
+        btnTambahSantri.setIconTextGap(10);
+        btnTambahSantri.addActionListener(this::btnTambahSantriActionPerformed);
+        jPanel8.add(btnTambahSantri, java.awt.BorderLayout.CENTER);
 
         jPanel1.add(jPanel8, java.awt.BorderLayout.LINE_END);
 
@@ -369,9 +513,23 @@ public String getIdSantri(int baris) {
         add(jPanel5, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void btnTambahSantriActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTambahSantriActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
+        // Membuka popup tambah santri
+    PopUpTambahSantri popup = new PopUpTambahSantri(
+            (java.awt.Frame) javax.swing.SwingUtilities.getWindowAncestor(this),
+            true
+    );
+ // Mengambil daftar kelas dari database
+    controller.tampilDaftarKelas(popup);
+    popup.setLocationRelativeTo(this);
+    popup.setVisible(true);
+
+    // Menyimpan data jika tombol Simpan ditekan
+    if (popup.isDisimpan()) {
+        controller.simpanSantri(popup);
+    }
+    }//GEN-LAST:event_btnTambahSantriActionPerformed
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
         // TODO add your handling code here:
@@ -379,7 +537,7 @@ public String getIdSantri(int baris) {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton2;
+    private javax.swing.JButton btnTambahSantri;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JComboBox<String> jComboBox2;
     private javax.swing.JLabel jLabel1;

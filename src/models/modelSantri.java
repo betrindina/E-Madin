@@ -22,7 +22,7 @@ private String idSantri, nis, nama, jenisKelamin, idKelas, status;
 // Biodata santri
 private String idBiodata, tempatLahir, namaAyah, namaIbu, namaWali;
 private String noHpWali, alamat, foto;
-
+private String namaKelas;
 // Tanggal santri
 private java.sql.Date tanggalLahir, tanggalMasuk;
     public modelSantri() {
@@ -68,7 +68,13 @@ private java.sql.Date tanggalLahir, tanggalMasuk;
     public void setIdSantri(String idSantri) {
         this.idSantri = UUID.randomUUID().toString();
     }
+public String getNamaKelas() {
+    return namaKelas;
+}
 
+public void setNamaKelas(String namaKelas) {
+    this.namaKelas = namaKelas;
+}
     public String getNis() {
         return nis;
     }
@@ -189,7 +195,7 @@ public void setFoto(String foto) {
 }
     public boolean tambah(){
         String sql = "INSERT INTO santri"
-                + "(id_santri, nis, nama, jenis_kelamin, id_kelas, status)"
+                + "(id_santri, nis, nama, jenis_kelamin, id_kelas, status) "
                 + "VALUES(?,?,?,?,?,?)";
          String sqlBiodata = "INSERT INTO biodata_santri "
             + "(id_biodata, id_santri, tempat_lahir, tanggal_lahir, "
@@ -199,8 +205,11 @@ public void setFoto(String foto) {
           Connection conn = null;
            try {
         conn = koneksi.getConnection();
+        if (conn == null) {
+            return false;
+        }
         conn.setAutoCommit(false);
-
+// Menyimpan identitas utama santri
        try (
   
          PreparedStatement ps = conn.prepareStatement(sql)){
@@ -247,17 +256,20 @@ public void setFoto(String foto) {
         return false;
 
     } finally {
+               if (conn != null) {
         try {
-            if (conn != null) {
-                conn.setAutoCommit(true);
-                conn.close();
-            }
+            conn.setAutoCommit(true);
+        } catch (SQLException e) {
+            System.out.println("Gagal mengatur auto commit: " + e.getMessage());
+        }
+        try {
+           conn.close();
         } catch (SQLException e) {
             System.out.println("Gagal menutup koneksi: " + e.getMessage());
         }
     }
     }
-    
+    }
     public boolean ubah() {
     String sql = "UPDATE santri SET nis=?, nama=?, "
             + "jenis_kelamin=?, id_kelas=?, status=? "
@@ -270,6 +282,9 @@ String sqlBiodata = "UPDATE biodata_santri SET "
  Connection conn = null;
   try {
         conn = koneksi.getConnection();
+         if (conn == null) {
+            return false;
+        }
         conn.setAutoCommit(false);
 // Mengubah identitas utama
     try (
@@ -282,7 +297,10 @@ String sqlBiodata = "UPDATE biodata_santri SET "
         ps.setString(5, status);
         ps.setString(6, idSantri);
 
-        ps.executeUpdate();
+         if (ps.executeUpdate() == 0) {
+                conn.rollback();
+                return false;
+            }
 
     }
      // Mengubah biodata
@@ -298,7 +316,10 @@ String sqlBiodata = "UPDATE biodata_santri SET "
             ps.setString(9, foto);
             ps.setString(10, idSantri);
 
-            ps.executeUpdate();
+            if (ps.executeUpdate() == 0) {
+                conn.rollback();
+                return false;
+            }
         }
         
      conn.commit();
@@ -330,8 +351,14 @@ String sqlBiodata = "UPDATE biodata_santri SET "
     
     public boolean hapus() {
     String sql = "DELETE FROM santri WHERE id_santri=?";
+    
+     Connection conn = koneksi.getConnection();
 
-    try (Connection conn = koneksi.getConnection();
+    if (conn == null) {
+        return false;
+    }
+
+    try (
          PreparedStatement ps = conn.prepareStatement(sql)) {
 
         ps.setString(1, idSantri);
@@ -341,6 +368,12 @@ String sqlBiodata = "UPDATE biodata_santri SET "
     } catch (SQLException e) {
         e.printStackTrace();
         return false;
+    }finally {
+        try {
+            conn.close();
+        } catch (SQLException e) {
+            System.out.println("Gagal menutup koneksi: " + e.getMessage());
+        }
     }
 }
    
@@ -348,18 +381,22 @@ public List<modelSantri> tampilSemua() {
 
     List<modelSantri> daftar = new ArrayList<>();
 
-    String sql = "SELECT s.*, b.id_biodata, b.tempat_lahir, "
-            + "b.tanggal_lahir, b.nama_ayah, b.nama_ibu, "
-            + "b.nama_wali, b.no_hp_wali, b.alamat, "
-            + "b.tanggal_masuk, b.foto "
-            + "FROM santri s "
-            + "LEFT JOIN biodata_santri b "
-            + "ON s.id_santri = b.id_santri";
+    String sql = "SELECT s.*, k.nama_kelas, b.id_biodata, "
+        + "b.tempat_lahir, b.tanggal_lahir, b.nama_ayah, "
+        + "b.nama_ibu, b.nama_wali, b.no_hp_wali, "
+        + "b.alamat, b.tanggal_masuk, b.foto "
+        + "FROM santri s "
+        + "LEFT JOIN kelas k ON s.id_kelas = k.id_kelas "
+        + "LEFT JOIN biodata_santri b "
+        + "ON s.id_santri = b.id_santri";
+Connection conn = koneksi.getConnection();
 
-    try (Connection conn = koneksi.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql);
-         ResultSet rs = ps.executeQuery()) {
+if (conn == null) {
+    return daftar;
+}
 
+try (PreparedStatement ps = conn.prepareStatement(sql);
+     ResultSet rs = ps.executeQuery()) {
         while (rs.next()) {
 
             modelSantri santri = new modelSantri(
@@ -379,15 +416,126 @@ public List<modelSantri> tampilSemua() {
                     rs.getString("alamat"),
                     rs.getDate("tanggal_masuk"),
                     rs.getString("foto")
+                    
             );
-
+santri.setNamaKelas(rs.getString("nama_kelas"));
             daftar.add(santri);
         }
 
     } catch (SQLException e) {
         System.out.println("Gagal menampilkan data santri: " + e.getMessage());
+
+} finally {
+    try {
+        conn.close();
+    } catch (SQLException e) {
+        System.out.println("Gagal menutup koneksi: " + e.getMessage());
+    }
+}
+return daftar;
+}
+// Mengambil data santri berdasarkan ID
+public modelSantri cariBerdasarkanId(String idSantri) {
+
+    modelSantri santri = null;
+
+    String sql = "SELECT s.*, k.nama_kelas, b.id_biodata, "
+            + "b.tempat_lahir, b.tanggal_lahir, b.nama_ayah, "
+            + "b.nama_ibu, b.nama_wali, b.no_hp_wali, "
+            + "b.alamat, b.tanggal_masuk, b.foto "
+            + "FROM santri s "
+            + "LEFT JOIN kelas k ON s.id_kelas = k.id_kelas "
+            + "LEFT JOIN biodata_santri b "
+            + "ON s.id_santri = b.id_santri "
+            + "WHERE s.id_santri = ?";
+
+    Connection conn = koneksi.getConnection();
+
+    if (conn == null) {
+        return null;
     }
 
-    return daftar;
+    try (PreparedStatement ps = conn.prepareStatement(sql)) {
+
+        ps.setString(1, idSantri);
+
+        try (ResultSet rs = ps.executeQuery()) {
+
+            if (rs.next()) {
+
+                santri = new modelSantri(
+                        rs.getString("id_santri"),
+                        rs.getString("nis"),
+                        rs.getString("nama"),
+                        rs.getString("jenis_kelamin"),
+                        rs.getString("id_kelas"),
+                        rs.getString("status"),
+                        rs.getString("id_biodata"),
+                        rs.getString("tempat_lahir"),
+                        rs.getDate("tanggal_lahir"),
+                        rs.getString("nama_ayah"),
+                        rs.getString("nama_ibu"),
+                        rs.getString("nama_wali"),
+                        rs.getString("no_hp_wali"),
+                        rs.getString("alamat"),
+                        rs.getDate("tanggal_masuk"),
+                        rs.getString("foto")
+                );
+
+                santri.setNamaKelas(rs.getString("nama_kelas"));
+            }
+
+        }
+
+    } catch (SQLException e) {
+        System.out.println("Gagal mencari data santri: " + e.getMessage());
+
+    } finally {
+        try {
+            conn.close();
+        } catch (SQLException e) {
+            System.out.println("Gagal menutup koneksi: " + e.getMessage());
+        }
+    }
+
+    return santri;
+}
+// Memeriksa apakah NIS sudah digunakan santri lain
+public boolean cekNIS(String nis, String idSantri) {
+
+    String sql = "SELECT COUNT(*) FROM santri "
+            + "WHERE nis = ? AND id_santri != ?";
+
+    Connection conn = koneksi.getConnection();
+
+    if (conn == null) {
+        return true;
+    }
+
+    try (PreparedStatement ps = conn.prepareStatement(sql)) {
+
+        ps.setString(1, nis);
+        ps.setString(2, idSantri == null ? "" : idSantri);
+
+        try (ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                return rs.getInt(1) > 0;
+            }
+        }
+
+    } catch (SQLException e) {
+        System.out.println("Gagal memeriksa NIS: " + e.getMessage());
+        return true;
+
+    } finally {
+        try {
+            conn.close();
+        } catch (SQLException e) {
+            System.out.println("Gagal menutup koneksi: " + e.getMessage());
+        }
+    }
+
+    return true;
 }
 }
+
