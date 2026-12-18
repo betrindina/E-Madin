@@ -173,4 +173,36 @@ public class modelPeriodeAjaran {
 
         return daftar;
     }
+        // Mencari ID periode berdasarkan nama periode
+    public String cariIdPeriode(String namaPeriode) {
+        String id = null;
+
+        String sql = "SELECT id_periode FROM periode_ajaran "
+                   + "WHERE nama_periode = ?";
+
+        try {
+            Connection conn = koneksi.getConnection();
+
+            if (conn == null) {
+                return null;
+            }
+
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setString(1, namaPeriode);
+
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        id = rs.getString("id_periode");
+                    }
+                }
+            } finally {
+                conn.close();
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Gagal mencari ID periode: " + e.getMessage());
+        }
+
+        return id;
+    }
 }

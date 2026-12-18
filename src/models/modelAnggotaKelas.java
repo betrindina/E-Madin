@@ -201,4 +201,99 @@ public class modelAnggotaKelas {
         return daftar;
     }
 
+        // Menampilkan nama kelas yang memiliki anggota aktif pada periode tertentu
+    public List<String> tampilNamaKelasBerdasarkanPeriode(String idPeriode) {
+        List<String> daftar = new ArrayList<>();
+
+        String sql = "SELECT DISTINCT k.nama_kelas "
+                   + "FROM anggota_kelas ak "
+                   + "JOIN kelas k ON ak.id_kelas = k.id_kelas "
+                   + "WHERE ak.id_periode = ? "
+                   + "AND ak.status = 'AKTIF' "
+                   + "AND k.status = 'AKTIF' "
+                   + "ORDER BY k.nama_kelas ASC";
+
+        try {
+            Connection conn = koneksi.getConnection();
+
+            if (conn == null) {
+                return daftar;
+            }
+
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setString(1, idPeriode);
+
+                try (ResultSet rs = ps.executeQuery()) {
+                    // Memasukkan nama kelas ke dalam daftar
+                    while (rs.next()) {
+                        daftar.add(rs.getString("nama_kelas"));
+                    }
+                }
+            } finally {
+                conn.close();
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Gagal menampilkan kelas berdasarkan periode: "
+                    + e.getMessage());
+        }
+
+        return daftar;
+    }
+        // Menampilkan santri aktif berdasarkan periode dan kelas asal
+    public List<modelSantri> tampilSantriBerdasarkanPeriodeDanKelas(
+            String idPeriode, String idKelas) {
+
+        List<modelSantri> daftar = new ArrayList<>();
+
+        String sql = "SELECT s.id_santri, s.nis, s.nama, "
+                   + "s.jenis_kelamin, s.id_kelas, s.status, "
+                   + "k.nama_kelas "
+                   + "FROM anggota_kelas ak "
+                   + "JOIN santri s ON ak.id_santri = s.id_santri "
+                   + "JOIN kelas k ON ak.id_kelas = k.id_kelas "
+                   + "WHERE ak.id_periode = ? "
+                   + "AND ak.id_kelas = ? "
+                   + "AND ak.status = 'AKTIF' "
+                   + "AND s.status = 'AKTIF' "
+                   + "ORDER BY s.nama ASC";
+
+        try {
+            Connection conn = koneksi.getConnection();
+
+            if (conn == null) {
+                return daftar;
+            }
+
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setString(1, idPeriode);
+                ps.setString(2, idKelas);
+
+                try (ResultSet rs = ps.executeQuery()) {
+                    // Membuat objek santri dari hasil query
+                    while (rs.next()) {
+                        modelSantri santri = new modelSantri(
+                                rs.getString("id_santri"),
+                                rs.getString("nis"),
+                                rs.getString("nama"),
+                                rs.getString("jenis_kelamin"),
+                                rs.getString("id_kelas"),
+                                rs.getString("status")
+                        );
+
+                        santri.setNamaKelas(rs.getString("nama_kelas"));
+                        daftar.add(santri);
+                    }
+                }
+            } finally {
+                conn.close();
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Gagal menampilkan santri berdasarkan kelas: "
+                    + e.getMessage());
+        }
+
+        return daftar;
+    }
 }

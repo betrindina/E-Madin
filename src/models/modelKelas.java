@@ -174,4 +174,76 @@ public boolean lepasWaliKelas(String idGuru) {
         return false;
     }
 }
+
+    // Menampilkan seluruh nama kelas yang masih aktif
+    public List<String> tampilNamaKelasAktif() {
+        List<String> daftar = new ArrayList<>();
+
+        String sql = "SELECT nama_kelas FROM kelas "
+                   + "WHERE status = 'AKTIF' "
+                   + "ORDER BY nama_kelas ASC";
+
+        try {
+            Connection conn = koneksi.getConnection();
+
+            if (conn == null) {
+                return daftar;
+            }
+
+            try (PreparedStatement ps = conn.prepareStatement(sql);
+                 ResultSet rs = ps.executeQuery()) {
+
+                // Memasukkan nama kelas aktif ke dalam daftar
+                while (rs.next()) {
+                    daftar.add(rs.getString("nama_kelas"));
+                }
+
+            } finally {
+                conn.close();
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Gagal menampilkan kelas aktif: " + e.getMessage());
+        }
+
+        return daftar;
+    }
+// Mencari ID kelas berdasarkan nama dan periode ajaran
+public String cariIdKelasBerdasarkanPeriode(
+        String namaKelas, String idPeriode) {
+
+    String sql = "SELECT id_kelas FROM kelas "
+            + "WHERE nama_kelas = ? "
+            + "AND id_periode = ? "
+            + "AND status = 'AKTIF'";
+
+    try {
+        Connection conn = koneksi.getConnection();
+        PreparedStatement ps = conn.prepareStatement(sql);
+
+        ps.setString(1, namaKelas);
+        ps.setString(2, idPeriode);
+
+        ResultSet rs = ps.executeQuery();
+
+        if (rs.next()) {
+            String idKelas = rs.getString("id_kelas");
+
+            // Memastikan tidak ada kelas dengan nama dan periode ganda
+            if (rs.next()) {
+                return null;
+            }
+
+            return idKelas;
+        }
+
+    } catch (SQLException e) {
+        System.out.println(
+                "Gagal mencari kelas berdasarkan periode: "
+                + e.getMessage()
+        );
+    }
+
+    return null;
+}
 }

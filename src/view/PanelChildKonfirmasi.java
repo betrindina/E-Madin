@@ -9,14 +9,35 @@ package view;
  * @author macbookairm12020
  */
 public class PanelChildKonfirmasi extends javax.swing.JPanel {
-
-    /**
-     * Creates new form PopRingkasanKenaikan
-     */
+// Menyimpan aksi ketika tombol Batal diklik
+private Runnable aksiBatal;
     public PanelChildKonfirmasi() {
         initComponents();
+  
     }
+    // Mengatur aksi Batal dari panel induk
+public void setAksiBatal(Runnable aksiBatal) {
+    this.aksiBatal = aksiBatal;
+}
+// Mengisi ringkasan berdasarkan pilihan pada panel kenaikan kelas
+public void tampilkanRingkasan(
+        String periode,
+        String kelasAsal,
+        String kelasTujuan,
+        int jumlahSantri) {
 
+    // Menampilkan periode ajaran
+    jLabel6.setText(periode);
+
+    // Menampilkan kelas asal
+    jLabel7.setText(kelasAsal);
+
+    // Menampilkan kelas tujuan
+    jLabel8.setText(kelasTujuan);
+
+    // Menampilkan jumlah santri yang dipilih
+    jLabel9.setText(jumlahSantri + " Santri");
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -39,6 +60,8 @@ public class PanelChildKonfirmasi extends javax.swing.JPanel {
         jLabel7 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
+        btnProses = new javax.swing.JButton();
 
         setLayout(new java.awt.BorderLayout());
 
@@ -96,6 +119,16 @@ public class PanelChildKonfirmasi extends javax.swing.JPanel {
         jLabel9.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
         jLabel9.setText("3 Santri");
 
+        jButton1.setText("Batal");
+        jButton1.setPreferredSize(new java.awt.Dimension(58, 36));
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+
+        btnProses.setBackground(new java.awt.Color(1, 87, 51));
+        btnProses.setForeground(new java.awt.Color(255, 255, 255));
+        btnProses.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/check.png"))); // NOI18N
+        btnProses.setText("Proses Kenaikan");
+        btnProses.setPreferredSize(new java.awt.Dimension(106, 36));
+
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
@@ -114,6 +147,12 @@ public class PanelChildKonfirmasi extends javax.swing.JPanel {
                     .addComponent(jLabel8, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel9, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(17, 17, 17))
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(61, 61, 61)
+                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnProses, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -134,7 +173,11 @@ public class PanelChildKonfirmasi extends javax.swing.JPanel {
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 66, Short.MAX_VALUE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnProses, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(22, 22, 22))
         );
 
         jPanel1.add(jPanel3, java.awt.BorderLayout.CENTER);
@@ -142,8 +185,19 @@ public class PanelChildKonfirmasi extends javax.swing.JPanel {
         add(jPanel1, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+    // Menjalankan aksi kembali jika sudah diatur oleh panel induk
+    if (aksiBatal != null) {
+        aksiBatal.run();
+    }
+
+    }//GEN-LAST:event_jButton1ActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnProses;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
