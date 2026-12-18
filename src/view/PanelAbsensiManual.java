@@ -4,35 +4,277 @@
  */
 package view;
 
-import com.github.sarxos.webcam.Webcam;
-import com.github.sarxos.webcam.WebcamPanel;
 import java.awt.BorderLayout;
 import java.awt.Color;
-import javax.swing.ImageIcon;
+import javax.swing.RowFilter;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
+import java.util.regex.Pattern;
+import java.util.List;
+import java.sql.Date;
+import java.util.ArrayList;
+import controller.controllerAbsensi;
+import models.modelAbsensi;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import javax.swing.JOptionPane;
 
 public class PanelAbsensiManual extends javax.swing.JPanel {
+
+   private String kategoriAktif = "SAWIR";
+
+private TableRowSorter<DefaultTableModel> sorter;
+private DefaultTableModel tabel;
+
+private final controllerAbsensi controller = new controllerAbsensi();
+
+private List<modelAbsensi> daftarAbsensi = new ArrayList<>();
 
     /**
      * Creates new form PanelAbsensiQR
      */
-    public PanelAbsensiManual() {
-        initComponents();
+   public PanelAbsensiManual() {
+    initComponents();
 
-//        lStatusCamera.setText("Kamera Nonaktif");
-//        pCamera.setLayout(new BorderLayout());
-//
-//        // Tombol konsisten warna hijau (#015733) dengan teks putih
-//        bCamera.setOpaque(true);
-//        bCamera.setContentAreaFilled(true);
-//        bCamera.setBorderPainted(false);
-//        bCamera.setBackground(new Color(1, 87, 51)); // #015733
-//        bCamera.setForeground(Color.WHITE);
-//
-//        // Kondisi awal kamera mati
-//        bCamera.setText("Aktifkan Kamera");
-//        lStatusCamera.setText("Kamera Nonaktif");
-//        lStatusCamera.setForeground(Color.RED);
+    tTanggal.setDate(new java.util.Date());
+
+    cStatus.removeAllItems();
+    cStatus.addItem("Semua Status");
+    cStatus.addItem("Hadir");
+    cStatus.addItem("Izin");
+    cStatus.addItem("Sakit");
+    cStatus.addItem("Alfa");
+
+    loadTable();
+}
+
+   public void setKategori(String kategori) {
+    this.kategoriAktif = kategori.toUpperCase();
+    loadTable();
+}
+
+    private void loadTable() {
+
+    tabel = new DefaultTableModel(
+            new Object[]{
+                "ID Absensi",
+                "ID Santri",
+                "NIS",
+                "Nama Santri",
+                "Kelas",
+                "Status",
+                "Keterangan"
+            }, 0
+    ) {
+        @Override
+        public boolean isCellEditable(int row, int column) {
+            return false;
+        }
+    };
+
+    tblAbsen.setModel(tabel);
+
+    sorter = new TableRowSorter<>(tabel);
+    tblAbsen.setRowSorter(sorter);
+
+    // Periksa tanggal
+    if (tTanggal.getDate() == null) {
+        return;
     }
+
+    Date tanggal = new Date(tTanggal.getDate().getTime());
+
+    // Ambil data absensi berdasarkan kategori dan tanggal
+    daftarAbsensi = controller.filterAbsensi(
+            kategoriAktif,
+            tanggal
+    );
+
+    // Isi pilihan kelas berdasarkan data yang ditemukan
+    isiPilihanKelas();
+
+    // Masukkan data ke tabel
+    for (modelAbsensi data : daftarAbsensi) {
+
+       tabel.addRow(new Object[]{
+    data.getIdAbsensi(),
+    data.getIdSantri(),
+    data.getNis(),
+    data.getNamaSantri(),
+    data.getNamaKelas(),
+    data.getStatus() == null ? "" : data.getStatus(),
+    data.getKeteranganOtomatis()
+        });
+    }
+
+    // Sembunyikan kolom ID Absensi dan ID Santri
+    tblAbsen.getColumnModel().getColumn(0).setMinWidth(0);
+    tblAbsen.getColumnModel().getColumn(0).setMaxWidth(0);
+    tblAbsen.getColumnModel().getColumn(0).setWidth(0);
+
+    tblAbsen.getColumnModel().getColumn(1).setMinWidth(0);
+    tblAbsen.getColumnModel().getColumn(1).setMaxWidth(0);
+    tblAbsen.getColumnModel().getColumn(1).setWidth(0);
+
+    // Terapkan filter pencarian, kelas, dan status
+    terapkanFilter();
+}
+    
+    public void refreshTable() {
+    loadTable();
+}
+
+   
+private void terapkanFilter() {
+
+    if (sorter == null) {
+        return;
+    }
+
+    // Ambil kata pencarian
+    String keyword = tCari.getText() == null
+            ? ""
+            : tCari.getText().trim();
+
+    if (keyword.equalsIgnoreCase("Cari nama atau NIS santri")) {
+        keyword = "";
+    }
+
+    // Ambil kelas yang dipilih
+    String kelas = cKelas.getSelectedItem() == null
+            ? "Semua Kelas"
+            : cKelas.getSelectedItem().toString().trim();
+
+    // Ambil status yang dipilih
+    String status = cStatus.getSelectedItem() == null
+            ? "Semua Status"
+            : cStatus.getSelectedItem().toString().trim();
+
+    final String cari = keyword.toLowerCase();
+    final String filterKelas = kelas;
+    final String filterStatus = status;
+
+    sorter.setRowFilter(new RowFilter<Object, Object>() {
+
+        @Override
+        public boolean include(
+                Entry<? extends Object, ? extends Object> entry) {
+
+            // Kolom tabel:
+            // 0 = ID Absensi
+            // 1 = ID Santri
+            // 2 = NIS
+            // 3 = Nama Santri
+            // 4 = Kelas
+            // 5 = Status
+            // 6 = Keterangan
+
+            String nis = entry.getStringValue(2);
+            String nama = entry.getStringValue(3);
+            String namaKelas = entry.getStringValue(4);
+            String statusData = entry.getStringValue(5);
+
+            // Filter pencarian NIS atau nama
+            if (!cari.isEmpty()) {
+
+                String dataCari = (nis + " " + nama).toLowerCase();
+
+                if (!dataCari.contains(cari)) {
+                    return false;
+                }
+            }
+
+            // Filter kelas
+            if (!filterKelas.equalsIgnoreCase("Semua Kelas")) {
+
+                if (namaKelas == null
+                        || !namaKelas.trim().equalsIgnoreCase(filterKelas)) {
+                    return false;
+                }
+            }
+
+            // Filter status
+            if (!filterStatus.equalsIgnoreCase("Semua Status")) {
+
+                if (statusData == null
+                        || !statusData.trim().equalsIgnoreCase(filterStatus)) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+    });
+}
+
+   
+   
+public modelAbsensi getAbsensiTerpilih() {
+
+    int barisDipilih = tblAbsen.getSelectedRow();
+
+    // Jika tidak ada baris yang dipilih
+    if (barisDipilih == -1) {
+        return null;
+    }
+
+    // Mengubah indeks baris tampilan ke indeks model tabel
+    int barisModel = tblAbsen.convertRowIndexToModel(barisDipilih);
+
+    // Mengambil ID Absensi dari kolom pertama
+    Object nilaiID = tabel.getValueAt(barisModel, 0);
+
+    if (nilaiID == null) {
+        return null;
+    }
+
+    String idAbsensi = nilaiID.toString();
+
+    // Mengambil data lengkap berdasarkan ID Absensi
+    return controller.cariAbsensi(idAbsensi);
+}
+
+
+public void setTanggal(java.util.Date tanggal) {
+    if (tanggal != null) {
+        tTanggal.setDate(tanggal);
+        loadTable();
+    }
+}
+
+
+private void isiPilihanKelas() {
+
+    // Simpan pilihan kelas sebelumnya
+    String kelasTerpilih = cKelas.getSelectedItem() == null
+            ? "Semua Kelas"
+            : cKelas.getSelectedItem().toString();
+
+    Set<String> daftarKelas = new LinkedHashSet<>();
+
+    for (modelAbsensi data : daftarAbsensi) {
+        if (data.getNamaKelas() != null
+                && !data.getNamaKelas().trim().isEmpty()) {
+
+            daftarKelas.add(data.getNamaKelas().trim());
+        }
+    }
+
+    cKelas.removeAllItems();
+    cKelas.addItem("Semua Kelas");
+
+    for (String kelas : daftarKelas) {
+        cKelas.addItem(kelas);
+    }
+
+    // Kembalikan pilihan sebelumnya jika masih tersedia
+    cKelas.setSelectedItem(kelasTerpilih);
+
+    // Jika kelas sebelumnya tidak ada, pilih Semua Kelas
+    if (cKelas.getSelectedItem() == null) {
+        cKelas.setSelectedIndex(0);
+    }
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -54,18 +296,18 @@ public class PanelAbsensiManual extends javax.swing.JPanel {
         jPanel20 = new javax.swing.JPanel();
         jPanel21 = new javax.swing.JPanel();
         jLabel20 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        tCari = new javax.swing.JTextField();
         jPanel22 = new javax.swing.JPanel();
         jLabel22 = new javax.swing.JLabel();
-        jComboBox2 = new javax.swing.JComboBox<>();
+        cKelas = new javax.swing.JComboBox<>();
         jLabel23 = new javax.swing.JLabel();
         jPanel23 = new javax.swing.JPanel();
-        jComboBox1 = new javax.swing.JComboBox<>();
-        jDateChooser1 = new com.toedter.calendar.JDateChooser();
+        cStatus = new javax.swing.JComboBox<>();
+        tTanggal = new com.toedter.calendar.JDateChooser();
         jLabel21 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblAbsen = new javax.swing.JTable();
 
         setMinimumSize(new java.awt.Dimension(1060, 423));
         setPreferredSize(new java.awt.Dimension(1060, 423));
@@ -158,13 +400,25 @@ public class PanelAbsensiManual extends javax.swing.JPanel {
         jLabel20.setPreferredSize(new java.awt.Dimension(30, 16));
         jPanel21.add(jLabel20, java.awt.BorderLayout.LINE_START);
 
-        jTextField1.setEditable(false);
-        jTextField1.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField1.setForeground(new java.awt.Color(107, 114, 128));
-        jTextField1.setText("Cari nama atau NIS santri");
-        jTextField1.setBorder(null);
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
-        jPanel21.add(jTextField1, java.awt.BorderLayout.CENTER);
+        tCari.setBackground(new java.awt.Color(255, 255, 255));
+        tCari.setForeground(new java.awt.Color(107, 114, 128));
+        tCari.setText("Cari nama atau NIS santri");
+        tCari.setBorder(null);
+        tCari.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                tCariFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                tCariFocusLost(evt);
+            }
+        });
+        tCari.addActionListener(this::tCariActionPerformed);
+        tCari.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                tCariKeyReleased(evt);
+            }
+        });
+        jPanel21.add(tCari, java.awt.BorderLayout.CENTER);
 
         jPanel20.add(jPanel21, java.awt.BorderLayout.LINE_START);
 
@@ -177,8 +431,9 @@ public class PanelAbsensiManual extends javax.swing.JPanel {
         jLabel22.setPreferredSize(new java.awt.Dimension(13, 16));
         jPanel22.add(jLabel22, java.awt.BorderLayout.LINE_START);
 
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Semua Kelas", "S I", "S II", "S III", "Q 1", "Q II", "Q III" }));
-        jPanel22.add(jComboBox2, java.awt.BorderLayout.CENTER);
+        cKelas.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Semua Kelas", "S I", "S II", "S III", "Q 1", "Q II", "Q III" }));
+        cKelas.addActionListener(this::cKelasActionPerformed);
+        jPanel22.add(cKelas, java.awt.BorderLayout.CENTER);
 
         jLabel23.setBackground(new java.awt.Color(255, 255, 255));
         jLabel23.setMaximumSize(new java.awt.Dimension(13, 16));
@@ -191,10 +446,13 @@ public class PanelAbsensiManual extends javax.swing.JPanel {
         jPanel23.setPreferredSize(new java.awt.Dimension(155, 37));
         jPanel23.setLayout(new java.awt.BorderLayout());
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Semua Status", "Sakit", "Izin", "Alva" }));
-        jPanel23.add(jComboBox1, java.awt.BorderLayout.CENTER);
+        cStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Semua Status", "Sakit", "Izin", "Alfa" }));
+        cStatus.addActionListener(this::cStatusActionPerformed);
+        jPanel23.add(cStatus, java.awt.BorderLayout.CENTER);
 
         jPanel20.add(jPanel23, java.awt.BorderLayout.LINE_END);
+
+        tTanggal.addPropertyChangeListener(this::tTanggalPropertyChange);
 
         jLabel21.setBackground(new java.awt.Color(255, 255, 255));
         jLabel21.setMaximumSize(new java.awt.Dimension(13, 16));
@@ -210,7 +468,7 @@ public class PanelAbsensiManual extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel21, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jDateChooser1, javax.swing.GroupLayout.PREFERRED_SIZE, 232, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(tTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, 232, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(52, Short.MAX_VALUE))
         );
         jPanel19Layout.setVerticalGroup(
@@ -218,7 +476,7 @@ public class PanelAbsensiManual extends javax.swing.JPanel {
             .addGroup(jPanel19Layout.createSequentialGroup()
                 .addGroup(jPanel19Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel20, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jDateChooser1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel21, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
@@ -229,7 +487,7 @@ public class PanelAbsensiManual extends javax.swing.JPanel {
 
         jPanel4.setLayout(new java.awt.BorderLayout());
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblAbsen.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -240,7 +498,7 @@ public class PanelAbsensiManual extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tblAbsen);
 
         jPanel4.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
@@ -249,16 +507,52 @@ public class PanelAbsensiManual extends javax.swing.JPanel {
         add(jPanel3, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void tCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tCariActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
-    private Webcam webcam;
-    private WebcamPanel webcamPanel;
+    }//GEN-LAST:event_tCariActionPerformed
+
+    private void tCariFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_tCariFocusGained
+        // TODO add your handling code here:
+        if (tCari.getText().equals("Cari nama atau NIS santri")) {
+            tCari.setText("");
+        }
+        terapkanFilter();
+    }//GEN-LAST:event_tCariFocusGained
+
+    private void tCariFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_tCariFocusLost
+        // TODO add your handling code here:
+        if (tCari.getText().trim().isEmpty()) {
+        tCari.setText("Cari nama atau NIS santri");
+    }
+
+    terapkanFilter();
+    }//GEN-LAST:event_tCariFocusLost
+
+    private void tCariKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tCariKeyReleased
+        // TODO add your handling code here:
+        terapkanFilter();
+    }//GEN-LAST:event_tCariKeyReleased
+
+    private void cKelasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cKelasActionPerformed
+        // TODO add your handling code here:
+        terapkanFilter();
+    }//GEN-LAST:event_cKelasActionPerformed
+
+    private void cStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cStatusActionPerformed
+        // TODO add your handling code here:
+        terapkanFilter();
+    }//GEN-LAST:event_cStatusActionPerformed
+
+    private void tTanggalPropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_tTanggalPropertyChange
+        // TODO add your handling code here:
+        if ("date".equals(evt.getPropertyName())) {
+        loadTable();
+    }
+    }//GEN-LAST:event_tTanggalPropertyChange
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JComboBox<String> jComboBox2;
-    private com.toedter.calendar.JDateChooser jDateChooser1;
+    private javax.swing.JComboBox<String> cKelas;
+    private javax.swing.JComboBox<String> cStatus;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel20;
@@ -277,7 +571,8 @@ public class PanelAbsensiManual extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JTextField tCari;
+    private com.toedter.calendar.JDateChooser tTanggal;
+    private javax.swing.JTable tblAbsen;
     // End of variables declaration//GEN-END:variables
 }

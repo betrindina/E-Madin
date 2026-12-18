@@ -4,34 +4,299 @@
  */
 package view;
 
-import com.github.sarxos.webcam.Webcam;
-import com.github.sarxos.webcam.WebcamPanel;
 import java.awt.BorderLayout;
 import java.awt.Color;
-import javax.swing.ImageIcon;
+import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
+import java.sql.Date;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 public class PanelAbsensiQR extends javax.swing.JPanel {
+
+    private JTextField txtScanner;
+    private String kodeScanner = "";
+    private String kategoriAktif = "SAWIR";
+
+    private controller.controllerAbsensi controller;
+
+    private Date tanggalAktif
+            = new Date(System.currentTimeMillis());
+
+    // Mengatur kategori Sawir, Diniyah, atau Kegiatan
+    public void setKategori(String kategori) {
+
+        if (kategori == null) {
+            return;
+        }
+
+        this.kategoriAktif = kategori.trim().toUpperCase();
+
+        refreshTable();
+    }
+
+    // Mengatur tanggal absensi
+    public void setTanggal(java.util.Date tanggal) {
+
+        if (tanggal == null) {
+            return;
+        }
+
+        this.tanggalAktif = new Date(tanggal.getTime());
+
+        refreshTable();
+    }
 
     /**
      * Creates new form PanelAbsensiQR
      */
     public PanelAbsensiQR() {
+
         initComponents();
 
-        lStatusCamera.setText("Kamera Nonaktif");
-        pCamera.setLayout(new BorderLayout());
+        // Inisialisasi controller
+        controller = new controller.controllerAbsensi();
 
-        // Tombol konsisten warna hijau (#015733) dengan teks putih
-        bCamera.setOpaque(true);
-        bCamera.setContentAreaFilled(true);
-        bCamera.setBorderPainted(false);
-        bCamera.setBackground(new Color(1, 87, 51)); // #015733
-        bCamera.setForeground(Color.WHITE);
+        // Membuat input scanner
+        txtScanner = new JTextField();
 
-        // Kondisi awal kamera mati
-        bCamera.setText("Aktifkan Kamera");
-        lStatusCamera.setText("Kamera Nonaktif");
-        lStatusCamera.setForeground(Color.RED);
+        txtScanner.setFont(
+                new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14)
+        );
+
+        txtScanner.setHorizontalAlignment(
+                javax.swing.JTextField.CENTER
+        );
+
+        txtScanner.setBorder(
+                javax.swing.BorderFactory.createTitledBorder(
+                        "Input USB Barcode Scanner"
+                )
+        );
+
+        // Memasang input scanner ke panel
+        jPanel12.removeAll();
+
+        jPanel12.setLayout(new BorderLayout());
+
+        jPanel12.add(txtScanner, BorderLayout.CENTER);
+
+        jPanel12.setPreferredSize(
+                new java.awt.Dimension(370, 45)
+        );
+
+        // Status awal scanner
+        lStatus.setText("Scanner Nonaktif");
+        lStatus.setForeground(Color.RED);
+        lStatus.setOpaque(true);
+        lStatus.setBackground(Color.WHITE);
+
+        // Menerima hasil scan ketika scanner mengirim Enter
+        txtScanner.addActionListener(e -> {
+
+            String kode = txtScanner.getText().trim();
+
+            if (!kode.isEmpty()) {
+
+                kodeScanner = kode;
+
+                lStatus.setText("Scanner Aktif");
+                lStatus.setForeground(new Color(1, 87, 51));
+                lStatus.setBackground(new Color(220, 252, 231));
+
+                prosesScan(kodeScanner);
+
+                // Kosongkan input untuk scan berikutnya
+                txtScanner.setText("");
+            }
+
+            txtScanner.requestFocusInWindow();
+        });
+
+        // Mengatur tabel
+        aturTabel();
+
+        // Menampilkan data absensi
+        refreshTable();
+
+        // Fokus awal ke input scanner
+        SwingUtilities.invokeLater(() -> {
+            txtScanner.requestFocusInWindow();
+        });
+    }
+
+    // Mengatur kolom tabel
+    private void aturTabel() {
+
+        DefaultTableModel modelTabel = new DefaultTableModel(
+                new Object[][]{},
+                new String[]{
+                    "ID Absensi",
+                    "ID Santri",
+                    "NIS",
+                    "Nama Santri",
+                    "Kelas",
+                    "Status",
+                    "Keterangan"
+                }
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        tblAbsen.setModel(modelTabel);
+
+        // Sembunyikan kolom ID Absensi
+        tblAbsen.getColumnModel().getColumn(0).setMinWidth(0);
+        tblAbsen.getColumnModel().getColumn(0).setMaxWidth(0);
+        tblAbsen.getColumnModel().getColumn(0).setWidth(0);
+
+        // Sembunyikan kolom ID Santri
+        tblAbsen.getColumnModel().getColumn(1).setMinWidth(0);
+        tblAbsen.getColumnModel().getColumn(1).setMaxWidth(0);
+        tblAbsen.getColumnModel().getColumn(1).setWidth(0);
+    }
+
+    // Memuat ulang tabel absensi
+    public void refreshTable() {
+
+        if (controller == null || tblAbsen == null) {
+            return;
+        }
+
+        if (tanggalAktif == null || kategoriAktif == null) {
+            return;
+        }
+
+        DefaultTableModel modelTabel
+                = (DefaultTableModel) tblAbsen.getModel();
+
+        modelTabel.setRowCount(0);
+
+        List<models.modelAbsensi> daftar
+                = controller.tampilAbsensi(
+                        kategoriAktif,
+                        tanggalAktif,
+                        null
+                );
+
+        for (models.modelAbsensi data : daftar) {
+
+            // Hanya menampilkan santri yang sudah melakukan absensi
+            if (data.getIdAbsensi() == null) {
+                continue;
+            }
+
+            modelTabel.addRow(new Object[]{
+                data.getIdAbsensi(),
+                data.getIdSantri(),
+                data.getNis(),
+                data.getNamaSantri(),
+                data.getNamaKelas(),
+                data.getStatus(),
+                data.getKeteranganOtomatis()
+            });
+        }
+
+        // Jumlah absensi yang tercatat
+        jLabel23.setText(
+                String.valueOf(modelTabel.getRowCount())
+        );
+    }
+
+    // Memproses hasil scan QR
+    private void prosesScan(String kodeQR) {
+
+        String hasil = controller.tambahAbsensiQR(
+                kodeQR,
+                kategoriAktif,
+                tanggalAktif
+        );
+
+        if (hasil == null) {
+            hasil = "GAGAL";
+        }
+
+        switch (hasil) {
+
+            case "BERHASIL":
+
+                lStatus.setText("Absensi Berhasil");
+                lStatus.setForeground(new Color(1, 87, 51));
+                lStatus.setBackground(new Color(220, 252, 231));
+
+                refreshTable();
+
+                break;
+
+            case "SUDAH_ABSEN":
+
+                lStatus.setText("Sudah Absen");
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Santri sudah melakukan absensi pada kategori ini.",
+                        "Informasi",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+
+                break;
+
+            case "QR_TIDAK_DITEMUKAN":
+
+                lStatus.setText("QR Tidak Dikenal");
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Kode QR tidak ditemukan atau santri tidak aktif.",
+                        "Peringatan",
+                        JOptionPane.WARNING_MESSAGE
+                );
+
+                break;
+
+            case "PENGATURAN_TIDAK_DITEMUKAN":
+
+                lStatus.setText("Pengaturan Tidak Ditemukan");
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Pengaturan Sawir/Diniyah tidak ditemukan.",
+                        "Peringatan",
+                        JOptionPane.WARNING_MESSAGE
+                );
+
+                break;
+
+            case "JADWAL_TIDAK_DITEMUKAN":
+
+                lStatus.setText("Jadwal Tidak Ditemukan");
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Jadwal kegiatan untuk tanggal tersebut tidak ditemukan.",
+                        "Peringatan",
+                        JOptionPane.WARNING_MESSAGE
+                );
+
+                break;
+
+            default:
+
+                lStatus.setText("Absensi Gagal");
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Absensi gagal disimpan. Hasil: " + hasil,
+                        "Kesalahan",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                break;
+        }
     }
 
     /**
@@ -52,9 +317,8 @@ public class PanelAbsensiQR extends javax.swing.JPanel {
         jPanel12 = new javax.swing.JPanel();
         jPanel13 = new javax.swing.JPanel();
         jLabel19 = new javax.swing.JLabel();
-        lStatusCamera = new javax.swing.JLabel();
+        lStatus = new javax.swing.JLabel();
         pCamera = new javax.swing.JLabel();
-        bCamera = new javax.swing.JButton();
         jPanel11 = new javax.swing.JPanel();
         jPanel14 = new javax.swing.JPanel();
         jLabel21 = new javax.swing.JLabel();
@@ -65,7 +329,7 @@ public class PanelAbsensiQR extends javax.swing.JPanel {
         jLabel24 = new javax.swing.JLabel();
         jPanel17 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblAbsen = new javax.swing.JTable();
 
         setMinimumSize(new java.awt.Dimension(1060, 423));
         setPreferredSize(new java.awt.Dimension(1060, 423));
@@ -90,7 +354,7 @@ public class PanelAbsensiQR extends javax.swing.JPanel {
 
         jLabel17.setFont(new java.awt.Font("Segoe UI", 0, 21)); // NOI18N
         jLabel17.setForeground(new java.awt.Color(31, 41, 55));
-        jLabel17.setText("Kamera Absensi");
+        jLabel17.setText("Absensi QR");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -98,7 +362,7 @@ public class PanelAbsensiQR extends javax.swing.JPanel {
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addComponent(jLabel17)
-                .addGap(0, 222, Short.MAX_VALUE))
+                .addGap(0, 254, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -129,21 +393,16 @@ public class PanelAbsensiQR extends javax.swing.JPanel {
 
         jLabel19.setForeground(new java.awt.Color(0, 54, 32));
         jLabel19.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel19.setText("Arahkan QR ID Card ke kamera");
+        jLabel19.setText("Scan kartu ID Card menggunakan scanner");
 
-        lStatusCamera.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lStatusCamera.setText("jLabel20");
-        lStatusCamera.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(154, 188, 159)));
+        lStatus.setBackground(new java.awt.Color(1, 87, 51));
+        lStatus.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lStatus.setText("Status");
+        lStatus.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(154, 188, 159)));
 
         pCamera.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         pCamera.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Camera attendance viewport.png"))); // NOI18N
         pCamera.setPreferredSize(new java.awt.Dimension(150, 150));
-
-        bCamera.setBackground(new java.awt.Color(1, 87, 51));
-        bCamera.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        bCamera.setForeground(new java.awt.Color(255, 255, 255));
-        bCamera.setText("Aktifkan Kamera");
-        bCamera.addActionListener(this::bCameraActionPerformed);
 
         javax.swing.GroupLayout jPanel13Layout = new javax.swing.GroupLayout(jPanel13);
         jPanel13.setLayout(jPanel13Layout);
@@ -151,17 +410,16 @@ public class PanelAbsensiQR extends javax.swing.JPanel {
             jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel13Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel19, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(jPanel13Layout.createSequentialGroup()
-                        .addComponent(bCamera, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(lStatusCamera, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addComponent(jLabel19, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel13Layout.createSequentialGroup()
                 .addContainerGap(116, Short.MAX_VALUE)
                 .addComponent(pCamera, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(104, 104, 104))
+            .addGroup(jPanel13Layout.createSequentialGroup()
+                .addGap(97, 97, 97)
+                .addComponent(lStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel13Layout.setVerticalGroup(
             jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -171,9 +429,7 @@ public class PanelAbsensiQR extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel19)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(lStatusCamera, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(bCamera, javax.swing.GroupLayout.DEFAULT_SIZE, 36, Short.MAX_VALUE))
+                .addComponent(lStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(15, Short.MAX_VALUE))
         );
 
@@ -271,7 +527,7 @@ public class PanelAbsensiQR extends javax.swing.JPanel {
 
         jScrollPane1.setBackground(new java.awt.Color(255, 255, 255));
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblAbsen.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -282,7 +538,7 @@ public class PanelAbsensiQR extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tblAbsen);
 
         jPanel17.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
@@ -297,61 +553,7 @@ public class PanelAbsensiQR extends javax.swing.JPanel {
         add(jPanel1, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void bCameraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bCameraActionPerformed
-        // TODO add your handling code here:
-        String statusText = bCamera.getText();
-        if (statusText.equals("Aktifkan Kamera")) {
-            // --- AKTIFKAN KAMERA ---
-            webcam = Webcam.getDefault();
-
-            if (webcam == null) {
-                javax.swing.JOptionPane.showMessageDialog(
-                        this,
-                        "Kamera tidak ditemukan!"
-                );
-                return;
-            }
-
-            webcam.open();
-
-            webcamPanel = new WebcamPanel(webcam);
-            webcamPanel.setFPSDisplayed(true);
-            webcamPanel.setMirrored(true); // Agar tidak mirror
-
-            pCamera.removeAll();
-            pCamera.add(webcamPanel, BorderLayout.CENTER);
-
-            // Ubah teks tombol jadi "Nonaktifkan Kamera" (warna latar tetap hijau)
-            bCamera.setText("Nonaktifkan Kamera");
-
-            // Ubah status teks di samping jadi hijau aktif
-            lStatusCamera.setText("Kamera Aktif");
-            lStatusCamera.setForeground(new Color(0, 153, 0));
-
-        } else {
-            // --- MATIKAN / NONAKTIFKAN KAMERA ---
-            if (webcam != null && webcam.isOpen()) {
-                webcam.close();
-            }
-
-            pCamera.removeAll();
-
-            // Ubah teks tombol kembali jadi "Aktifkan Kamera"
-            bCamera.setText("Aktifkan Kamera");
-
-            // Ubah status teks di samping jadi merah nonaktif
-            lStatusCamera.setText("Kamera Nonaktif");
-            lStatusCamera.setForeground(Color.RED);
-        }
-
-        pCamera.revalidate();
-        pCamera.repaint();
-    }//GEN-LAST:event_bCameraActionPerformed
-    private Webcam webcam;
-    private WebcamPanel webcamPanel;
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton bCamera;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel21;
@@ -371,8 +573,8 @@ public class PanelAbsensiQR extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JLabel lStatusCamera;
+    private javax.swing.JLabel lStatus;
     private javax.swing.JLabel pCamera;
+    private javax.swing.JTable tblAbsen;
     // End of variables declaration//GEN-END:variables
 }

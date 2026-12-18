@@ -1,52 +1,73 @@
+
 package models;
+
 import config.koneksi;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Date;
-import java.sql.Timestamp;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-/**
- *
- * @author HP 14s Ryzen
- */
+
 public class modelAbsensi {
-      private String idAbsensi,idSantri,idJadwal,kategori,status,metode,keterangan;
-      private Date tanggal;
-      private Timestamp waktuCatat;
-      // Constructor kosong
-      private Integer idPengaturan;
+
+    private String idAbsensi;
+    private String idSantri;
+    private String nis;
+    private String namaSantri;
+    private String namaKelas;
+    private String idJadwal;
+    private Integer idPengaturan;
+    private Date tanggal;
+    private String kategori;
+    private String status;
+    private String metode;
+    private String keterangan;
+
     public modelAbsensi() {
     }
 
-    // Constructor dengan parameter
-    public modelAbsensi(String idAbsensi, String idSantri,
-            String idJadwal, Integer idPengaturan, Date tanggal,
-            Timestamp waktuCatat, String kategori, String status,
-            String metode, String keterangan) {
-
+    public modelAbsensi(
+            String idAbsensi,
+            String idSantri,
+            String nis,
+            String namaSantri,
+            String namaKelas,
+            String idJadwal,
+            Integer idPengaturan,
+            Date tanggal,
+            String kategori,
+            String status,
+            String metode,
+            String keterangan
+    ) {
         this.idAbsensi = idAbsensi;
         this.idSantri = idSantri;
+        this.nis = nis;
+        this.namaSantri = namaSantri;
+        this.namaKelas = namaKelas;
         this.idJadwal = idJadwal;
         this.idPengaturan = idPengaturan;
         this.tanggal = tanggal;
-        this.waktuCatat = waktuCatat;
         this.kategori = kategori;
         this.status = status;
         this.metode = metode;
         this.keterangan = keterangan;
     }
 
-    // Getter dan Setter
+    // =========================
+    // GETTER DAN SETTER
+    // =========================
+
     public String getIdAbsensi() {
         return idAbsensi;
     }
 
     public void setIdAbsensi(String idAbsensi) {
-        this.idAbsensi = UUID.randomUUID().toString();
+        this.idAbsensi = idAbsensi;
     }
 
     public String getIdSantri() {
@@ -55,6 +76,30 @@ public class modelAbsensi {
 
     public void setIdSantri(String idSantri) {
         this.idSantri = idSantri;
+    }
+
+    public String getNis() {
+        return nis;
+    }
+
+    public void setNis(String nis) {
+        this.nis = nis;
+    }
+
+    public String getNamaSantri() {
+        return namaSantri;
+    }
+
+    public void setNamaSantri(String namaSantri) {
+        this.namaSantri = namaSantri;
+    }
+
+    public String getNamaKelas() {
+        return namaKelas;
+    }
+
+    public void setNamaKelas(String namaKelas) {
+        this.namaKelas = namaKelas;
     }
 
     public String getIdJadwal() {
@@ -79,14 +124,6 @@ public class modelAbsensi {
 
     public void setTanggal(Date tanggal) {
         this.tanggal = tanggal;
-    }
-
-    public Timestamp getWaktuCatat() {
-        return waktuCatat;
-    }
-
-    public void setWaktuCatat(Timestamp waktuCatat) {
-        this.waktuCatat = waktuCatat;
     }
 
     public String getKategori() {
@@ -121,141 +158,421 @@ public class modelAbsensi {
         this.keterangan = keterangan;
     }
 
-    // Method tambah data
-    public boolean tambah() {
-        String sql = "INSERT INTO absensi "
-                + "(id_absensi, id_santri, id_jadwal, id_pengaturan, "
-                + "tanggal, kategori, status, metode, keterangan) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    // =========================
+    // KETERANGAN OTOMATIS
+    // =========================
 
-        try {
-            Connection conn = koneksi.getConnection();
-            PreparedStatement st = conn.prepareStatement(sql);
+    public String getKeteranganOtomatis() {
 
-            st.setString(1, idAbsensi);
-            st.setString(2, idSantri);
-            st.setString(3, idJadwal);
-
-            if (idPengaturan == null) {
-                st.setNull(4, java.sql.Types.INTEGER);
-            } else {
-                st.setInt(4, idPengaturan);
-            }
-
-            st.setDate(5, tanggal);
-            st.setString(6, kategori);
-            st.setString(7, status);
-            st.setString(8, metode);
-            st.setString(9, keterangan);
-
-            st.executeUpdate();
-            st.close();
-            conn.close();
-
-            return true;
-        } catch (SQLException e) {
-            System.out.println("Tambah absensi gagal: " + e.getMessage());
-            return false;
+        if ("QR".equalsIgnoreCase(metode)) {
+            return "Absen QR";
         }
+
+        if ("MANUAL".equalsIgnoreCase(metode)) {
+            return "Absen Manual";
+        }
+
+        return "";
     }
 
-    // Method ubah data
-    public boolean ubah() {
-        String sql = "UPDATE absensi SET "
-                + "id_santri = ?, id_jadwal = ?, id_pengaturan = ?, "
-                + "tanggal = ?, kategori = ?, status = ?, "
-                + "metode = ?, keterangan = ? "
-                + "WHERE id_absensi = ?";
+    // =========================
+    // MENAMPILKAN DATA ABSENSI
+    // =========================
 
-        try {
-            Connection conn = koneksi.getConnection();
-            PreparedStatement st = conn.prepareStatement(sql);
+    public List<modelAbsensi> tampilAbsensi(
+            String kategori,
+            Date tanggal,
+            String metode
+    ) {
 
-            st.setString(1, idSantri);
-            st.setString(2, idJadwal);
-
-            if (idPengaturan == null) {
-                st.setNull(3, java.sql.Types.INTEGER);
-            } else {
-                st.setInt(3, idPengaturan);
-            }
-
-            st.setDate(4, tanggal);
-            st.setString(5, kategori);
-            st.setString(6, status);
-            st.setString(7, metode);
-            st.setString(8, keterangan);
-            st.setString(9, idAbsensi);
-
-            st.executeUpdate();
-            st.close();
-            conn.close();
-
-            return true;
-        } catch (SQLException e) {
-            System.out.println("Ubah absensi gagal: " + e.getMessage());
-            return false;
-        }
-    }
-
-    // Method hapus data
-    public boolean hapus() {
-        String sql = "DELETE FROM absensi WHERE id_absensi = ?";
-
-        try {
-            Connection conn = koneksi.getConnection();
-            PreparedStatement st = conn.prepareStatement(sql);
-
-            st.setString(1, idAbsensi);
-
-            st.executeUpdate();
-            st.close();
-            conn.close();
-
-            return true;
-        } catch (SQLException e) {
-            System.out.println("Hapus absensi gagal: " + e.getMessage());
-            return false;
-        }
-    }
-
-    // Method tampil semua data
-    public List<modelAbsensi> tampilSemua() {
         List<modelAbsensi> daftar = new ArrayList<>();
 
-        String sql = "SELECT * FROM absensi";
+        String sql =
+            "SELECT a.id_absensi, s.id_santri, s.nis, "
+          + "s.nama AS nama_santri, k.nama_kelas, "
+          + "a.id_jadwal, a.id_pengaturan, "
+          + "a.tanggal, a.kategori, a.status, "
+          + "a.metode, a.keterangan "
+          + "FROM santri s "
+          + "LEFT JOIN kelas k ON s.id_kelas = k.id_kelas "
+          + "LEFT JOIN absensi a ON s.id_santri = a.id_santri "
+          + "AND a.tanggal = ? "
+          + "AND a.kategori = ? "
+          + "AND (? IS NULL OR a.metode = ?) "
+          + "WHERE s.status = 'AKTIF' "
+          + "ORDER BY s.nama ASC";
 
-        try {
+        try (
             Connection conn = koneksi.getConnection();
-            PreparedStatement st = conn.prepareStatement(sql);
-            ResultSet rs = st.executeQuery();
+            PreparedStatement ps = conn.prepareStatement(sql)
+        ) {
+
+            ps.setDate(1, tanggal);
+            ps.setString(2, kategori);
+            ps.setString(3, metode);
+            ps.setString(4, metode);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+
+                    modelAbsensi data = new modelAbsensi();
+
+                    data.setIdAbsensi(rs.getString("id_absensi"));
+                    data.setIdSantri(rs.getString("id_santri"));
+                    data.setNis(rs.getString("nis"));
+                    data.setNamaSantri(rs.getString("nama_santri"));
+                    data.setNamaKelas(rs.getString("nama_kelas"));
+                    data.setIdJadwal(rs.getString("id_jadwal"));
+
+                    int idPengaturan = rs.getInt("id_pengaturan");
+
+                    data.setIdPengaturan(
+                        rs.wasNull() ? null : idPengaturan
+                    );
+
+                    data.setTanggal(rs.getDate("tanggal"));
+                    data.setKategori(rs.getString("kategori"));
+                    data.setStatus(rs.getString("status"));
+                    data.setMetode(rs.getString("metode"));
+                    data.setKeterangan(rs.getString("keterangan"));
+
+                    daftar.add(data);
+                }
+            }
+
+        } catch (SQLException e) {
+            System.err.println(
+                "Gagal menampilkan absensi: " + e.getMessage()
+            );
+        }
+
+        return daftar;
+    }
+
+    // =========================
+    // MENAMBAHKAN ABSENSI
+    // =========================
+
+    public boolean tambahAbsensi() {
+
+        String sql =
+            "INSERT INTO absensi "
+          + "(id_absensi, id_santri, id_jadwal, "
+          + "id_pengaturan, tanggal, kategori, "
+          + "status, metode, keterangan) "
+          + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        try (
+            Connection conn = koneksi.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)
+        ) {
+
+            if (idAbsensi == null || idAbsensi.isEmpty()) {
+                idAbsensi = UUID.randomUUID().toString();
+            }
+
+            ps.setString(1, idAbsensi);
+            ps.setString(2, idSantri);
+
+            if (idJadwal == null) {
+                ps.setNull(3, Types.VARCHAR);
+            } else {
+                ps.setString(3, idJadwal);
+            }
+
+            if (idPengaturan == null) {
+                ps.setNull(4, Types.INTEGER);
+            } else {
+                ps.setInt(4, idPengaturan);
+            }
+
+            ps.setDate(5, tanggal);
+            ps.setString(6, kategori);
+            ps.setString(7, status);
+            ps.setString(8, metode);
+            ps.setString(9, keterangan);
+
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            System.err.println(
+                "Gagal menambahkan absensi: " + e.getMessage()
+            );
+            return false;
+        }
+    }
+
+    // =========================
+    // MENGUBAH ABSENSI
+    // =========================
+
+    public boolean ubahAbsensi() {
+
+        String sql =
+            "UPDATE absensi SET "
+          + "id_santri = ?, id_jadwal = ?, "
+          + "id_pengaturan = ?, tanggal = ?, "
+          + "kategori = ?, status = ?, "
+          + "metode = ?, keterangan = ? "
+          + "WHERE id_absensi = ?";
+
+        try (
+            Connection conn = koneksi.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)
+        ) {
+
+            ps.setString(1, idSantri);
+
+            if (idJadwal == null) {
+                ps.setNull(2, Types.VARCHAR);
+            } else {
+                ps.setString(2, idJadwal);
+            }
+
+            if (idPengaturan == null) {
+                ps.setNull(3, Types.INTEGER);
+            } else {
+                ps.setInt(3, idPengaturan);
+            }
+
+            ps.setDate(4, tanggal);
+            ps.setString(5, kategori);
+            ps.setString(6, status);
+            ps.setString(7, metode);
+            ps.setString(8, keterangan);
+            ps.setString(9, idAbsensi);
+
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            System.err.println(
+                "Gagal mengubah absensi: " + e.getMessage()
+            );
+            return false;
+        }
+    }
+
+    // =========================
+    // MENCARI ABSENSI BERDASARKAN ID
+    // =========================
+
+    public modelAbsensi cariAbsensi(String id) {
+
+        String sql =
+            "SELECT a.*, s.nis, s.nama AS nama_santri, "
+          + "k.nama_kelas "
+          + "FROM absensi a "
+          + "JOIN santri s ON a.id_santri = s.id_santri "
+          + "LEFT JOIN kelas k ON s.id_kelas = k.id_kelas "
+          + "WHERE a.id_absensi = ?";
+
+        try (
+            Connection conn = koneksi.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)
+        ) {
+
+            ps.setString(1, id);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (rs.next()) {
+
+                    modelAbsensi data = new modelAbsensi();
+
+                    data.setIdAbsensi(rs.getString("id_absensi"));
+                    data.setIdSantri(rs.getString("id_santri"));
+                    data.setNis(rs.getString("nis"));
+                    data.setNamaSantri(rs.getString("nama_santri"));
+                    data.setNamaKelas(rs.getString("nama_kelas"));
+                    data.setIdJadwal(rs.getString("id_jadwal"));
+
+                    int idPengaturan = rs.getInt("id_pengaturan");
+
+                    data.setIdPengaturan(
+                        rs.wasNull() ? null : idPengaturan
+                    );
+
+                    data.setTanggal(rs.getDate("tanggal"));
+                    data.setKategori(rs.getString("kategori"));
+                    data.setStatus(rs.getString("status"));
+                    data.setMetode(rs.getString("metode"));
+                    data.setKeterangan(rs.getString("keterangan"));
+
+                    return data;
+                }
+            }
+
+        } catch (SQLException e) {
+            System.err.println(
+                "Gagal mencari absensi: " + e.getMessage()
+            );
+        }
+
+        return null;
+    }
+
+    // =========================
+    // MENCARI SANTRI BERDASARKAN KODE QR
+    // =========================
+
+    public modelAbsensi cariSantriByKodeQR(String kodeQR) {
+
+        if (kodeQR == null || kodeQR.trim().isEmpty()) {
+            return null;
+        }
+
+        String sql =
+            "SELECT s.id_santri, s.nis, s.nama, k.nama_kelas "
+          + "FROM id_card i "
+          + "JOIN santri s ON i.id_santri = s.id_santri "
+          + "LEFT JOIN kelas k ON s.id_kelas = k.id_kelas "
+          + "WHERE i.kode_qr = ? "
+          + "AND s.status = 'AKTIF' "
+          + "LIMIT 1";
+
+        try (
+            Connection conn = koneksi.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)
+        ) {
+
+            ps.setString(1, kodeQR.trim());
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (rs.next()) {
+
+                    modelAbsensi data = new modelAbsensi();
+
+                    data.setIdSantri(rs.getString("id_santri"));
+                    data.setNis(rs.getString("nis"));
+                    data.setNamaSantri(rs.getString("nama"));
+                    data.setNamaKelas(rs.getString("nama_kelas"));
+
+                    return data;
+                }
+            }
+
+        } catch (SQLException e) {
+            System.err.println(
+                "Gagal mencari santri berdasarkan QR: " + e.getMessage()
+            );
+        }
+
+        return null;
+    }
+
+    // =========================
+    // MENAMPILKAN SANTRI AKTIF
+    // =========================
+
+    public List<modelAbsensi> tampilSantriAktif() {
+
+        List<modelAbsensi> daftar = new ArrayList<>();
+
+        String sql =
+            "SELECT s.id_santri, s.nis, s.nama, "
+          + "k.nama_kelas "
+          + "FROM santri s "
+          + "LEFT JOIN kelas k ON s.id_kelas = k.id_kelas "
+          + "WHERE s.status = 'AKTIF' "
+          + "ORDER BY s.nama ASC";
+
+        try (
+            Connection conn = koneksi.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery()
+        ) {
 
             while (rs.next()) {
-                modelAbsensi data = new modelAbsensi(
-                    rs.getString("id_absensi"),
-                    rs.getString("id_santri"),
-                    rs.getString("id_jadwal"),
-                    rs.getObject("id_pengaturan") == null
-                        ? null : rs.getInt("id_pengaturan"),
-                    rs.getDate("tanggal"),
-                    rs.getTimestamp("waktu_catat"),
-                    rs.getString("kategori"),
-                    rs.getString("status"),
-                    rs.getString("metode"),
-                    rs.getString("keterangan")
-                );
+
+                modelAbsensi data = new modelAbsensi();
+
+                data.setIdSantri(rs.getString("id_santri"));
+                data.setNis(rs.getString("nis"));
+                data.setNamaSantri(rs.getString("nama"));
+                data.setNamaKelas(rs.getString("nama_kelas"));
 
                 daftar.add(data);
             }
 
-            rs.close();
-            st.close();
-            conn.close();
-
         } catch (SQLException e) {
-            System.out.println("Tampil absensi gagal: " + e.getMessage());
+            System.err.println(
+                "Gagal menampilkan santri: " + e.getMessage()
+            );
         }
 
         return daftar;
+    }
+
+    // =========================
+    // MENCARI ID PENGATURAN
+    // =========================
+
+    public Integer cariIdPengaturan(String kategori) {
+
+        String sql =
+            "SELECT id_pengaturan "
+          + "FROM pengaturan_jam "
+          + "WHERE kategori = ?";
+
+        try (
+            Connection conn = koneksi.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)
+        ) {
+
+            ps.setString(1, kategori);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (rs.next()) {
+                    return rs.getInt("id_pengaturan");
+                }
+            }
+
+        } catch (SQLException e) {
+            System.err.println(
+                "Gagal mencari pengaturan: " + e.getMessage()
+            );
+        }
+
+        return null;
+    }
+
+    // =========================
+    // MENCARI ID JADWAL KEGIATAN
+    // =========================
+
+    public String cariIdJadwalKegiatan(Date tanggal) {
+
+        String sql =
+            "SELECT id_jadwal "
+          + "FROM jadwal_kegiatan "
+          + "WHERE tanggal = ? "
+          + "AND status = 'AKTIF' "
+          + "ORDER BY jam_mulai ASC "
+          + "LIMIT 1";
+
+        try (
+            Connection conn = koneksi.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)
+        ) {
+
+            ps.setDate(1, tanggal);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (rs.next()) {
+                    return rs.getString("id_jadwal");
+                }
+            }
+
+        } catch (SQLException e) {
+            System.err.println(
+                "Gagal mencari jadwal kegiatan: " + e.getMessage()
+            );
+        }
+
+        return null;
     }
 }
