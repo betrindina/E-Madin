@@ -66,10 +66,10 @@ public class PopUpDetailPengguna extends javax.swing.JDialog {
         jPanel5.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(229, 231, 235)));
         jPanel5.setLayout(new java.awt.BorderLayout());
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Header Detail Pengguna.png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Header Detail Pengguna.png"))); // NOI18N
         jPanel5.add(jLabel1, java.awt.BorderLayout.CENTER);
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Close X.png"))); // NOI18N
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Close X.png"))); // NOI18N
         jLabel2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jLabel2.setPreferredSize(new java.awt.Dimension(25, 18));
         jPanel5.add(jLabel2, java.awt.BorderLayout.LINE_END);
