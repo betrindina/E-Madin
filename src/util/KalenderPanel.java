@@ -2,6 +2,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
+
+
+
 package util;
 
 import java.awt.BorderLayout;
@@ -15,6 +18,7 @@ import java.awt.FlowLayout;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
+import java.time.DayOfWeek;
 
 import java.util.HashSet;
 import java.util.Locale;
@@ -27,194 +31,186 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
 public class KalenderPanel extends javax.swing.JPanel {
-    // Variabel kalender
 
     private YearMonth bulan;
     private LocalDate tanggalDipilih;
 
-// Komponen kalender
     private JLabel lblBulan;
     private JPanel pTanggal;
 
-// Menyimpan tanggal yang memiliki kegiatan
-    private Set<LocalDate> tanggalKegiatan = new HashSet<>();
+    // Menyimpan tanggal yang memiliki kegiatan
+    private final Set<LocalDate> tanggalKegiatan = new HashSet<>();
 
-// Warna kalender
+    // Warna kalender
     private final Color HIJAU = Color.decode("#00613E");
     private final Color PUTIH = Color.WHITE;
     private final Color TEKS = Color.decode("#263238");
     private final Color ABU = Color.decode("#667085");
-    private final Color HIJAU_MUDA = Color.decode("#E6F2E9");
+    private final Color MERAH = Color.decode("#DC2626");
+    private final Color HIJAU_LUAR = Color.decode("#A0B5A5");
 
     public KalenderPanel() {
 
-        // Menentukan bulan awal
-        bulan = YearMonth.of(2026, 10);
+        bulan = YearMonth.now();
+        tanggalDipilih = LocalDate.now();
 
-        // Menentukan tanggal terpilih
-        tanggalDipilih = LocalDate.of(2026, 10, 21);
-
-        // Contoh tanggal yang memiliki kegiatan
-        tanggalKegiatan.add(LocalDate.of(2026, 10, 2));
-        tanggalKegiatan.add(LocalDate.of(2026, 10, 9));
-        tanggalKegiatan.add(LocalDate.of(2026, 10, 16));
-        tanggalKegiatan.add(LocalDate.of(2026, 10, 23));
-        tanggalKegiatan.add(LocalDate.of(2026, 10, 29));
-        tanggalKegiatan.add(LocalDate.of(2026, 10, 30));
-
-        // Mengatur layout utama
         setLayout(new BorderLayout(10, 15));
-
-        // Warna background
         setBackground(PUTIH);
-
-        // Ukuran kalender
         setPreferredSize(new Dimension(400, 463));
 
-        // Mengatur jarak tepi
         setBorder(
-                BorderFactory.createEmptyBorder(
-                        15, 15, 15, 15
-                )
+            BorderFactory.createEmptyBorder(15, 15, 15, 15)
         );
 
-        // Membuat header kalender
         buatHeader();
 
-        // Membuat panel tanggal
         pTanggal = new JPanel(
-                new GridLayout(7, 7, 5, 5)
+            new GridLayout(7, 7, 5, 5)
         );
 
         pTanggal.setBackground(PUTIH);
 
-        // Memasukkan panel tanggal
         add(pTanggal, BorderLayout.CENTER);
 
         tampilkanKalender();
     }
 
+    // Menerima tanggal kegiatan dari database
+    public void setTanggalKegiatan(Set<LocalDate> daftarTanggal) {
+
+        tanggalKegiatan.clear();
+
+        if (daftarTanggal != null) {
+            tanggalKegiatan.addAll(daftarTanggal);
+        }
+
+        tampilkanKalender();
+    }
+
+    // Mengambil bulan dan tahun yang sedang ditampilkan
+    public YearMonth getBulan() {
+        return bulan;
+    }
+
+    // Mengambil tanggal yang sedang dipilih
+    public LocalDate getTanggalDipilih() {
+        return tanggalDipilih;
+    }
+
     private void buatHeader() {
 
-        // Panel header
-        JPanel pHeader = new JPanel(
-                new BorderLayout()
-        );
-
+        JPanel pHeader = new JPanel(new BorderLayout());
         pHeader.setBackground(PUTIH);
 
-        // Label nama bulan
         lblBulan = new JLabel();
 
         lblBulan.setFont(
-                new Font("SansSerif", Font.BOLD, 17)
+            new Font("SansSerif", Font.BOLD, 17)
         );
 
         lblBulan.setForeground(TEKS);
 
-        // Tombol bulan sebelumnya
         JButton btnSebelumnya = new JButton("‹");
-
-        // Tombol bulan berikutnya
         JButton btnBerikutnya = new JButton("›");
 
-        // Mengatur tampilan tombol
         aturTombolNavigasi(btnSebelumnya);
         aturTombolNavigasi(btnBerikutnya);
 
-        // Event bulan sebelumnya
+        // Navigasi bulan sebelumnya
         btnSebelumnya.addActionListener(e -> {
+
+            YearMonth bulanLama = bulan;
 
             bulan = bulan.minusMonths(1);
 
             tampilkanKalender();
 
+            firePropertyChange(
+                "bulanBerubah",
+                bulanLama,
+                bulan
+            );
         });
 
-        // Event bulan berikutnya
+        // Navigasi bulan berikutnya
         btnBerikutnya.addActionListener(e -> {
+
+            YearMonth bulanLama = bulan;
 
             bulan = bulan.plusMonths(1);
 
             tampilkanKalender();
 
+            firePropertyChange(
+                "bulanBerubah",
+                bulanLama,
+                bulan
+            );
         });
 
-        // Panel tombol navigasi
         JPanel pNavigasi = new JPanel(
-                new FlowLayout(FlowLayout.RIGHT, 5, 0)
+            new FlowLayout(FlowLayout.RIGHT, 5, 0)
         );
 
         pNavigasi.setBackground(PUTIH);
-
         pNavigasi.add(btnSebelumnya);
         pNavigasi.add(btnBerikutnya);
 
-        // Memasukkan komponen
         pHeader.add(lblBulan, BorderLayout.WEST);
-
         pHeader.add(pNavigasi, BorderLayout.EAST);
 
         add(pHeader, BorderLayout.NORTH);
-
     }
 
     private void aturTombolNavigasi(JButton tombol) {
 
         tombol.setFont(
-                new Font("SansSerif", Font.BOLD, 22)
+            new Font("SansSerif", Font.BOLD, 22)
         );
 
         tombol.setForeground(ABU);
-
         tombol.setBackground(PUTIH);
-
         tombol.setFocusPainted(false);
-
         tombol.setBorderPainted(false);
-
         tombol.setContentAreaFilled(false);
 
         tombol.setCursor(
-                new Cursor(Cursor.HAND_CURSOR)
+            new Cursor(Cursor.HAND_CURSOR)
         );
-
     }
 
     private void tampilkanKalender() {
 
-        // Membersihkan tanggal sebelumnya
         pTanggal.removeAll();
 
-        // Menampilkan nama bulan dan tahun
+        // Nama bulan dan tahun
         lblBulan.setText(
-                bulan.format(
-                        DateTimeFormatter.ofPattern(
-                                "MMMM yyyy",
-                                new Locale("id", "ID")
-                        )
+            bulan.format(
+                DateTimeFormatter.ofPattern(
+                    "MMMM yyyy",
+                    new Locale("id", "ID")
                 )
+            )
         );
 
-        // Nama hari
+        // Header nama hari
         String[] hari = {
             "Sen", "Sel", "Rab",
             "Kam", "Jum", "Sab", "Min"
         };
 
-        // Membuat header nama hari
-        for (String namaHari : hari) {
+        for (int i = 0; i < hari.length; i++) {
 
             JLabel label = new JLabel(
-                    namaHari,
-                    SwingConstants.CENTER
+                hari[i],
+                SwingConstants.CENTER
             );
 
             label.setFont(
-                    new Font("SansSerif", Font.BOLD, 11)
+                new Font("SansSerif", Font.BOLD, 11)
             );
 
-            label.setForeground(ABU);
+            label.setForeground(i == 6 ? MERAH : ABU);
 
             pTanggal.add(label);
         }
@@ -222,81 +218,123 @@ public class KalenderPanel extends javax.swing.JPanel {
         // Menghitung tanggal awal kalender
         LocalDate tanggalAwal = bulan.atDay(1);
 
-        int offset
-                = tanggalAwal.getDayOfWeek().getValue() - 1;
+        int offset =
+            tanggalAwal.getDayOfWeek().getValue() - 1;
 
-        LocalDate tanggalMulai
-                = tanggalAwal.minusDays(offset);
+        LocalDate tanggalMulai =
+            tanggalAwal.minusDays(offset);
 
         // Membuat 42 kotak tanggal
         for (int i = 0; i < 42; i++) {
 
-            LocalDate tanggalIni
-                    = tanggalMulai.plusDays(i);
+            LocalDate tanggalIni =
+                tanggalMulai.plusDays(i);
 
-            JButton tombol = new JButton(
-                    String.valueOf(tanggalIni.getDayOfMonth())
+            boolean adaKegiatan =
+                tanggalKegiatan.contains(tanggalIni);
+
+            boolean bulanAktif =
+                YearMonth.from(tanggalIni).equals(bulan);
+
+            boolean hariMinggu =
+                tanggalIni.getDayOfWeek() == DayOfWeek.SUNDAY;
+
+            boolean dipilih =
+                tanggalIni.equals(tanggalDipilih);
+
+            // Panel setiap tanggal
+            JPanel pTanggalItem = new JPanel(
+                new BorderLayout(0, 0)
             );
-            // Memeriksa apakah tanggal memiliki kegiatan
-            boolean adaKegiatan
-                    = tanggalKegiatan.contains(tanggalIni);
 
-// Jika ada kegiatan, tampilkan titik hijau
-            if (adaKegiatan) {
+            pTanggalItem.setBackground(PUTIH);
 
-                tombol.setText(
-                        "<html><center>"
-                        + tanggalIni.getDayOfMonth()
-                        + "<br><font color='#00613E'>●</font>"
-                        + "</center></html>"
-                );
+            // Tombol angka tanggal
+            JButton tombol = new JButton(
+                String.valueOf(tanggalIni.getDayOfMonth())
+            );
 
-            }
             tombol.setFont(
-                    new Font("SansSerif", Font.PLAIN, 12)
+                new Font("SansSerif", Font.PLAIN, 12)
             );
 
             tombol.setFocusPainted(false);
             tombol.setBorderPainted(false);
+            tombol.setContentAreaFilled(false);
+
             tombol.setCursor(
-                    new Cursor(Cursor.HAND_CURSOR)
+                new Cursor(Cursor.HAND_CURSOR)
             );
 
-            // Warna dasar
-            tombol.setBackground(PUTIH);
-
-            // Tanggal bulan aktif
-            if (YearMonth.from(tanggalIni).equals(bulan)) {
-                tombol.setForeground(TEKS);
+            if (!bulanAktif) {
+                tombol.setForeground(HIJAU_LUAR);
+            } else if (hariMinggu) {
+                tombol.setForeground(MERAH);
             } else {
-                tombol.setForeground(
-                        Color.decode("#A0B5A5")
+                tombol.setForeground(TEKS);
+            }
+
+            // Tanggal terpilih
+            if (dipilih) {
+                pTanggalItem.setBackground(HIJAU);
+                tombol.setForeground(PUTIH);
+
+                tombol.setFont(
+                    new Font("SansSerif", Font.BOLD, 12)
                 );
             }
 
-            // Tanggal yang dipilih
-            if (tanggalIni.equals(tanggalDipilih)) {
-                tombol.setBackground(HIJAU);
-                tombol.setForeground(PUTIH);
+            pTanggalItem.add(tombol, BorderLayout.CENTER);
+
+            // Titik hijau jika ada kegiatan
+            if (adaKegiatan) {
+
+                JLabel titik = new JLabel("●");
+
+                titik.setHorizontalAlignment(
+                    SwingConstants.CENTER
+                );
+
+                titik.setFont(
+                    new Font("SansSerif", Font.BOLD, 9)
+                );
+
+                titik.setForeground(
+                    dipilih ? PUTIH : HIJAU
+                );
+
+                pTanggalItem.add(titik, BorderLayout.SOUTH);
             }
 
-            // Event klik tanggal
+            // Klik tanggal
             tombol.addActionListener(e -> {
 
+                YearMonth bulanLama = bulan;
+
                 tanggalDipilih = tanggalIni;
-
                 bulan = YearMonth.from(tanggalIni);
-                
-                firePropertyChange("tanggalDipilih", null, tanggalDipilih);
-                
-                tampilkanKalender();
 
-                System.out.println(
-                        "Tanggal dipilih: " + tanggalDipilih
+                // Memberitahu PanelJadwalKegiatan
+                // jika bulan berubah
+                if (!bulanLama.equals(bulan)) {
+
+                    firePropertyChange(
+                        "bulanBerubah",
+                        bulanLama,
+                        bulan
+                    );
+                }
+
+                firePropertyChange(
+                    "tanggalDipilih",
+                    null,
+                    tanggalDipilih
                 );
+
+                tampilkanKalender();
             });
 
-            pTanggal.add(tombol);
+            pTanggal.add(pTanggalItem);
         }
 
         pTanggal.revalidate();

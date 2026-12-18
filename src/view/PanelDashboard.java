@@ -104,7 +104,7 @@ public class PanelDashboard extends javax.swing.JPanel {
         pHeader.setPreferredSize(new java.awt.Dimension(1040, 132));
 
         jLabel17.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel17.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Kalender Di Dashboard.png"))); // NOI18N
+        jLabel17.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Kalender Di Dashboard.png"))); // NOI18N
         jLabel17.setText("Senin, 2 November 2026");
         jLabel17.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 15, 1, 1));
         jLabel17.setIconTextGap(10);
@@ -124,7 +124,7 @@ public class PanelDashboard extends javax.swing.JPanel {
         jLabel20.setText("Admin");
         jLabel20.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
 
-        jLabel21.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/dashboard welcome design.png"))); // NOI18N
+        jLabel21.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/dashboard welcome design.png"))); // NOI18N
 
         javax.swing.GroupLayout pHeaderLayout = new javax.swing.GroupLayout(pHeader);
         pHeader.setLayout(pHeaderLayout);
@@ -188,7 +188,7 @@ public class PanelDashboard extends javax.swing.JPanel {
         jLabel3.setText("000");
         jLabel3.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 0));
 
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Total Santri.png"))); // NOI18N
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Total Santri.png"))); // NOI18N
         jLabel4.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 10));
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
@@ -238,7 +238,7 @@ public class PanelDashboard extends javax.swing.JPanel {
         jLabel7.setText("Kelas Aktif");
         jLabel7.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 5, 0, 0));
 
-        jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Total Kelas.png"))); // NOI18N
+        jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Total Kelas.png"))); // NOI18N
         jLabel8.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 10));
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
@@ -288,7 +288,7 @@ public class PanelDashboard extends javax.swing.JPanel {
         jLabel11.setText("Santri Hadir");
         jLabel11.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 5, 0, 0));
 
-        jLabel12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Hadir hari ini.png"))); // NOI18N
+        jLabel12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Hadir hari ini.png"))); // NOI18N
         jLabel12.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 10));
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
@@ -338,7 +338,7 @@ public class PanelDashboard extends javax.swing.JPanel {
         jLabel15.setText("Perlu Konfirmasi");
         jLabel15.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 5, 0, 0));
 
-        jLabel16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Tidak Hadir.png"))); // NOI18N
+        jLabel16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Tidak Hadir.png"))); // NOI18N
         jLabel16.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 10));
 
         javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
@@ -388,7 +388,7 @@ public class PanelDashboard extends javax.swing.JPanel {
         btnMulaiScan.setBackground(new java.awt.Color(1, 87, 51));
         btnMulaiScan.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnMulaiScan.setForeground(new java.awt.Color(255, 255, 255));
-        btnMulaiScan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Mulai Scan.png"))); // NOI18N
+        btnMulaiScan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Icon Mulai Scan.png"))); // NOI18N
         btnMulaiScan.setText("Mulai Scan");
         btnMulaiScan.setIconTextGap(10);
         btnMulaiScan.setPreferredSize(new java.awt.Dimension(138, 42));
