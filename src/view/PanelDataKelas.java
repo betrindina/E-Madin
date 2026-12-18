@@ -28,13 +28,6 @@ public class PanelDataKelas extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        jPanel8 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
-        jPanel9 = new javax.swing.JPanel();
-        jLabel4 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
@@ -75,51 +68,17 @@ public class PanelDataKelas extends javax.swing.JPanel {
         jComboBox2 = new javax.swing.JComboBox<>();
         jPanel23 = new javax.swing.JPanel();
         jComboBox1 = new javax.swing.JComboBox<>();
+        jPanel24 = new javax.swing.JPanel();
+        jButton3 = new javax.swing.JButton();
         jPanel7 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         tblKelas = new javax.swing.JTable();
 
-        setMaximumSize(new java.awt.Dimension(1060, 648));
-        setMinimumSize(new java.awt.Dimension(1060, 648));
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 1, 1));
+        setMaximumSize(new java.awt.Dimension(1060, 450));
+        setMinimumSize(new java.awt.Dimension(1060, 450));
+        setPreferredSize(new java.awt.Dimension(1094, 450));
         setLayout(new java.awt.BorderLayout());
-
-        jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 48, 1, 48));
-        jPanel1.setMaximumSize(new java.awt.Dimension(1060, 96));
-        jPanel1.setMinimumSize(new java.awt.Dimension(1060, 96));
-        jPanel1.setLayout(new java.awt.BorderLayout());
-
-        jPanel8.setMinimumSize(new java.awt.Dimension(136, 96));
-        jPanel8.setPreferredSize(new java.awt.Dimension(136, 96));
-        jPanel8.setLayout(new java.awt.BorderLayout());
-
-        jLabel1.setMaximumSize(new java.awt.Dimension(37, 27));
-        jLabel1.setMinimumSize(new java.awt.Dimension(37, 27));
-        jLabel1.setPreferredSize(new java.awt.Dimension(37, 27));
-        jPanel8.add(jLabel1, java.awt.BorderLayout.PAGE_END);
-
-        jLabel2.setMaximumSize(new java.awt.Dimension(37, 33));
-        jLabel2.setMinimumSize(new java.awt.Dimension(37, 33));
-        jLabel2.setPreferredSize(new java.awt.Dimension(37, 33));
-        jPanel8.add(jLabel2, java.awt.BorderLayout.PAGE_START);
-
-        jButton2.setBackground(new java.awt.Color(1, 87, 51));
-        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/tambahSantri.png"))); // NOI18N
-        jButton2.setText("Tambah Kelas");
-        jButton2.setIconTextGap(10);
-        jPanel8.add(jButton2, java.awt.BorderLayout.CENTER);
-
-        jPanel1.add(jPanel8, java.awt.BorderLayout.LINE_END);
-
-        jPanel9.setLayout(new java.awt.BorderLayout());
-
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/teks DataKelas.png"))); // NOI18N
-        jPanel9.add(jLabel4, java.awt.BorderLayout.CENTER);
-
-        jPanel1.add(jPanel9, java.awt.BorderLayout.CENTER);
-
-        add(jPanel1, java.awt.BorderLayout.PAGE_START);
 
         jPanel2.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 48, 1, 1));
         jPanel2.setMaximumSize(new java.awt.Dimension(1060, 80));
@@ -140,6 +99,7 @@ public class PanelDataKelas extends javax.swing.JPanel {
 
         jPanel3.setMaximumSize(new java.awt.Dimension(48, 472));
         jPanel3.setMinimumSize(new java.awt.Dimension(48, 472));
+        jPanel3.setPreferredSize(new java.awt.Dimension(48, 400));
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -156,6 +116,7 @@ public class PanelDataKelas extends javax.swing.JPanel {
 
         jPanel4.setMaximumSize(new java.awt.Dimension(48, 472));
         jPanel4.setMinimumSize(new java.awt.Dimension(48, 472));
+        jPanel4.setPreferredSize(new java.awt.Dimension(48, 400));
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -170,6 +131,8 @@ public class PanelDataKelas extends javax.swing.JPanel {
 
         add(jPanel4, java.awt.BorderLayout.LINE_START);
 
+        jPanel5.setMinimumSize(new java.awt.Dimension(996, 350));
+        jPanel5.setPreferredSize(new java.awt.Dimension(996, 350));
         jPanel5.setLayout(new java.awt.BorderLayout());
 
         jPanel6.setMinimumSize(new java.awt.Dimension(964, 100));
@@ -371,6 +334,33 @@ public class PanelDataKelas extends javax.swing.JPanel {
 
         jPanel19.add(jPanel20, java.awt.BorderLayout.LINE_START);
 
+        jPanel24.setBackground(new java.awt.Color(255, 255, 255));
+
+        jButton3.setBackground(new java.awt.Color(1, 87, 51));
+        jButton3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton3.setForeground(new java.awt.Color(255, 255, 255));
+        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/tambahSantri.png"))); // NOI18N
+        jButton3.setText("Tambah Kelas");
+        jButton3.setIconTextGap(10);
+
+        javax.swing.GroupLayout jPanel24Layout = new javax.swing.GroupLayout(jPanel24);
+        jPanel24.setLayout(jPanel24Layout);
+        jPanel24Layout.setHorizontalGroup(
+            jPanel24Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel24Layout.createSequentialGroup()
+                .addContainerGap(133, Short.MAX_VALUE)
+                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+        jPanel24Layout.setVerticalGroup(
+            jPanel24Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel24Layout.createSequentialGroup()
+                .addGap(0, 1, Short.MAX_VALUE)
+                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+
+        jPanel19.add(jPanel24, java.awt.BorderLayout.CENTER);
+
         jPanel18.add(jPanel19, java.awt.BorderLayout.CENTER);
 
         jPanel17.add(jPanel18, java.awt.BorderLayout.PAGE_START);
@@ -405,10 +395,9 @@ public class PanelDataKelas extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JComboBox<String> jComboBox2;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
@@ -419,17 +408,14 @@ public class PanelDataKelas extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel11;
     private javax.swing.JPanel jPanel12;
@@ -445,13 +431,12 @@ public class PanelDataKelas extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel21;
     private javax.swing.JPanel jPanel22;
     private javax.swing.JPanel jPanel23;
+    private javax.swing.JPanel jPanel24;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
-    private javax.swing.JPanel jPanel8;
-    private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTable tblKelas;
