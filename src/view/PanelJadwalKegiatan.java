@@ -4,7 +4,21 @@
  */
 package view;
 
+import popUp.PopUpTambahKegiatan;
+import popUp.PopUpEditKegiatan;
 import util.KalenderPanel;
+import models.modelJadwalKegiatan;
+import java.util.List;
+import javax.swing.JOptionPane;
+import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
+import java.awt.BorderLayout;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+import java.time.YearMonth;
+import java.util.ArrayList;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -12,15 +26,101 @@ import util.KalenderPanel;
  */
 public class PanelJadwalKegiatan extends javax.swing.JPanel {
 
+    private List<modelJadwalKegiatan> daftarJadwal;
+    private KalenderPanel kalender;
+    private List<modelJadwalKegiatan> daftarJadwalBulan;
+
     /**
      * Creates new form PanelJadwalKegiatan
      */
     public PanelJadwalKegiatan() {
         initComponents();
 
-        pCalendar.setLayout(new java.awt.BorderLayout());
+        kalender = new KalenderPanel();
 
-        pCalendar.add(new KalenderPanel(), java.awt.BorderLayout.CENTER);
+        pCalendar.setLayout(new BorderLayout());
+        pCalendar.add(kalender, BorderLayout.CENTER);
+
+        kalender.addPropertyChangeListener(
+                "bulanBerubah",
+                evt -> tampilkanKegiatanBulan()
+        );
+
+        loadData();
+    }
+
+    private void loadData() {
+
+        daftarJadwal = new modelJadwalKegiatan().tampilSemua();
+
+        Set<LocalDate> tanggalKegiatan = new HashSet<>();
+
+        for (modelJadwalKegiatan jadwal : daftarJadwal) {
+
+            if (jadwal.getTanggal() != null) {
+                tanggalKegiatan.add(
+                        jadwal.getTanggal().toLocalDate()
+                );
+            }
+        }
+
+        kalender.setTanggalKegiatan(tanggalKegiatan);
+
+        tampilkanKegiatanBulan();
+    }
+
+    private void tampilkanKegiatanBulan() {
+
+        YearMonth bulanAktif = kalender.getBulan();
+
+        DefaultTableModel model = new DefaultTableModel();
+
+        model.addColumn("Nama Kegiatan");
+        model.addColumn("Tanggal");
+        model.addColumn("Jam Mulai");
+        model.addColumn("Jam Selesai");
+        model.addColumn("Kelas");
+        model.addColumn("Status");
+
+        daftarJadwalBulan = new ArrayList<>();
+
+        for (modelJadwalKegiatan jadwal : daftarJadwal) {
+
+            if (jadwal.getTanggal() != null) {
+
+                LocalDate tanggal
+                        = jadwal.getTanggal().toLocalDate();
+
+                if (YearMonth.from(tanggal).equals(bulanAktif)) {
+
+                    daftarJadwalBulan.add(jadwal);
+
+                    model.addRow(new Object[]{
+                        jadwal.getNamaKegiatan(),
+                        jadwal.getTanggal(),
+                        jadwal.getJamMulai(),
+                        jadwal.getJamSelesai(),
+                        jadwal.getNamaKelas(),
+                        jadwal.getStatus()
+                    });
+                }
+            }
+        }
+
+        tblKegiatan.setModel(model);
+
+        String bulanTahun = bulanAktif.format(
+                DateTimeFormatter.ofPattern(
+                        "MMMM yyyy",
+                        new Locale("id", "ID")
+                )
+        );
+
+        lTanggal.setText(bulanTahun);
+
+        lKegiatan.setText(
+                daftarJadwalBulan.size() + " Kegiatan Terjadwal"
+        );
     }
 
     /**
@@ -36,9 +136,9 @@ public class PanelJadwalKegiatan extends javax.swing.JPanel {
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
+        bHapus = new javax.swing.JButton();
+        bUbah = new javax.swing.JButton();
+        bTambah = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
         jPanel8 = new javax.swing.JPanel();
@@ -48,12 +148,12 @@ public class PanelJadwalKegiatan extends javax.swing.JPanel {
         jPanel7 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         jLabel21 = new javax.swing.JLabel();
-        jLabel22 = new javax.swing.JLabel();
+        lTanggal = new javax.swing.JLabel();
         jPanel9 = new javax.swing.JPanel();
         jPanel10 = new javax.swing.JPanel();
-        jLabel23 = new javax.swing.JLabel();
+        lKegiatan = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblKegiatan = new javax.swing.JTable();
 
         setLayout(new java.awt.BorderLayout());
 
@@ -69,29 +169,29 @@ public class PanelJadwalKegiatan extends javax.swing.JPanel {
         jLabel2.setForeground(new java.awt.Color(107, 114, 128));
         jLabel2.setText("Pantau agenda belajar dan kegiatan madrasah dalam satu tempat.");
 
-        jButton2.setBackground(new java.awt.Color(255, 56, 60));
-        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Hapus.png"))); // NOI18N
-        jButton2.setText("Tambah Dosen");
-        jButton2.setIconTextGap(10);
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        bHapus.setBackground(new java.awt.Color(255, 56, 60));
+        bHapus.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        bHapus.setForeground(new java.awt.Color(255, 255, 255));
+        bHapus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Hapus.png"))); // NOI18N
+        bHapus.setText("Hapus Kegiatan");
+        bHapus.setIconTextGap(10);
+        bHapus.addActionListener(this::bHapusActionPerformed);
 
-        jButton3.setBackground(new java.awt.Color(255, 141, 40));
-        jButton3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton3.setForeground(new java.awt.Color(255, 255, 255));
-        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Edit.png"))); // NOI18N
-        jButton3.setText("Tambah Dosen");
-        jButton3.setIconTextGap(10);
-        jButton3.addActionListener(this::jButton3ActionPerformed);
+        bUbah.setBackground(new java.awt.Color(255, 141, 40));
+        bUbah.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        bUbah.setForeground(new java.awt.Color(255, 255, 255));
+        bUbah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Icon Edit.png"))); // NOI18N
+        bUbah.setText("Ubah Kegiatan");
+        bUbah.setIconTextGap(10);
+        bUbah.addActionListener(this::bUbahActionPerformed);
 
-        jButton4.setBackground(new java.awt.Color(1, 87, 51));
-        jButton4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton4.setForeground(new java.awt.Color(255, 255, 255));
-        jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/tambahSantri.png"))); // NOI18N
-        jButton4.setText("Tambah Dosen");
-        jButton4.setIconTextGap(10);
-        jButton4.addActionListener(this::jButton4ActionPerformed);
+        bTambah.setBackground(new java.awt.Color(1, 87, 51));
+        bTambah.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        bTambah.setForeground(new java.awt.Color(255, 255, 255));
+        bTambah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/tambahSantri.png"))); // NOI18N
+        bTambah.setText("Tambah Kegiatan");
+        bTambah.setIconTextGap(10);
+        bTambah.addActionListener(this::bTambahActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -106,11 +206,11 @@ public class PanelJadwalKegiatan extends javax.swing.JPanel {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(jLabel1)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 359, Short.MAX_VALUE)
-                        .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(bTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(bUbah, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(bHapus, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
@@ -119,9 +219,9 @@ public class PanelJadwalKegiatan extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(bHapus, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(bUbah, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(bTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(2, 2, 2)
                 .addComponent(jLabel2)
                 .addContainerGap(40, Short.MAX_VALUE))
@@ -207,8 +307,8 @@ public class PanelJadwalKegiatan extends javax.swing.JPanel {
         jLabel21.setForeground(new java.awt.Color(31, 41, 55));
         jLabel21.setText("Agenda Kegiatan");
 
-        jLabel22.setForeground(new java.awt.Color(107, 114, 128));
-        jLabel22.setText("11-18 November 2026");
+        lTanggal.setForeground(new java.awt.Color(107, 114, 128));
+        lTanggal.setText("11-18 November 2026");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -216,7 +316,7 @@ public class PanelJadwalKegiatan extends javax.swing.JPanel {
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel22, javax.swing.GroupLayout.DEFAULT_SIZE, 160, Short.MAX_VALUE)
+                    .addComponent(lTanggal, javax.swing.GroupLayout.DEFAULT_SIZE, 160, Short.MAX_VALUE)
                     .addComponent(jLabel21, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(0, 366, Short.MAX_VALUE))
         );
@@ -225,7 +325,7 @@ public class PanelJadwalKegiatan extends javax.swing.JPanel {
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addComponent(jLabel21, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(2, 2, 2)
-                .addComponent(jLabel22, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -237,26 +337,26 @@ public class PanelJadwalKegiatan extends javax.swing.JPanel {
         jPanel10.setBackground(new java.awt.Color(255, 255, 255));
         jPanel10.setPreferredSize(new java.awt.Dimension(632, 70));
 
-        jLabel23.setForeground(new java.awt.Color(107, 114, 128));
-        jLabel23.setText("6 Kegiatan Mendatang");
+        lKegiatan.setForeground(new java.awt.Color(107, 114, 128));
+        lKegiatan.setText("6 Kegiatan Mendatang");
 
         javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
         jPanel10.setLayout(jPanel10Layout);
         jPanel10Layout.setHorizontalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel23, javax.swing.GroupLayout.DEFAULT_SIZE, 526, Short.MAX_VALUE)
+            .addComponent(lKegiatan, javax.swing.GroupLayout.DEFAULT_SIZE, 526, Short.MAX_VALUE)
         );
         jPanel10Layout.setVerticalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel10Layout.createSequentialGroup()
                 .addGap(20, 20, 20)
-                .addComponent(jLabel23, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lKegiatan, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(27, Short.MAX_VALUE))
         );
 
         jPanel9.add(jPanel10, java.awt.BorderLayout.PAGE_END);
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblKegiatan.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -267,7 +367,12 @@ public class PanelJadwalKegiatan extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        tblKegiatan.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblKegiatanMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(tblKegiatan);
 
         jPanel9.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
@@ -280,28 +385,99 @@ public class PanelJadwalKegiatan extends javax.swing.JPanel {
         add(jPanel1, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void bHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bHapusActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton3ActionPerformed
+        // Mengambil baris yang dipilih
+        int baris = tblKegiatan.getSelectedRow();
 
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        if (baris == -1) {
+            JOptionPane.showMessageDialog(this,
+                    "Pilih kegiatan yang ingin dihapus terlebih dahulu!");
+            return;
+        }
+
+        // Mengambil data jadwal yang dipilih
+        modelJadwalKegiatan jadwal = daftarJadwalBulan.get(baris);
+
+        // Konfirmasi penghapusan
+        int konfirmasi = JOptionPane.showConfirmDialog(this,
+                "Apakah Anda yakin ingin menghapus kegiatan \""
+                + jadwal.getNamaKegiatan() + "\"?",
+                "Konfirmasi Hapus",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE);
+
+        if (konfirmasi == JOptionPane.YES_OPTION) {
+
+            // Menghapus data melalui model
+            if (jadwal.hapus()) {
+
+                JOptionPane.showMessageDialog(this,
+                        "Kegiatan berhasil dihapus!");
+
+                // Memuat ulang tabel
+                loadData();
+
+            } else {
+
+                JOptionPane.showMessageDialog(this,
+                        "Kegiatan gagal dihapus!");
+            }
+        }
+
+    }//GEN-LAST:event_bHapusActionPerformed
+
+    private void bUbahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bUbahActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton4ActionPerformed
+
+        int baris = tblKegiatan.getSelectedRow();
+
+        if (baris == -1) {
+            JOptionPane.showMessageDialog(this,
+                    "Pilih kegiatan yang ingin diubah terlebih dahulu!");
+            return;
+        }
+
+        modelJadwalKegiatan jadwal = daftarJadwalBulan.get(baris);
+
+        java.awt.Frame parent = (java.awt.Frame) javax.swing.SwingUtilities.getWindowAncestor(this);
+
+        PopUpEditKegiatan popup = new PopUpEditKegiatan(
+                parent,
+                true,
+                jadwal
+        );
+
+        popup.setLocationRelativeTo(this);
+        popup.setVisible(true);
+
+        loadData();
+    }//GEN-LAST:event_bUbahActionPerformed
+
+    private void bTambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bTambahActionPerformed
+        // TODO add your handling code here:
+        java.awt.Frame parent = (java.awt.Frame) javax.swing.SwingUtilities.getWindowAncestor(this);
+
+        PopUpTambahKegiatan popup = new PopUpTambahKegiatan(parent, true);
+        popup.setLocationRelativeTo(this);
+        popup.setVisible(true);
+
+        loadData();
+    }//GEN-LAST:event_bTambahActionPerformed
+
+    private void tblKegiatanMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblKegiatanMouseClicked
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tblKegiatanMouseClicked
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
+    private javax.swing.JButton bHapus;
+    private javax.swing.JButton bTambah;
+    private javax.swing.JButton bUbah;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel21;
-    private javax.swing.JLabel jLabel22;
-    private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
@@ -314,7 +490,9 @@ public class PanelJadwalKegiatan extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JLabel lKegiatan;
+    private javax.swing.JLabel lTanggal;
     private javax.swing.JPanel pCalendar;
+    private javax.swing.JTable tblKegiatan;
     // End of variables declaration//GEN-END:variables
 }

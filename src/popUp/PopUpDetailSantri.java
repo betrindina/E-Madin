@@ -158,10 +158,10 @@ public class PopUpDetailSantri extends javax.swing.JDialog {
         jPanel5.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(229, 231, 235)));
         jPanel5.setLayout(new java.awt.BorderLayout());
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Header Detail Santri.png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Header Detail Santri.png"))); // NOI18N
         jPanel5.add(jLabel1, java.awt.BorderLayout.CENTER);
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Close X.png"))); // NOI18N
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Close X.png"))); // NOI18N
         jLabel2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jLabel2.setPreferredSize(new java.awt.Dimension(25, 18));
         jPanel5.add(jLabel2, java.awt.BorderLayout.LINE_END);
@@ -210,7 +210,7 @@ public class PopUpDetailSantri extends javax.swing.JDialog {
         lFoto.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         lFoto.setForeground(new java.awt.Color(0, 54, 32));
         lFoto.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lFoto.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Foto santri.png"))); // NOI18N
+        lFoto.setIcon(new javax.swing.ImageIcon(getClass().getResource("/asset/Foto santri.png"))); // NOI18N
         jPanel8.add(lFoto, java.awt.BorderLayout.CENTER);
 
         jPanel7.add(jPanel8, java.awt.BorderLayout.LINE_START);

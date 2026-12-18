@@ -4,20 +4,145 @@
  */
 package popUp;
 
+import models.modelJadwalKegiatan;
+import java.sql.Date;
+import java.sql.Time;
+import java.text.SimpleDateFormat;
+import java.util.List;
+import java.util.Map;
+import java.util.LinkedHashMap;
+import java.util.Calendar;
+import javax.swing.ButtonGroup;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author user
  */
 public class PopUpEditKegiatan extends javax.swing.JDialog {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PopUpEditKegiatan.class.getName());
+    private final Map<String, String> petaKelas = new LinkedHashMap<>();
+
+    private ButtonGroup grupStatus;
+
+    private String idJadwal;
+    private String idKegiatan;
 
     /**
      * Creates new form PopUpTambahKegiatan
      */
-    public PopUpEditKegiatan(java.awt.Frame parent, boolean modal) {
+    public PopUpEditKegiatan(java.awt.Frame parent, boolean modal,
+            modelJadwalKegiatan jadwal) {
+
         super(parent, modal);
         initComponents();
+
+// Mengatur spinner jam mulai
+        sJamMulai.setModel(new javax.swing.SpinnerDateModel());
+        sJamMulai.setEditor(
+                new javax.swing.JSpinner.DateEditor(sJamMulai, "HH:mm")
+        );
+
+// Mengatur spinner jam selesai
+        sJamSelesai.setModel(new javax.swing.SpinnerDateModel());
+        sJamSelesai.setEditor(
+                new javax.swing.JSpinner.DateEditor(sJamSelesai, "HH:mm")
+        );
+
+        // Mengelompokkan pilihan status
+        grupStatus = new ButtonGroup();
+        grupStatus.add(tStatusAktif);
+        grupStatus.add(tStatusNonaktif);
+
+        // Mengambil data kelas dari database
+        loadKelas();
+
+        // Mengisi form berdasarkan jadwal yang dipilih
+        isiForm(jadwal);
+
+        setLocationRelativeTo(parent);
+    }
+
+    private void loadKelas() {
+
+        petaKelas.clear();
+        tKelas.removeAllItems();
+
+        modelJadwalKegiatan model = new modelJadwalKegiatan();
+
+        List<modelJadwalKegiatan> daftar = model.tampilKelas();
+
+        for (modelJadwalKegiatan kelas : daftar) {
+
+            String nama = kelas.getNamaKelas();
+
+            tKelas.addItem(nama);
+
+            petaKelas.put(nama, kelas.getIdKelas());
+        }
+    }
+
+    private void isiForm(modelJadwalKegiatan jadwal) {
+
+        if (jadwal == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Data jadwal tidak ditemukan!");
+            dispose();
+            return;
+        }
+
+        // Menyimpan ID lama
+        idJadwal = jadwal.getIdJadwal();
+        idKegiatan = jadwal.getIdKegiatan();
+
+        // Mengisi nama kegiatan
+        tNamaKegiatan.setText(jadwal.getNamaKegiatan());
+
+        // Mengisi tanggal
+        if (jadwal.getTanggal() != null) {
+            tTanggal.setDate(
+                    new java.util.Date(jadwal.getTanggal().getTime())
+            );
+        }
+
+        // Mengisi jam mulai
+        if (jadwal.getJamMulai() != null) {
+            java.util.Date jamMulai = new java.util.Date(
+                    jadwal.getJamMulai().getTime()
+            );
+
+            sJamMulai.setValue(jamMulai);
+        }
+
+// Mengisi jam selesai
+        if (jadwal.getJamSelesai() != null) {
+            java.util.Date jamSelesai = new java.util.Date(
+                    jadwal.getJamSelesai().getTime()
+            );
+
+            sJamSelesai.setValue(jamSelesai);
+        }
+
+        // Memilih kelas berdasarkan ID kelas
+        for (Map.Entry<String, String> entry : petaKelas.entrySet()) {
+
+            if (entry.getValue().equals(jadwal.getIdKelas())) {
+
+                tKelas.setSelectedItem(entry.getKey());
+                break;
+            }
+        }
+
+        // Mengisi status
+        if ("AKTIF".equals(jadwal.getStatus())) {
+
+            tStatusAktif.setSelected(true);
+
+        } else if ("NONAKTIF".equals(jadwal.getStatus())) {
+
+            tStatusNonaktif.setSelected(true);
+        }
     }
 
     /**
@@ -38,31 +163,31 @@ public class PopUpEditKegiatan extends javax.swing.JDialog {
         jPanel3 = new javax.swing.JPanel();
         jPanel7 = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        bBatal = new javax.swing.JButton();
+        bSimpan = new javax.swing.JButton();
         jPanel8 = new javax.swing.JPanel();
         jPanel9 = new javax.swing.JPanel();
         jPanel13 = new javax.swing.JPanel();
         jLabel6 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
+        tNamaKegiatan = new javax.swing.JTextField();
         jPanel10 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
-        jDateChooser1 = new com.toedter.calendar.JDateChooser();
+        tTanggal = new com.toedter.calendar.JDateChooser();
         jPanel11 = new javax.swing.JPanel();
         jPanel15 = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
-        jTextField4 = new javax.swing.JTextField();
+        sJamMulai = new javax.swing.JSpinner();
         jPanel14 = new javax.swing.JPanel();
         jLabel9 = new javax.swing.JLabel();
-        jTextField5 = new javax.swing.JTextField();
+        sJamSelesai = new javax.swing.JSpinner();
         jPanel12 = new javax.swing.JPanel();
         jPanel17 = new javax.swing.JPanel();
         jLabel10 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        tKelas = new javax.swing.JComboBox<>();
         jPanel16 = new javax.swing.JPanel();
         jLabel11 = new javax.swing.JLabel();
-        jToggleButton1 = new javax.swing.JToggleButton();
-        jToggleButton2 = new javax.swing.JToggleButton();
+        tStatusAktif = new javax.swing.JToggleButton();
+        tStatusNonaktif = new javax.swing.JToggleButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -107,33 +232,33 @@ public class PopUpEditKegiatan extends javax.swing.JDialog {
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
         jPanel6.setBorder(javax.swing.BorderFactory.createMatteBorder(2, 0, 0, 0, new java.awt.Color(229, 231, 235)));
 
-        jButton1.setText("Batal");
-        jButton1.setPreferredSize(new java.awt.Dimension(58, 36));
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        bBatal.setText("Batal");
+        bBatal.setPreferredSize(new java.awt.Dimension(58, 36));
+        bBatal.addActionListener(this::bBatalActionPerformed);
 
-        jButton2.setBackground(new java.awt.Color(1, 87, 51));
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setText("Simpan Kegiatan");
-        jButton2.setPreferredSize(new java.awt.Dimension(106, 36));
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        bSimpan.setBackground(new java.awt.Color(1, 87, 51));
+        bSimpan.setForeground(new java.awt.Color(255, 255, 255));
+        bSimpan.setText("Simpan Kegiatan");
+        bSimpan.setPreferredSize(new java.awt.Dimension(106, 36));
+        bSimpan.addActionListener(this::bSimpanActionPerformed);
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);
         jPanel6Layout.setHorizontalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel6Layout.createSequentialGroup()
-                .addContainerGap(378, Short.MAX_VALUE)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(348, Short.MAX_VALUE)
+                .addComponent(bBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(bSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         jPanel6Layout.setVerticalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel6Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(bBatal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(bSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(21, 21, 21))
         );
 
@@ -156,21 +281,19 @@ public class PopUpEditKegiatan extends javax.swing.JDialog {
         jLabel6.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel6.setPreferredSize(new java.awt.Dimension(31, 23));
 
-        jTextField3.setText("jTextField1");
-
         javax.swing.GroupLayout jPanel13Layout = new javax.swing.GroupLayout(jPanel13);
         jPanel13.setLayout(jPanel13Layout);
         jPanel13Layout.setHorizontalGroup(
             jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jTextField3, javax.swing.GroupLayout.DEFAULT_SIZE, 586, Short.MAX_VALUE)
+            .addComponent(tNamaKegiatan, javax.swing.GroupLayout.DEFAULT_SIZE, 586, Short.MAX_VALUE)
         );
         jPanel13Layout.setVerticalGroup(
             jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel13Layout.createSequentialGroup()
                 .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(tNamaKegiatan, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(15, Short.MAX_VALUE))
         );
 
@@ -179,7 +302,7 @@ public class PopUpEditKegiatan extends javax.swing.JDialog {
         jPanel10.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        jLabel7.setText("Tangga");
+        jLabel7.setText("Tanggal");
         jLabel7.setMaximumSize(new java.awt.Dimension(31, 23));
         jLabel7.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel7.setPreferredSize(new java.awt.Dimension(31, 23));
@@ -189,14 +312,14 @@ public class PopUpEditKegiatan extends javax.swing.JDialog {
         jPanel10Layout.setHorizontalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jLabel7, javax.swing.GroupLayout.DEFAULT_SIZE, 586, Short.MAX_VALUE)
-            .addComponent(jDateChooser1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(tTanggal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel10Layout.setVerticalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel10Layout.createSequentialGroup()
                 .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jDateChooser1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(tTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(15, Short.MAX_VALUE))
         );
 
@@ -213,25 +336,23 @@ public class PopUpEditKegiatan extends javax.swing.JDialog {
         jLabel8.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel8.setPreferredSize(new java.awt.Dimension(31, 23));
 
-        jTextField4.setText("jTextField1");
-
         javax.swing.GroupLayout jPanel15Layout = new javax.swing.GroupLayout(jPanel15);
         jPanel15.setLayout(jPanel15Layout);
         jPanel15Layout.setHorizontalGroup(
             jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel15Layout.createSequentialGroup()
-                .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel8, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jTextField4, javax.swing.GroupLayout.DEFAULT_SIZE, 285, Short.MAX_VALUE))
+            .addGroup(jPanel15Layout.createSequentialGroup()
+                .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel8, javax.swing.GroupLayout.DEFAULT_SIZE, 285, Short.MAX_VALUE)
+                    .addComponent(sJamMulai))
                 .addContainerGap())
         );
         jPanel15Layout.setVerticalGroup(
             jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel15Layout.createSequentialGroup()
                 .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0)
-                .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 15, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(sJamMulai, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 17, Short.MAX_VALUE))
         );
 
         jPanel11.add(jPanel15);
@@ -244,22 +365,23 @@ public class PopUpEditKegiatan extends javax.swing.JDialog {
         jLabel9.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel9.setPreferredSize(new java.awt.Dimension(31, 23));
 
-        jTextField5.setText("jTextField1");
-
         javax.swing.GroupLayout jPanel14Layout = new javax.swing.GroupLayout(jPanel14);
         jPanel14.setLayout(jPanel14Layout);
         jPanel14Layout.setHorizontalGroup(
             jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jTextField5, javax.swing.GroupLayout.DEFAULT_SIZE, 291, Short.MAX_VALUE)
-            .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, 291, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel14Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(sJamSelesai)
+                .addContainerGap())
         );
         jPanel14Layout.setVerticalGroup(
             jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel14Layout.createSequentialGroup()
                 .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0)
-                .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 15, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(sJamSelesai, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 17, Short.MAX_VALUE))
         );
 
         jPanel11.add(jPanel14);
@@ -277,7 +399,7 @@ public class PopUpEditKegiatan extends javax.swing.JDialog {
         jLabel10.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel10.setPreferredSize(new java.awt.Dimension(31, 23));
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        tKelas.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         javax.swing.GroupLayout jPanel17Layout = new javax.swing.GroupLayout(jPanel17);
         jPanel17.setLayout(jPanel17Layout);
@@ -286,7 +408,7 @@ public class PopUpEditKegiatan extends javax.swing.JDialog {
             .addGroup(jPanel17Layout.createSequentialGroup()
                 .addGroup(jPanel17Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, 285, Short.MAX_VALUE)
-                    .addComponent(jComboBox1, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(tKelas, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
         jPanel17Layout.setVerticalGroup(
@@ -294,7 +416,7 @@ public class PopUpEditKegiatan extends javax.swing.JDialog {
             .addGroup(jPanel17Layout.createSequentialGroup()
                 .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(tKelas, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(19, 19, 19))
         );
 
@@ -308,10 +430,10 @@ public class PopUpEditKegiatan extends javax.swing.JDialog {
         jLabel11.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel11.setPreferredSize(new java.awt.Dimension(31, 23));
 
-        jToggleButton1.setText("Aktif");
+        tStatusAktif.setText("Aktif");
 
-        jToggleButton2.setText("Nonaktif");
-        jToggleButton2.addActionListener(this::jToggleButton2ActionPerformed);
+        tStatusNonaktif.setText("Nonaktif");
+        tStatusNonaktif.addActionListener(this::tStatusNonaktifActionPerformed);
 
         javax.swing.GroupLayout jPanel16Layout = new javax.swing.GroupLayout(jPanel16);
         jPanel16.setLayout(jPanel16Layout);
@@ -322,9 +444,9 @@ public class PopUpEditKegiatan extends javax.swing.JDialog {
                 .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel11, javax.swing.GroupLayout.DEFAULT_SIZE, 279, Short.MAX_VALUE)
                     .addGroup(jPanel16Layout.createSequentialGroup()
-                        .addComponent(jToggleButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(tStatusAktif, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jToggleButton2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addComponent(tStatusNonaktif, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         jPanel16Layout.setVerticalGroup(
@@ -334,8 +456,8 @@ public class PopUpEditKegiatan extends javax.swing.JDialog {
                 .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(2, 2, 2)
                 .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jToggleButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jToggleButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(tStatusAktif, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tStatusNonaktif, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(14, Short.MAX_VALUE))
         );
 
@@ -354,17 +476,110 @@ public class PopUpEditKegiatan extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void bBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bBatalActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+        dispose();
+    }//GEN-LAST:event_bBatalActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void bSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bSimpanActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
 
-    private void jToggleButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton2ActionPerformed
+
+    // Mengambil nama kegiatan
+    String nama = tNamaKegiatan.getText().trim();
+
+    if (nama.isEmpty()) {
+        JOptionPane.showMessageDialog(this,
+                "Nama kegiatan harus diisi!");
+        tNamaKegiatan.requestFocus();
+        return;
+    }
+
+    // Mengambil tanggal
+    java.util.Date tanggalDipilih = tTanggal.getDate();
+
+    if (tanggalDipilih == null) {
+        JOptionPane.showMessageDialog(this,
+                "Tanggal kegiatan harus dipilih!");
+        return;
+    }
+
+    Date tanggal = new Date(tanggalDipilih.getTime());
+
+    // Mengambil jam dari JSpinner
+    SimpleDateFormat formatJam = new SimpleDateFormat("HH:mm");
+
+    String teksMulai = formatJam.format(sJamMulai.getValue());
+    String teksSelesai = formatJam.format(sJamSelesai.getValue());
+
+    try {
+
+        // Mengubah String menjadi SQL Time
+        Time jamMulai = Time.valueOf(teksMulai + ":00");
+        Time jamSelesai = Time.valueOf(teksSelesai + ":00");
+
+        // Memeriksa jam
+        if (!jamSelesai.after(jamMulai)) {
+            JOptionPane.showMessageDialog(this,
+                    "Jam selesai harus lebih besar dari jam mulai!");
+            return;
+        }
+
+        // Mengambil kelas yang dipilih
+        String namaKelas = (String) tKelas.getSelectedItem();
+        String idKelas = petaKelas.get(namaKelas);
+
+        if (idKelas == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Silakan pilih kelas terlebih dahulu!");
+            return;
+        }
+
+        // Mengambil status
+        String status;
+
+        if (tStatusAktif.isSelected()) {
+            status = "AKTIF";
+        } else if (tStatusNonaktif.isSelected()) {
+            status = "NONAKTIF";
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "Silakan pilih status kegiatan!");
+            return;
+        }
+
+        // Menyiapkan data untuk diperbarui
+        modelJadwalKegiatan model = new modelJadwalKegiatan();
+
+        model.setIdJadwal(idJadwal);
+        model.setIdKegiatan(idKegiatan);
+        model.setNamaKegiatan(nama);
+        model.setTanggal(tanggal);
+        model.setJamMulai(jamMulai);
+        model.setJamSelesai(jamSelesai);
+        model.setIdKelas(idKelas);
+        model.setStatus(status);
+
+        // Memperbarui database
+        if (model.ubah()) {
+            JOptionPane.showMessageDialog(this,
+                    "Jadwal kegiatan berhasil diperbarui!");
+            dispose();
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "Jadwal kegiatan gagal diperbarui!");
+        }
+
+    } catch (IllegalArgumentException e) {
+        JOptionPane.showMessageDialog(this,
+                "Format jam tidak valid. Gunakan format HH:mm.");
+    }
+
+    }//GEN-LAST:event_bSimpanActionPerformed
+
+    private void tStatusNonaktifActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tStatusNonaktifActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jToggleButton2ActionPerformed
+    }//GEN-LAST:event_tStatusNonaktifActionPerformed
 
     /**
      * @param args the command line arguments
@@ -391,7 +606,13 @@ public class PopUpEditKegiatan extends javax.swing.JDialog {
         java.awt.EventQueue.invokeLater(new Runnable() {
             @Override
             public void run() {
-                PopUpEditKegiatan dialog = new PopUpEditKegiatan(new javax.swing.JFrame(), true);
+                modelJadwalKegiatan jadwal = new modelJadwalKegiatan();
+
+                PopUpEditKegiatan dialog = new PopUpEditKegiatan(
+                        new javax.swing.JFrame(),
+                        true,
+                        jadwal
+                );
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                     @Override
                     public void windowClosing(java.awt.event.WindowEvent e) {
@@ -404,10 +625,8 @@ public class PopUpEditKegiatan extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private com.toedter.calendar.JDateChooser jDateChooser1;
+    private javax.swing.JButton bBatal;
+    private javax.swing.JButton bSimpan;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -433,10 +652,12 @@ public class PopUpEditKegiatan extends javax.swing.JDialog {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
-    private javax.swing.JToggleButton jToggleButton1;
-    private javax.swing.JToggleButton jToggleButton2;
+    private javax.swing.JSpinner sJamMulai;
+    private javax.swing.JSpinner sJamSelesai;
+    private javax.swing.JComboBox<String> tKelas;
+    private javax.swing.JTextField tNamaKegiatan;
+    private javax.swing.JToggleButton tStatusAktif;
+    private javax.swing.JToggleButton tStatusNonaktif;
+    private com.toedter.calendar.JDateChooser tTanggal;
     // End of variables declaration//GEN-END:variables
 }
