@@ -3,7 +3,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view;
-import util.TableStyle;
+// Import untuk mengatur perpindahan panel dan aksi klik tab
+import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 /**
  *
  * @author HP 14s Ryzen
@@ -15,9 +20,78 @@ public class PanelDataKelasUtama extends javax.swing.JPanel {
      */
     public PanelDataKelasUtama() {
         initComponents();
-        // Mengatur desain tabel dari class util
-    }
+     // Membuat panel anak dengan aksi navigasi
+PanelDataKelas panelDataKelas = new PanelDataKelas();
 
+PanelChildRiwayatKenaikanKelas panelRiwayat =
+        new PanelChildRiwayatKenaikanKelas(
+                () -> tampilkanPanelAnak("kenaikan")
+        );
+
+PanelChildKenaikanKelas panelKenaikan =
+        new PanelChildKenaikanKelas(
+                () -> tampilkanPanelAnak("riwayat")
+        );
+
+// Memasukkan semua panel ke CardLayout
+jPanel3.add(panelDataKelas, "dataKelas");
+jPanel3.add(panelRiwayat, "riwayat");
+jPanel3.add(panelKenaikan, "kenaikan");
+
+// Menampilkan Data Kelas sebagai tampilan awal
+CardLayout cl = (CardLayout) jPanel3.getLayout();
+cl.show(jPanel3, "dataKelas");
+
+// Mengatur navigasi tab
+aturNavigasiTab();
+    }
+// Mengatur navigasi antara tab Data Kelas dan Riwayat
+private void aturNavigasiTab() {
+
+    // Mengubah kursor ketika mouse berada di atas tab
+    jLabel4.setCursor(new Cursor(Cursor.HAND_CURSOR));
+    jLabel5.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+    // Memberikan aksi ketika tab Data Kelas diklik
+    jLabel4.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+            tampilkanPanelAnak("dataKelas");
+        }
+    });
+
+    // Memberikan aksi ketika tab Riwayat diklik
+    jLabel5.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+            tampilkanPanelAnak("riwayat");
+        }
+    });
+}
+
+// Menampilkan panel anak sesuai tab yang dipilih
+private void tampilkanPanelAnak(String namaPanel) {
+
+    CardLayout cl = (CardLayout) jPanel3.getLayout();
+    cl.show(jPanel3, namaPanel);
+
+    // Mengatur warna garis bawah tab yang sedang aktif
+    Color aktif = new Color(1, 87, 51);
+    Color tidakAktif = new Color(229, 231, 235);
+
+    jLabel4.setBorder(javax.swing.BorderFactory.createMatteBorder(
+            0, 0, 2, 0,
+            namaPanel.equals("dataKelas") ? aktif : tidakAktif
+    ));
+
+    jLabel5.setBorder(javax.swing.BorderFactory.createMatteBorder(
+            0, 0, 2, 0,
+            namaPanel.equals("riwayat") ? aktif : tidakAktif
+    ));
+
+    jPanel3.revalidate();
+    jPanel3.repaint();
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -27,13 +101,6 @@ public class PanelDataKelasUtama extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        jPanel25 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
-        jPanel8 = new javax.swing.JPanel();
-        jPanel9 = new javax.swing.JPanel();
-        jPanel24 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
         jPanel5 = new javax.swing.JPanel();
         jPanel26 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
@@ -45,44 +112,6 @@ public class PanelDataKelasUtama extends javax.swing.JPanel {
         setMaximumSize(new java.awt.Dimension(1060, 648));
         setMinimumSize(new java.awt.Dimension(1060, 648));
         setLayout(new java.awt.BorderLayout());
-
-        jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 48, 1, 48));
-        jPanel1.setMaximumSize(new java.awt.Dimension(1060, 96));
-        jPanel1.setMinimumSize(new java.awt.Dimension(1060, 96));
-        jPanel1.setPreferredSize(new java.awt.Dimension(96, 100));
-        jPanel1.setLayout(new java.awt.BorderLayout(8, 0));
-
-        jPanel25.setBorder(javax.swing.BorderFactory.createEmptyBorder(30, 1, 30, 1));
-        jPanel25.setPreferredSize(new java.awt.Dimension(135, 98));
-        jPanel25.setLayout(new java.awt.BorderLayout());
-
-        jButton1.setBackground(new java.awt.Color(1, 87, 51));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/tambahSantri.png"))); // NOI18N
-        jButton1.setText("Tambah Kelas");
-        jButton1.setIconTextGap(8);
-        jPanel25.add(jButton1, java.awt.BorderLayout.CENTER);
-
-        jPanel1.add(jPanel25, java.awt.BorderLayout.LINE_END);
-
-        jPanel8.setLayout(new java.awt.BorderLayout());
-
-        jPanel9.setBorder(javax.swing.BorderFactory.createEmptyBorder(30, 1, 30, 1));
-        jPanel9.setPreferredSize(new java.awt.Dimension(95, 98));
-        jPanel9.setLayout(new java.awt.BorderLayout());
-        jPanel8.add(jPanel9, java.awt.BorderLayout.LINE_END);
-
-        jPanel24.setLayout(new java.awt.BorderLayout());
-
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/teks DataKelas.png"))); // NOI18N
-        jPanel24.add(jLabel1, java.awt.BorderLayout.CENTER);
-
-        jPanel8.add(jPanel24, java.awt.BorderLayout.CENTER);
-
-        jPanel1.add(jPanel8, java.awt.BorderLayout.CENTER);
-
-        add(jPanel1, java.awt.BorderLayout.PAGE_START);
 
         jPanel5.setLayout(new java.awt.BorderLayout(0, 10));
 
@@ -117,19 +146,12 @@ public class PanelDataKelasUtama extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel24;
-    private javax.swing.JPanel jPanel25;
     private javax.swing.JPanel jPanel26;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
-    private javax.swing.JPanel jPanel8;
-    private javax.swing.JPanel jPanel9;
     // End of variables declaration//GEN-END:variables
 }

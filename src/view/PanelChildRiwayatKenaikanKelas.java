@@ -10,13 +10,28 @@ package view;
  */
 public class PanelChildRiwayatKenaikanKelas extends javax.swing.JPanel {
 
-    /**
-     * Creates new form PanelChildRiwayatKenaikanKelas
-     */
-    public PanelChildRiwayatKenaikanKelas() {
-        initComponents();
-    }
+   // Menyimpan aksi untuk membuka panel kenaikan kelas
+private Runnable aksiBukaKenaikanKelas;
+    
+   // Constructor tanpa parameter tetap disediakan
+public PanelChildRiwayatKenaikanKelas() {
+    this(null);
+}
 
+// Constructor dengan aksi navigasi
+public PanelChildRiwayatKenaikanKelas(Runnable aksiBukaKenaikanKelas) {
+    initComponents();
+
+    // Menyimpan aksi navigasi dari panel utama
+    this.aksiBukaKenaikanKelas = aksiBukaKenaikanKelas;
+
+    // Membuka panel kenaikan kelas ketika tombol diklik
+    btnKenaikanKelas.addActionListener(e -> {
+        if (this.aksiBukaKenaikanKelas != null) {
+            this.aksiBukaKenaikanKelas.run();
+        }
+    });
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

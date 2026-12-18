@@ -112,6 +112,8 @@ public class PanelChildRingkasan extends javax.swing.JPanel {
         jPanel10.setBackground(new java.awt.Color(255, 255, 255));
         jPanel10.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 8, 0, 8));
         jPanel10.setLayout(new java.awt.BorderLayout(5, 0));
+
+        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Mini Calendar Icon.png"))); // NOI18N
         jPanel10.add(jLabel5, java.awt.BorderLayout.LINE_START);
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
@@ -130,6 +132,8 @@ public class PanelChildRingkasan extends javax.swing.JPanel {
         jPanel12.setBackground(new java.awt.Color(255, 255, 255));
         jPanel12.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 8, 0, 8));
         jPanel12.setLayout(new java.awt.BorderLayout(5, 0));
+
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Mini cari kelas.png"))); // NOI18N
         jPanel12.add(jLabel4, java.awt.BorderLayout.LINE_START);
 
         jTextField1.setText("jTextField1");
@@ -147,6 +151,8 @@ public class PanelChildRingkasan extends javax.swing.JPanel {
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
         jPanel11.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 8, 0, 8));
         jPanel11.setLayout(new java.awt.BorderLayout());
+
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Mini Icon Kelas.png"))); // NOI18N
         jPanel11.add(jLabel3, java.awt.BorderLayout.LINE_START);
 
         jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
