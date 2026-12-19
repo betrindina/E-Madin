@@ -4,6 +4,9 @@
  */
 package view;
 import controller.controllerLogin;
+import com.formdev.flatlaf.FlatLightLaf;
+import javax.swing.UIManager;
+import javax.swing.UnsupportedLookAndFeelException;
 /**
  *
  * @author HP 14s Ryzen
@@ -15,13 +18,19 @@ public class FrameLogin extends javax.swing.JFrame {
     /**
      * Creates new form FrameLogin
      */
-    public FrameLogin() {
-        initComponents();
-        controller = new controllerLogin(this);
-
-    // Menghubungkan tombol Masuk dengan controller
-    jButton1.addActionListener(e -> controller.prosesLogin());
+   public FrameLogin() {
+    // Mengaktifkan FlatLaf
+    try {
+        UIManager.setLookAndFeel(new FlatLightLaf());
+    } catch (UnsupportedLookAndFeelException e) {
+        System.err.println("Gagal mengaktifkan FlatLaf: " + e.getMessage());
     }
+
+    initComponents();
+
+    controller = new controllerLogin(this);
+    jButton1.addActionListener(e -> controller.prosesLogin());
+}
 // Mengambil username dari input
 public String getUsername() {
     return jTextField1.getText().trim();
