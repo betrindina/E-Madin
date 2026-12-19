@@ -7,6 +7,9 @@ import javax.swing.UnsupportedLookAndFeelException;
 import java.awt.CardLayout;
 import popUp.popUpLogout;
 import java.awt.Color;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 
 public class FrameMain extends javax.swing.JFrame {
 
@@ -17,6 +20,8 @@ public class FrameMain extends javax.swing.JFrame {
      */
     public FrameMain() {
         initComponents();
+        mulaiJamTanggal();
+
         //setActiveMenu(btnDashboard);
         pContent.setLayout(new java.awt.CardLayout());
 // Mengatur warna tombol sidebar
@@ -137,6 +142,42 @@ public class FrameMain extends javax.swing.JFrame {
         // Tombol Dashboard aktif saat aplikasi pertama dibuka
         btnDashboard.setSelected(true);
     }
+    
+    // ======================================
+// MENAMPILKAN JAM DAN TANGGAL
+// ======================================
+private void mulaiJamTanggal() {
+
+    // Format jam
+    SimpleDateFormat formatJam =
+            new SimpleDateFormat("HH:mm:ss");
+
+    // Format tanggal bahasa Indonesia
+    SimpleDateFormat formatTanggal =
+            new SimpleDateFormat(
+                    "EEEE, dd MMMM yyyy",
+                    new Locale("id", "ID")
+            );
+
+    // Timer memperbarui jam setiap 1 detik
+    Timer timer = new Timer(1000, e -> {
+
+        Date sekarang = new Date();
+
+        lJam.setText(formatJam.format(sekarang));
+        lTanggal.setText(formatTanggal.format(sekarang));
+
+    });
+
+    // Tampilkan waktu langsung saat aplikasi dibuka
+    Date sekarang = new Date();
+
+    lJam.setText(formatJam.format(sekarang));
+    lTanggal.setText(formatTanggal.format(sekarang));
+
+    // Jalankan timer
+    timer.start();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -183,8 +224,8 @@ public class FrameMain extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         pTopBar = new javax.swing.JPanel();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
+        lJam = new javax.swing.JLabel();
+        lTanggal = new javax.swing.JLabel();
         pContent = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -489,38 +530,40 @@ public class FrameMain extends javax.swing.JFrame {
         pTopBar.setBackground(new java.awt.Color(255, 255, 255));
         pTopBar.setPreferredSize(new java.awt.Dimension(1060, 72));
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(60, 63, 65));
-        jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel6.setText("00 : 00");
-        jLabel6.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        jLabel6.setPreferredSize(new java.awt.Dimension(205, 26));
+        lJam.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
+        lJam.setForeground(new java.awt.Color(60, 63, 65));
+        lJam.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lJam.setText("00 : 00");
+        lJam.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        lJam.setPreferredSize(new java.awt.Dimension(205, 26));
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(60, 63, 65));
-        jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel7.setText("Rabu,21 Oktober 2026");
-        jLabel7.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        jLabel7.setPreferredSize(new java.awt.Dimension(205, 26));
+        lTanggal.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
+        lTanggal.setForeground(new java.awt.Color(60, 63, 65));
+        lTanggal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lTanggal.setText("Rabu,21 Oktober 2026");
+        lTanggal.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        lTanggal.setPreferredSize(new java.awt.Dimension(205, 26));
 
         javax.swing.GroupLayout pTopBarLayout = new javax.swing.GroupLayout(pTopBar);
         pTopBar.setLayout(pTopBarLayout);
         pTopBarLayout.setHorizontalGroup(
             pTopBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pTopBarLayout.createSequentialGroup()
-                .addGap(35, 35, 35)
-                .addGroup(pTopBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(864, Short.MAX_VALUE))
+                .addGap(58, 58, 58)
+                .addGroup(pTopBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(pTopBarLayout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addComponent(lJam, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(797, Short.MAX_VALUE))
         );
         pTopBarLayout.setVerticalGroup(
             pTopBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pTopBarLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lJam, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(8, Short.MAX_VALUE))
         );
 
@@ -650,8 +693,6 @@ public class FrameMain extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
@@ -661,6 +702,8 @@ public class FrameMain extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
+    private javax.swing.JLabel lJam;
+    private javax.swing.JLabel lTanggal;
     private javax.swing.JPanel pContent;
     private javax.swing.JPanel pSideBar;
     private javax.swing.JPanel pTopBar;
