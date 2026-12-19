@@ -631,7 +631,7 @@ public FrameMain(modelAkun akun, String namaPeran) {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FrameMain().setVisible(true));
+//        java.awt.EventQueue.invokeLater(() -> new FrameMain().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
