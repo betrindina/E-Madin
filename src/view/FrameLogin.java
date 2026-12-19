@@ -13,6 +13,9 @@ import javax.swing.UnsupportedLookAndFeelException;
  */
 public class FrameLogin extends javax.swing.JFrame {
     private controllerLogin controller;
+    // Menyimpan karakter password dan status visibilitas
+private char karakterPassword;
+private boolean passwordTerlihat = false;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrameLogin.class.getName());
 
     /**
@@ -27,7 +30,47 @@ public class FrameLogin extends javax.swing.JFrame {
     }
 
     initComponents();
+    bMata.addMouseListener(new java.awt.event.MouseAdapter() {
+    boolean tampil = false;
 
+    @Override
+    public void mouseClicked(java.awt.event.MouseEvent e) {
+        tampil = !tampil;
+        jPasswordField1.setEchoChar(tampil ? (char) 0 : '•');
+    }
+});
+    // Placeholder username
+jTextField1.setText("Username");
+jTextField1.addFocusListener(new java.awt.event.FocusAdapter() {
+    public void focusGained(java.awt.event.FocusEvent e) {
+        if (jTextField1.getText().equals("Username")) {
+            jTextField1.setText("");
+        }
+    }
+});
+
+// Placeholder password
+jPasswordField1.setText("Password");
+jPasswordField1.setEchoChar((char) 0);
+jPasswordField1.addFocusListener(new java.awt.event.FocusAdapter() {
+    public void focusGained(java.awt.event.FocusEvent e) {
+        if (new String(jPasswordField1.getPassword()).equals("Password")) {
+            jPasswordField1.setText("");
+            jPasswordField1.setEchoChar('•');
+        }
+    }
+});
+
+// Tombol mata
+jLabel7.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+jLabel7.addMouseListener(new java.awt.event.MouseAdapter() {
+    private boolean tampil = false;
+
+    public void mouseClicked(java.awt.event.MouseEvent e) {
+        tampil = !tampil;
+        jPasswordField1.setEchoChar(tampil ? (char) 0 : '•');
+    }
+});
     controller = new controllerLogin(this);
     jButton1.addActionListener(e -> controller.prosesLogin());
 }
@@ -38,7 +81,10 @@ public String getUsername() {
 
 // Mengambil password dari input
 public char[] getPassword() {
-    return jPasswordField1.getPassword();
+    char[] password = jPasswordField1.getPassword();
+    return new String(password).equals("Password")
+            ? new char[0] : password;
+
 }
 
 // Mengosongkan input password
@@ -60,13 +106,15 @@ public void bersihkanPassword() {
         jTextField1 = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
         jPasswordField1 = new javax.swing.JPasswordField();
-        jLabel7 = new javax.swing.JLabel();
+        bMata = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setUndecorated(true);
 
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -90,8 +138,9 @@ public void bersihkanPassword() {
         jPasswordField1.setBorder(null);
         jPanel2.add(jPasswordField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 390, 280, 30));
 
-        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/MataLogin.png"))); // NOI18N
-        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(1120, 390, 20, 30));
+        bMata.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/MataLogin.png"))); // NOI18N
+        bMata.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel2.add(bMata, new org.netbeans.lib.awtextra.AbsoluteConstraints(1120, 390, 20, 30));
 
         jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/loginPaswword.png"))); // NOI18N
         jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 380, -1, -1));
@@ -99,6 +148,15 @@ public void bersihkanPassword() {
         jLabel6.setForeground(new java.awt.Color(255, 255, 255));
         jLabel6.setText("Madrasah Roudlotut Tholibat");
         jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 150, 260, -1));
+
+        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Close X.png"))); // NOI18N
+        jLabel7.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jLabel7.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel7MouseClicked(evt);
+            }
+        });
+        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(1240, 20, -1, -1));
 
         jButton1.setBackground(new java.awt.Color(1, 87, 51));
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
@@ -114,6 +172,11 @@ public void bersihkanPassword() {
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jLabel7MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel7MouseClicked
+        // TODO add your handling code here:
+        dispose();
+    }//GEN-LAST:event_jLabel7MouseClicked
 
     /**
      * @param args the command line arguments
@@ -141,6 +204,7 @@ public void bersihkanPassword() {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel bMata;
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
