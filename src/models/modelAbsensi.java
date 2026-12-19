@@ -187,21 +187,20 @@ public class modelAbsensi {
 
         List<modelAbsensi> daftar = new ArrayList<>();
 
-        String sql =
-            "SELECT a.id_absensi, s.id_santri, s.nis, "
-          + "s.nama AS nama_santri, k.nama_kelas, "
-          + "a.id_jadwal, a.id_pengaturan, "
-          + "a.tanggal, a.kategori, a.status, "
-          + "a.metode, a.keterangan "
-          + "FROM santri s "
-          + "LEFT JOIN kelas k ON s.id_kelas = k.id_kelas "
-          + "LEFT JOIN absensi a ON s.id_santri = a.id_santri "
-          + "AND a.tanggal = ? "
-          + "AND a.kategori = ? "
-          + "AND (? IS NULL OR a.metode = ?) "
-          + "WHERE s.status = 'AKTIF' "
-          + "ORDER BY s.nama ASC";
-
+       String sql =
+    "SELECT a.id_absensi, s.id_santri, s.nis, "
+  + "s.nama AS nama_santri, k.nama_kelas, "
+  + "a.id_jadwal, a.id_pengaturan, "
+  + "a.tanggal, a.kategori, a.status, "
+  + "a.metode, a.keterangan "
+  + "FROM absensi a "
+  + "JOIN santri s ON a.id_santri = s.id_santri "
+  + "LEFT JOIN kelas k ON s.id_kelas = k.id_kelas "
+  + "WHERE a.tanggal = ? "
+  + "AND a.kategori = ? "
+  + "AND s.status = 'AKTIF' "
+  + "AND (? IS NULL OR a.metode = ?) "
+  + "ORDER BY s.nama ASC";
         try (
             Connection conn = koneksi.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql)

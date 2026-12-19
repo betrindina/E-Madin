@@ -4,18 +4,128 @@
  */
 package view;
 
+import controller.controllerLaporan;
+import models.modelLaporan.HasilLaporan;
+
+import java.sql.Date;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author HP 14s Ryzen
  */
 public class PanelLaporanKegiatan extends javax.swing.JPanel {
+    
+    private final controllerLaporan controller = new controllerLaporan();
+
+private Date tanggalMulai;
+private Date tanggalSelesai;
+
+private String jenisLaporan = "DETAIL";
 
     /**
      * Creates new form PanelLaporanHarian
      */
     public PanelLaporanKegiatan() {
-        initComponents();
+    initComponents();
+
+    jenisLaporan = "DETAIL";
+}
+    
+    public void setPeriode(Date mulai, Date selesai) {
+    this.tanggalMulai = mulai;
+    this.tanggalSelesai = selesai;
+    tampilkanLaporan();
+}
+
+public void setJenisLaporan(String jenisLaporan) {
+    this.jenisLaporan = jenisLaporan;
+    tampilkanLaporan();
+}
+
+public void tampilkanLaporan() {
+    if (tanggalMulai == null || tanggalSelesai == null) {
+        return;
     }
+
+    try {
+        HasilLaporan hasil;
+
+        switch (jenisLaporan.toUpperCase()) {
+
+            case "DETAIL":
+                hasil = controller.tampilDetailKegiatan(
+                    tanggalMulai,
+                    tanggalSelesai
+                );
+                break;
+
+            case "REKAP":
+                hasil = controller.tampilRekapKehadiranKegiatan(
+                    tanggalMulai,
+                    tanggalSelesai
+                );
+                break;
+
+            case "KELAS":
+                hasil = controller.tampilRekapPerKelasKegiatan(
+                    tanggalMulai,
+                    tanggalSelesai
+                );
+                break;
+
+            default:
+                throw new IllegalArgumentException(
+                    "Jenis laporan tidak dikenali."
+                );
+        }
+
+        DefaultTableModel model = new DefaultTableModel(
+            hasil.getKolom(),
+            0
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        for (Object[] baris : hasil.getData()) {
+            model.addRow(baris);
+        }
+
+     pasangModelTabel(this, model);
+
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(
+            this,
+            "Gagal menampilkan laporan kegiatan:\n" + e.getMessage(),
+            "Kesalahan Laporan",
+            JOptionPane.ERROR_MESSAGE
+        );
+    }
+}
+
+    private void pasangModelTabel(
+            java.awt.Container panel,
+            javax.swing.table.TableModel model) {
+
+        for (java.awt.Component komponen : panel.getComponents()) {
+            if (komponen instanceof javax.swing.JTable) {
+                ((javax.swing.JTable) komponen).setModel(model);
+                return;
+            }
+
+            if (komponen instanceof java.awt.Container) {
+                pasangModelTabel(
+                        (java.awt.Container) komponen, model);
+            }
+        }
+    }
+
+    // Variables declaration - do not modify
+    // Deklarasi variabel bawaan NetBeans tetap di sini
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -35,7 +145,7 @@ public class PanelLaporanKegiatan extends javax.swing.JPanel {
         jLabel2 = new javax.swing.JLabel();
         jPanel6 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblRekap = new javax.swing.JTable();
 
         setMinimumSize(new java.awt.Dimension(1060, 457));
         setLayout(new java.awt.BorderLayout());
@@ -125,7 +235,7 @@ public class PanelLaporanKegiatan extends javax.swing.JPanel {
 
         jPanel6.setLayout(new java.awt.CardLayout());
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblRekap.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -136,7 +246,7 @@ public class PanelLaporanKegiatan extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tblRekap);
 
         jPanel6.add(jScrollPane1, "card2");
 
@@ -156,6 +266,6 @@ public class PanelLaporanKegiatan extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable tblRekap;
     // End of variables declaration//GEN-END:variables
 }

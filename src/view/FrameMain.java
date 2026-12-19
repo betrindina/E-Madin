@@ -5,6 +5,7 @@ import javax.swing.*;
 import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.UnsupportedLookAndFeelException;
 import java.awt.CardLayout;
+import popUp.popUpLogout;
 import java.awt.Color;
 
 public class FrameMain extends javax.swing.JFrame {
@@ -416,6 +417,7 @@ public class FrameMain extends javax.swing.JFrame {
         btnLogout.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnLogout.setIconTextGap(15);
         btnLogout.setPreferredSize(new java.awt.Dimension(188, 34));
+        btnLogout.addActionListener(this::btnLogoutActionPerformed);
 
         jPanel5.setBackground(new java.awt.Color(37, 111, 80));
         jPanel5.setPreferredSize(new java.awt.Dimension(188, 59));
@@ -450,7 +452,7 @@ public class FrameMain extends javax.swing.JFrame {
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel2)
-                .addContainerGap(19, Short.MAX_VALUE))
+                .addContainerGap(21, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
@@ -596,6 +598,13 @@ public class FrameMain extends javax.swing.JFrame {
         // TODO add your handling code here:
         tampilPanel("pengaturan");
     }//GEN-LAST:event_btnPengaturanActionPerformed
+
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+        // TODO add your handling code here: 
+    popUpLogout popup = new popUpLogout(this, true);
+    popup.setLocationRelativeTo(this);
+    popup.setVisible(true);
+    }//GEN-LAST:event_btnLogoutActionPerformed
 
     /**
      * @param args the command line arguments
