@@ -3,13 +3,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-
+import controller.controllerLogin;
 /**
  *
  * @author HP 14s Ryzen
  */
 public class FrameLogin extends javax.swing.JFrame {
-    
+    private controllerLogin controller;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrameLogin.class.getName());
 
     /**
@@ -17,8 +17,25 @@ public class FrameLogin extends javax.swing.JFrame {
      */
     public FrameLogin() {
         initComponents();
-    }
+        controller = new controllerLogin(this);
 
+    // Menghubungkan tombol Masuk dengan controller
+    jButton1.addActionListener(e -> controller.prosesLogin());
+    }
+// Mengambil username dari input
+public String getUsername() {
+    return jTextField1.getText().trim();
+}
+
+// Mengambil password dari input
+public char[] getPassword() {
+    return jPasswordField1.getPassword();
+}
+
+// Mengosongkan input password
+public void bersihkanPassword() {
+    jPasswordField1.setText("");
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

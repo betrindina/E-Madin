@@ -6,16 +6,23 @@ import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.UnsupportedLookAndFeelException;
 import java.awt.CardLayout;
 import java.awt.Color;
+import models.modelAkun;
 
 public class FrameMain extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrameMain.class.getName());
-
+private modelAkun akunLogin;
+private String namaPeran;
     /**
      * Creates new form FrameMain
      */
-    public FrameMain() {
-        initComponents();
+    // Constructor setelah login
+public FrameMain(modelAkun akun, String namaPeran) {
+    initComponents();
+
+    this.akunLogin = akun;
+    this.namaPeran = namaPeran;
+
         //setActiveMenu(btnDashboard);
         pContent.setLayout(new java.awt.CardLayout());
 // Mengatur warna tombol sidebar
@@ -48,6 +55,8 @@ public class FrameMain extends javax.swing.JFrame {
         pContent.add(idcard, "idcard");
 // Tampilan awal
         tampilPanel("dashboard");
+        
+//        aturHakAkses(akun.getNamaPeran());
     }
 
     private void aturWarnaSidebar() {

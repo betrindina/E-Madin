@@ -44,18 +44,17 @@ public class PanelChildKenaikanKelas extends javax.swing.JPanel {
         initComponents();
         // Mengisi dropdown periode dan kelas tujuan
         tampilPeriode();
+        
+        tampilPeriodeTujuan();
         tampilKelasTujuan();
-
-                // Mengatur model dan desain tabel
+        // Mengatur model dan desain tabel
         aturModelTabel();
 
-        // Mengisi dropdown periode dan kelas tujuan
-        tampilPeriode();
-        tampilKelasTujuan();
 
         // Memperbarui kelas asal ketika periode berubah
         cPeriodeAjaran.addActionListener(e -> tampilKelasAsal());
-
+// Memperbarui kelas tujuan ketika periode tujuan berubah
+cPeriodeTujuan.addActionListener(e -> tampilKelasTujuan());
         // Menampilkan santri ketika kelas asal berubah
         cAsalKelas.addActionListener(e -> tampilSantri());
 
@@ -65,7 +64,7 @@ public class PanelChildKenaikanKelas extends javax.swing.JPanel {
                 perbaruiJumlahPilihan();
             }
         });
-        
+
         // Memperbarui daftar kelas asal saat periode berubah
         cPeriodeAjaran.addActionListener(e -> tampilKelasAsal());
         // Membuat objek panel konfirmasi
@@ -107,8 +106,8 @@ public class PanelChildKenaikanKelas extends javax.swing.JPanel {
             }
         });
     }
-    
-        // Mengatur kolom tabel santri untuk proses kenaikan kelas
+
+    // Mengatur kolom tabel santri untuk proses kenaikan kelas
     private void aturModelTabel() {
 
         modelTabel = new DefaultTableModel(
@@ -144,8 +143,8 @@ public class PanelChildKenaikanKelas extends javax.swing.JPanel {
         tblKenaikan.getColumnModel().getColumn(0).setMaxWidth(0);
         tblKenaikan.getColumnModel().getColumn(0).setPreferredWidth(0);
     }
-    
-        // Menampilkan santri berdasarkan periode dan kelas asal
+
+    // Menampilkan santri berdasarkan periode dan kelas asal
     private void tampilSantri() {
 
         // Mengosongkan tabel sebelum menampilkan data baru
@@ -161,17 +160,25 @@ public class PanelChildKenaikanKelas extends javax.swing.JPanel {
             return;
         }
 
-        // Mengambil ID periode dan kelas
-        String idPeriode = modelPeriode.cariIdPeriode(namaPeriode);
-        String idKelas = modelKelas.cariIdKelas(namaKelas);
+        // Mengambil ID periode dan kelas berdasarkan periode
+String idPeriode = modelPeriode.cariIdPeriode(namaPeriode);
 
+String idKelas = modelAnggota.cariIdKelasBerdasarkanPeriode(
+        idPeriode, namaKelas
+);
+
+        // Menampilkan hasil pengecekan di Output NetBeans
+System.out.println("Periode: " + namaPeriode);
+System.out.println("ID Periode: " + idPeriode);
+System.out.println("Kelas Asal: " + namaKelas);
+System.out.println("ID Kelas: " + idKelas);
         if (idPeriode == null || idKelas == null) {
             return;
         }
 
         // Mengambil data santri dari model
-        List<modelSantri> daftar =
-                modelAnggota.tampilSantriBerdasarkanPeriodeDanKelas(
+        List<modelSantri> daftar
+                = modelAnggota.tampilSantriBerdasarkanPeriodeDanKelas(
                         idPeriode, idKelas
                 );
 
@@ -210,9 +217,8 @@ public class PanelChildKenaikanKelas extends javax.swing.JPanel {
                 + " santri dipilih"
         );
     }
-    
-// Mengatur kondisi awal panel ringkasan
 
+// Mengatur kondisi awal panel ringkasan
     private void aturPanelRingkasan() {
         panelRingkasan.setPreferredSize(new java.awt.Dimension(0, 0));
         panelRingkasan.setMinimumSize(new java.awt.Dimension(0, 0));
@@ -275,18 +281,19 @@ public class PanelChildKenaikanKelas extends javax.swing.JPanel {
         }
     }
 
-    // Mengisi dropdown kelas tujuan
-    private void tampilKelasTujuan() {
-        cTujuanKelas.removeAllItems();
-        cTujuanKelas.addItem("-- Pilih Kelas Tujuan --");
+  // Mengisi dropdown kelas tujuan berdasarkan periode tujuan
+// Mengisi dropdown kelas tujuan
+private void tampilKelasTujuan() {
+    cTujuanKelas.removeAllItems();
+    cTujuanKelas.addItem("-- Pilih Kelas Tujuan --");
 
-        // Mengambil seluruh kelas aktif
-        List<String> daftar = modelKelas.tampilNamaKelasAktif();
+    // Mengambil seluruh nama kelas aktif
+    List<String> daftar = modelKelas.tampilNamaKelasAktif();
 
-        for (String namaKelas : daftar) {
-            cTujuanKelas.addItem(namaKelas);
-        }
+    for (String namaKelas : daftar) {
+        cTujuanKelas.addItem(namaKelas);
     }
+}
 
     // Mengisi dropdown kelas asal berdasarkan periode
     private void tampilKelasAsal() {
@@ -312,6 +319,17 @@ public class PanelChildKenaikanKelas extends javax.swing.JPanel {
 
         for (String namaKelas : daftar) {
             cAsalKelas.addItem(namaKelas);
+        }
+    }
+
+    private void tampilPeriodeTujuan() {
+        cPeriodeTujuan.removeAllItems();
+        cPeriodeTujuan.addItem("-- Pilih Periode Tujuan --");
+
+        List<modelPeriodeAjaran> daftar = modelPeriode.tampilSemua();
+
+        for (modelPeriodeAjaran periode : daftar) {
+            cPeriodeTujuan.addItem(periode.getNamaPeriode());
         }
     }
 
@@ -351,6 +369,9 @@ public class PanelChildKenaikanKelas extends javax.swing.JPanel {
         jPanel11 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         cAsalKelas = new javax.swing.JComboBox<>();
+        jPanel12 = new javax.swing.JPanel();
+        jLabel6 = new javax.swing.JLabel();
+        cPeriodeTujuan = new javax.swing.JComboBox<>();
         jPanel24 = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
         cTujuanKelas = new javax.swing.JComboBox<>();
@@ -446,7 +467,7 @@ public class PanelChildKenaikanKelas extends javax.swing.JPanel {
         jPanel5.setLayout(new java.awt.BorderLayout());
 
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel8.setLayout(new java.awt.GridLayout(1, 4, 10, 0));
+        jPanel8.setLayout(new java.awt.GridLayout(1, 5, 10, 0));
 
         jPanel13.setBackground(new java.awt.Color(255, 255, 255));
         jPanel13.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 233, 226)));
@@ -486,6 +507,19 @@ public class PanelChildKenaikanKelas extends javax.swing.JPanel {
         jPanel15.add(jPanel11, java.awt.BorderLayout.CENTER);
 
         jPanel8.add(jPanel15);
+
+        jPanel12.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel12.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 8, 0, 8));
+        jPanel12.setLayout(new java.awt.BorderLayout(5, 0));
+
+        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Mini Calendar Icon.png"))); // NOI18N
+        jPanel12.add(jLabel6, java.awt.BorderLayout.LINE_START);
+
+        cPeriodeTujuan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cPeriodeTujuan.setBorder(null);
+        jPanel12.add(cPeriodeTujuan, java.awt.BorderLayout.CENTER);
+
+        jPanel8.add(jPanel12);
 
         jPanel24.setBackground(new java.awt.Color(255, 255, 255));
         jPanel24.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 8, 0, 8));
@@ -556,20 +590,23 @@ public class PanelChildKenaikanKelas extends javax.swing.JPanel {
 
     private void btnLanjutkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLanjutkanActionPerformed
         // TODO add your handling code here:
-        // Mengambil periode dan kelas yang dipilih
-        String periode = (String) cPeriodeAjaran.getSelectedItem();
-        String kelasAsal = (String) cAsalKelas.getSelectedItem();
-        String kelasTujuan = (String) cTujuanKelas.getSelectedItem();
+      // Mengambil periode dan kelas yang dipilih
+String periode = (String) cPeriodeAjaran.getSelectedItem();
+String periodeTujuan = (String) cPeriodeTujuan.getSelectedItem();
+String kelasAsal = (String) cAsalKelas.getSelectedItem();
+String kelasTujuan = (String) cTujuanKelas.getSelectedItem();
 
         // Memastikan seluruh pilihan sudah ditentukan
-        if (periode == null || kelasAsal == null || kelasTujuan == null
+        if (periode == null || periodeTujuan == null
+                || kelasAsal == null || kelasTujuan == null
                 || periode.equals("-- Pilih Periode --")
+                || periodeTujuan.equals("-- Pilih Periode Tujuan --")
                 || kelasAsal.equals("-- Pilih Kelas Asal --")
                 || kelasTujuan.equals("-- Pilih Kelas Tujuan --")) {
 
             javax.swing.JOptionPane.showMessageDialog(
                     this,
-                    "Silakan pilih periode, kelas asal, dan kelas tujuan.",
+                    "Silakan pilih periode, periode tujuan, kelas asal, dan kelas tujuan.",
                     "Peringatan",
                     javax.swing.JOptionPane.WARNING_MESSAGE
             );
@@ -610,16 +647,17 @@ public class PanelChildKenaikanKelas extends javax.swing.JPanel {
         }
 
         // Menampilkan ringkasan pada panel konfirmasi
-        panelKonfirmasi.tampilkanRingkasan(
-                periode,
-                kelasAsal,
-                kelasTujuan,
-                jumlahSantri
-        );
+panelKonfirmasi.tampilkanRingkasan(
+        periode,
+        periodeTujuan,
+        kelasAsal,
+        kelasTujuan,
+        jumlahSantri
+);
 
         // Membuka panel ringkasan dengan animasi
         animasiPanelRingkasan(true);
-    
+
     }//GEN-LAST:event_btnLanjutkanActionPerformed
 
     private void btnKembaliActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKembaliActionPerformed
@@ -632,17 +670,20 @@ public class PanelChildKenaikanKelas extends javax.swing.JPanel {
     private javax.swing.JButton btnLanjutkan;
     private javax.swing.JComboBox<String> cAsalKelas;
     private javax.swing.JComboBox<String> cPeriodeAjaran;
+    private javax.swing.JComboBox<String> cPeriodeTujuan;
     private javax.swing.JComboBox<String> cTujuanKelas;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel11;
+    private javax.swing.JPanel jPanel12;
     private javax.swing.JPanel jPanel13;
     private javax.swing.JPanel jPanel15;
     private javax.swing.JPanel jPanel16;

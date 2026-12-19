@@ -11,6 +11,11 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+
+import java.security.MessageDigest;
+import java.util.Base64;
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.PBEKeySpec;
 /**
  *
  * @author HP 14s Ryzen
@@ -40,9 +45,9 @@ public class modelAkun {
         return idAkun;
     }
 
-    public void setIdAkun(String idAkun) {
-        this.idAkun = UUID.randomUUID().toString();
-    }
+   public void setIdAkun(String idAkun) {
+    this.idAkun = idAkun;
+}
 
     // Getter dan Setter Nama
     public String getNama() {
@@ -152,6 +157,36 @@ public class modelAkun {
             return false;
         }
     }
+    
+            // Mengambil data akun berdasarkan ID Akun
+    public modelAkun cariBerdasarkanId(String idAkun) {
+        String sql = "SELECT * FROM akun WHERE id_akun=?";
+
+        try {
+            Connection conn = koneksi.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+
+            ps.setString(1, idAkun);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                return new modelAkun(
+                        rs.getString("id_akun"),
+                        rs.getString("nama"),
+                        rs.getString("username"),
+                        rs.getString("password_hash"),
+                        rs.getInt("id_hak_akses"),
+                        rs.getString("status")
+                );
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Gagal mencari akun: " + e.getMessage());
+        }
+
+        return null;
+        
+    }
         // Menampilkan seluruh data akun berdasarkan nama
     public List<modelAkun> tampilSemua() {
         List<modelAkun> daftar = new ArrayList<>();
@@ -184,4 +219,65 @@ public class modelAkun {
 
         return daftar;
     }
+    // Mengambil data akun berdasarkan username untuk proses login
+public modelAkun cariBerdasarkanUsername(String username) {
+    String sql = "SELECT * FROM akun WHERE username=?";
+
+    try {
+        Connection conn = koneksi.getConnection();
+        PreparedStatement ps = conn.prepareStatement(sql);
+
+        ps.setString(1, username);
+        ResultSet rs = ps.executeQuery();
+
+        if (rs.next()) {
+            return new modelAkun(
+                    rs.getString("id_akun"),
+                    rs.getString("nama"),
+                    rs.getString("username"),
+                    rs.getString("password_hash"),
+                    rs.getInt("id_hak_akses"),
+                    rs.getString("status")
+            );
+        }
+
+    } catch (SQLException e) {
+        System.out.println("Gagal mencari akun login: " + e.getMessage());
+    }
+
+    return null;
+}
+// Memeriksa password dengan hash PBKDF2 yang tersimpan di database
+public boolean verifikasiPassword(char[] password) {
+    try {
+        String[] bagian = passwordHash.split(":");
+
+        if (bagian.length != 2) {
+            return false;
+        }
+
+        byte[] salt = Base64.getDecoder().decode(bagian[0]);
+        byte[] hashDatabase = Base64.getDecoder().decode(bagian[1]);
+
+        PBEKeySpec spec = new PBEKeySpec(
+                password,
+                salt,
+                120000,
+                256
+        );
+
+        SecretKeyFactory factory = SecretKeyFactory.getInstance(
+                "PBKDF2WithHmacSHA256"
+        );
+
+        byte[] hashInput = factory.generateSecret(spec).getEncoded();
+        spec.clearPassword();
+
+        return MessageDigest.isEqual(hashDatabase, hashInput);
+
+    } catch (Exception e) {
+        System.out.println("Verifikasi password gagal: " + e.getMessage());
+        return false;
+    }
+}
 }

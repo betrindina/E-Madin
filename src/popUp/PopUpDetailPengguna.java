@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package popUp;
-
+import models.modelAkun;
 /**
  *
  * @author user
@@ -19,7 +19,31 @@ public class PopUpDetailPengguna extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
     }
+// Mengisi informasi detail pengguna
+public void isiDetailPengguna(modelAkun akun, String namaPeran) {
 
+    jLabel5.setText(akun.getNama());
+    jLabel13.setText(akun.getUsername());
+    jLabel9.setText(namaPeran);
+
+    String status = akun.getStatus();
+
+    jLabel4.setText(
+            "• " + ("AKTIF".equalsIgnoreCase(status)
+                    ? "Aktif" : "Nonaktif")
+    );
+
+    // Membuat inisial dari nama pengguna
+    String[] bagianNama = akun.getNama().trim().split("\\s+");
+
+    String inisial = bagianNama[0].substring(0, 1);
+
+    if (bagianNama.length > 1) {
+        inisial += bagianNama[1].substring(0, 1);
+    }
+
+    jLabel3.setText(inisial.toUpperCase());
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

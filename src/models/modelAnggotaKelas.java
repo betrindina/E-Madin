@@ -296,4 +296,51 @@ public class modelAnggotaKelas {
 
         return daftar;
     }
+    // Mencari ID kelas berdasarkan periode dan nama kelas
+public String cariIdKelasBerdasarkanPeriode(
+        String idPeriode, String namaKelas) {
+
+    String id = null;
+
+    String sql = "SELECT DISTINCT ak.id_kelas "
+               + "FROM anggota_kelas ak "
+               + "JOIN kelas k ON ak.id_kelas = k.id_kelas "
+               + "WHERE ak.id_periode = ? "
+               + "AND k.nama_kelas = ? "
+               + "AND ak.status = 'AKTIF' "
+               + "AND k.status = 'AKTIF'";
+
+    try {
+        Connection conn = koneksi.getConnection();
+
+        if (conn == null) {
+            return null;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, idPeriode);
+            ps.setString(2, namaKelas);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    id = rs.getString("id_kelas");
+
+                    if (rs.next()) {
+                        System.out.println(
+                                "ID kelas ditemukan lebih dari satu pada periode tersebut."
+                        );
+                        id = null;
+                    }
+                }
+            }
+        } finally {
+            conn.close();
+        }
+
+    } catch (SQLException e) {
+        System.out.println("Gagal mencari ID kelas: " + e.getMessage());
+    }
+
+    return id;
+}
 }

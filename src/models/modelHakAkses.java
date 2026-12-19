@@ -116,6 +116,32 @@ public class modelHakAkses {
         }
     }
 
+    // Mengambil data hak akses berdasarkan ID
+public modelHakAkses cariBerdasarkanId(int idHakAkses) {
+    String sql = "SELECT * FROM hak_akses WHERE id_hak_akses=?";
+
+    try {
+        Connection conn = koneksi.getConnection();
+        PreparedStatement ps = conn.prepareStatement(sql);
+
+        ps.setInt(1, idHakAkses);
+        ResultSet rs = ps.executeQuery();
+
+        if (rs.next()) {
+            return new modelHakAkses(
+                    rs.getInt("id_hak_akses"),
+                    rs.getString("nama_peran"),
+                    rs.getString("daftar_izin")
+            );
+        }
+
+    } catch (SQLException e) {
+        System.out.println("Gagal mencari hak akses: " + e.getMessage());
+    }
+
+    return null;
+}
+
     // Menampilkan semua data hak akses
     public List<modelHakAkses> tampilSemua() {
         List<modelHakAkses> daftar = new ArrayList<>();

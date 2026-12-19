@@ -3,7 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package popUp;
-
+import java.util.List;
+import models.modelAkun;
+import models.modelHakAkses;
 /**
  *
  * @author HP 14s Ryzen
@@ -11,15 +13,98 @@ package popUp;
 public class PopUpEditPengguna extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PopUpEditPengguna.class.getName());
-
+private boolean disimpan = false;
+private List<modelHakAkses> daftarHakAkses;
     /**
      * Creates new form PopUpTambahGuru
      */
-    public PopUpEditPengguna(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
-        initComponents();
+   public PopUpEditPengguna(java.awt.Frame parent, boolean modal) {
+    super(parent, modal);
+    initComponents();
+
+    // Username dapat diketik langsung
+    tUsername.setEditable(true);
+
+    // Mengosongkan password agar tidak memakai teks bawaan
+    jPasswordField1.setText("");
+    jPasswordField2.setText("");
+
+    // Aksi tombol Simpan
+    jButton2.addActionListener(e -> {
+        disimpan = true;
+        dispose();
+    });
+}
+   
+   // Mengisi data pengguna yang akan diedit
+public void isiDataPengguna(modelAkun akun, List<modelHakAkses> daftarHak) {
+    this.daftarHakAkses = daftarHak;
+
+    jTextField2.setText(akun.getNama());
+   tUsername.setText(akun.getUsername());
+
+    // Mengisi pilihan hak akses
+    jComboBox1.removeAllItems();
+
+    for (modelHakAkses hak : daftarHak) {
+        jComboBox1.addItem(hak.getNamaPeran());
+
+        if (hak.getIdHakAkses() == akun.getIdHakAkses()) {
+            jComboBox1.setSelectedItem(hak.getNamaPeran());
+        }
     }
 
+    // Mengisi pilihan status
+    jComboBox3.removeAllItems();
+    jComboBox3.addItem("AKTIF");
+    jComboBox3.addItem("NONAKTIF");
+    jComboBox3.setSelectedItem(akun.getStatus());
+
+    // Password dikosongkan jika tidak ingin diubah
+    jPasswordField1.setText("");
+    jPasswordField2.setText("");
+}
+
+// Mengambil nama pengguna
+public String getNama() {
+    return jTextField2.getText().trim();
+}
+
+// Mengambil username
+public String getUsername() {
+    return tUsername.getText().trim();
+}
+
+// Mengambil password
+public char[] getPassword() {
+    return jPasswordField1.getPassword();
+}
+
+// Mengambil konfirmasi password
+public char[] getKonfirmasiPassword() {
+    return jPasswordField2.getPassword();
+}
+
+// Mengambil status akun
+public String getStatus() {
+    return (String) jComboBox3.getSelectedItem();
+}
+
+// Mengambil hak akses yang dipilih
+public modelHakAkses getHakAksesTerpilih() {
+    int indeks = jComboBox1.getSelectedIndex();
+
+    if (indeks < 0 || daftarHakAkses == null) {
+        return null;
+    }
+
+    return daftarHakAkses.get(indeks);
+}
+
+// Memeriksa apakah tombol Simpan ditekan
+public boolean isDisimpan() {
+    return disimpan;
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -34,7 +119,6 @@ public class PopUpEditPengguna extends javax.swing.JDialog {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
-        jLabel3 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
@@ -44,7 +128,7 @@ public class PopUpEditPengguna extends javax.swing.JDialog {
         jTextField2 = new javax.swing.JTextField();
         jPanel13 = new javax.swing.JPanel();
         jLabel6 = new javax.swing.JLabel();
-        jComboBox2 = new javax.swing.JComboBox<>();
+        tUsername = new javax.swing.JTextField();
         jPanel14 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
         jPasswordField1 = new javax.swing.JPasswordField();
@@ -80,9 +164,6 @@ public class PopUpEditPengguna extends javax.swing.JDialog {
         jPanel3.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 1, 1, 1));
         jPanel3.setMinimumSize(new java.awt.Dimension(600, 100));
         jPanel3.setLayout(new java.awt.BorderLayout());
-
-        jLabel3.setText("Kosongkan jika tidak diubah • Masker hanya placeholder, bukan password.");
-        jPanel3.add(jLabel3, java.awt.BorderLayout.PAGE_START);
 
         jButton1.setText("Batal");
         jButton1.setPreferredSize(new java.awt.Dimension(58, 36));
@@ -128,8 +209,6 @@ public class PopUpEditPengguna extends javax.swing.JDialog {
         jLabel5.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel5.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel12.add(jLabel5, java.awt.BorderLayout.PAGE_START);
-
-        jTextField2.setText("Nama Lengkap Guru");
         jPanel12.add(jTextField2, java.awt.BorderLayout.CENTER);
 
         jPanel5.add(jPanel12);
@@ -142,9 +221,7 @@ public class PopUpEditPengguna extends javax.swing.JDialog {
         jLabel6.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel6.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel13.add(jLabel6, java.awt.BorderLayout.PAGE_START);
-
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jPanel13.add(jComboBox2, java.awt.BorderLayout.CENTER);
+        jPanel13.add(tUsername, java.awt.BorderLayout.CENTER);
 
         jPanel5.add(jPanel13);
 
@@ -156,8 +233,6 @@ public class PopUpEditPengguna extends javax.swing.JDialog {
         jLabel7.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel7.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel14.add(jLabel7, java.awt.BorderLayout.PAGE_START);
-
-        jPasswordField1.setText("jPasswordField1");
         jPanel14.add(jPasswordField1, java.awt.BorderLayout.CENTER);
 
         jPanel5.add(jPanel14);
@@ -170,8 +245,6 @@ public class PopUpEditPengguna extends javax.swing.JDialog {
         jLabel8.setMinimumSize(new java.awt.Dimension(31, 23));
         jLabel8.setPreferredSize(new java.awt.Dimension(31, 23));
         jPanel15.add(jLabel8, java.awt.BorderLayout.PAGE_START);
-
-        jPasswordField2.setText("jPasswordField2");
         jPanel15.add(jPasswordField2, java.awt.BorderLayout.CENTER);
 
         jPanel5.add(jPanel15);
@@ -213,6 +286,7 @@ public class PopUpEditPengguna extends javax.swing.JDialog {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
+        dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
@@ -256,12 +330,10 @@ public class PopUpEditPengguna extends javax.swing.JDialog {
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JComboBox<String> jComboBox2;
     private javax.swing.JComboBox<String> jComboBox3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
@@ -281,5 +353,6 @@ public class PopUpEditPengguna extends javax.swing.JDialog {
     private javax.swing.JPasswordField jPasswordField1;
     private javax.swing.JPasswordField jPasswordField2;
     private javax.swing.JTextField jTextField2;
+    private javax.swing.JTextField tUsername;
     // End of variables declaration//GEN-END:variables
 }
