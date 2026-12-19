@@ -16,6 +16,7 @@ public class PopUpTambahSantri extends javax.swing.JDialog {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PopUpTambahSantri.class.getName());
     private boolean disimpan = false;
     private File fileFotoDipilih;
+    private java.util.Map<String, String> daftarIdKelas;
 
     /**
      * Creates new form PopUpTambahSantri
@@ -126,13 +127,29 @@ public class PopUpTambahSantri extends javax.swing.JDialog {
     }
     // Mengisi pilihan kelas pada ComboBox
 
-    public void setDaftarKelas(java.util.List<String> daftarKelas) {
-        cKelas.removeAllItems();
+   // Mengisi pilihan kelas beserta ID kelas
+public void setDaftarKelas(
+        java.util.Map<String, String> daftarKelas) {
 
-        for (String namaKelas : daftarKelas) {
-            cKelas.addItem(namaKelas);
-        }
+    daftarIdKelas = new java.util.LinkedHashMap<>(daftarKelas);
+
+    cKelas.removeAllItems();
+
+    for (String namaKelas : daftarIdKelas.keySet()) {
+        cKelas.addItem(namaKelas);
     }
+}
+// Mengambil ID kelas berdasarkan pilihan ComboBox
+public String getIdKelas() {
+
+    String namaKelas = getKelas();
+
+    if (daftarIdKelas != null) {
+        return daftarIdKelas.get(namaKelas);
+    }
+
+    return null;
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -545,55 +562,70 @@ public class PopUpTambahSantri extends javax.swing.JDialog {
 
     private void btnUnggahFotoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUnggahFotoActionPerformed
         // TODO add your handling code here:
-        // Membuka file chooser untuk memilih foto
-        JFileChooser chooser = new JFileChooser();
+    // Membuka file chooser untuk memilih foto
+    JFileChooser chooser = new JFileChooser();
 
-        // Membatasi file yang dapat dipilih
-        FileNameExtensionFilter filter = new FileNameExtensionFilter(
-                "File Gambar (JPG, JPEG, PNG)",
-                "jpg", "jpeg", "png"
-        );
+    // Membatasi file yang dapat dipilih
+    FileNameExtensionFilter filter = new FileNameExtensionFilter(
+            "File Gambar (JPG, JPEG, PNG)",
+            "jpg", "jpeg", "png"
+    );
 
-        chooser.setFileFilter(filter);
+    chooser.setFileFilter(filter);
 
-        int hasil = chooser.showOpenDialog(this);
+    int hasil = chooser.showOpenDialog(this);
 
-        if (hasil == JFileChooser.APPROVE_OPTION) {
+    if (hasil == JFileChooser.APPROVE_OPTION) {
 
-            File file = chooser.getSelectedFile();
-            // Memeriksa ukuran file maksimal 2 MB
-            if (file.length() > 2 * 1024 * 1024) {
+        File file = chooser.getSelectedFile();
+
+        // Memeriksa ukuran file maksimal 2 MB
+        if (file.length() > 2 * 1024 * 1024) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Ukuran foto maksimal 2 MB."
+            );
+            return;
+        }
+
+        try {
+            // Memeriksa apakah file benar-benar gambar
+            java.awt.image.BufferedImage gambar
+                    = javax.imageio.ImageIO.read(file);
+
+            if (gambar == null) {
                 JOptionPane.showMessageDialog(
                         this,
-                        "Ukuran foto maksimal 2 MB."
+                        "File yang dipilih bukan gambar yang valid."
                 );
                 return;
             }
 
-            try {
-                // Memeriksa apakah file benar-benar gambar
-                java.awt.image.BufferedImage gambar
-                        = javax.imageio.ImageIO.read(file);
+            // Menyimpan file yang dipilih agar dapat diambil controller
+            fileFotoDipilih = file;
 
-                if (gambar == null) {
-                    JOptionPane.showMessageDialog(
-                            this,
-                            "File yang dipilih bukan gambar yang valid."
-                    );
-                    return;
-                }
-                // Menampilkan foto dalam bentuk lingkaran
-                jLabel2.setIcon(new CircularImageIcon(gambar, 60));
-                jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-                jLabel2.setVerticalAlignment(javax.swing.SwingConstants.CENTER);
-                jLabel2.setText("");
-            } catch (java.io.IOException e) {
-                JOptionPane.showMessageDialog(
-                        this,
-                        "Gagal membaca foto: " + e.getMessage()
-                );
-            }
+            // Menampilkan foto dalam bentuk lingkaran
+            jLabel2.setIcon(new CircularImageIcon(gambar, 60));
+            jLabel2.setHorizontalAlignment(
+                    javax.swing.SwingConstants.CENTER
+            );
+            jLabel2.setVerticalAlignment(
+                    javax.swing.SwingConstants.CENTER
+            );
+            jLabel2.setText("");
+
+            System.out.println(
+                    "Foto dipilih: " + fileFotoDipilih.getAbsolutePath()
+            );
+
+        } catch (java.io.IOException e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Gagal membaca foto: " + e.getMessage()
+            );
         }
+    }
+
     }//GEN-LAST:event_btnUnggahFotoActionPerformed
 
     private void btnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatalActionPerformed

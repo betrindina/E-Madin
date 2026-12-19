@@ -42,11 +42,13 @@ public class PopUpDetailSantri extends javax.swing.JDialog {
 
     public void isiDetailSantri(modelSantri data) {
 
-        // Menampilkan foto santri
-        if (data.getFoto() != null && !data.getFoto().isEmpty()) {
-            PemilihFoto.tampilkanFoto(this, data.getFoto(), lFoto);
-        }
+      // Menampilkan foto santri dari database
+lFoto.setIcon(null);
+lFoto.setText("");
 
+if (data.getFoto() != null && !data.getFoto().trim().isEmpty()) {
+    PemilihFoto.tampilkanFoto(this, data.getFoto(), lFoto);
+}
         // Identitas santri
         jLabel5.setText(data.getNama());
         jLabel6.setText("NIS " + data.getNis());
@@ -186,7 +188,7 @@ public class PopUpDetailSantri extends javax.swing.JDialog {
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                .addGap(0, 265, Short.MAX_VALUE)
+                .addGap(0, 336, Short.MAX_VALUE)
                 .addComponent(btnTutup, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         jPanel4Layout.setVerticalGroup(
@@ -210,7 +212,6 @@ public class PopUpDetailSantri extends javax.swing.JDialog {
         lFoto.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         lFoto.setForeground(new java.awt.Color(0, 54, 32));
         lFoto.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lFoto.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Foto santri.png"))); // NOI18N
         jPanel8.add(lFoto, java.awt.BorderLayout.CENTER);
 
         jPanel7.add(jPanel8, java.awt.BorderLayout.LINE_START);

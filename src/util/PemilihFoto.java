@@ -92,7 +92,17 @@ System.out.println("File ditemukan: " + file.exists());
 
         try {
             BufferedImage gambar = ImageIO.read(file);
+System.out.println("Gambar berhasil dibaca: " + (gambar != null));
 
+if (gambar != null) {
+    System.out.println("Ukuran gambar: "
+            + gambar.getWidth() + " x " + gambar.getHeight());
+
+    labelFoto.setIcon(new CircularImageIcon(gambar, 60));
+    labelFoto.setText("");
+
+    System.out.println("Icon berhasil dipasang ke JLabel.");
+}
             if (gambar != null) {
                 labelFoto.setIcon(
                         new CircularImageIcon(gambar, 60)

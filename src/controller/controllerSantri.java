@@ -312,12 +312,14 @@ private boolean validasiFormatSantri(String nis, String noHp) {
     return true;
 }
 
-    // Mengambil daftar kelas untuk popup tambah santri
-    public void tampilDaftarKelas(PopUpTambahSantri popup) {
-        List<String> daftarKelas = modelKelas.tampilNamaKelas();
+  // Mengambil daftar kelas untuk popup tambah santri
+public void tampilDaftarKelas(PopUpTambahSantri popup) {
 
-        popup.setDaftarKelas(daftarKelas);
-    }
+    java.util.Map<String, String> daftarKelas
+            = modelKelas.tampilDaftarKelasUntukCombo();
+
+    popup.setDaftarKelas(daftarKelas);
+}
 
     // Menyimpan data santri baru
     public void simpanSantri(PopUpTambahSantri popup) {
@@ -343,16 +345,16 @@ if (model.cekNIS(popup.getNis(), null)) {
     );
     return;
 }
-        // Mencari ID kelas berdasarkan nama kelas
-        String idKelas = modelKelas.cariIdKelas(popup.getKelas());
+       // Mengambil ID kelas langsung dari pilihan ComboBox
+String idKelas = popup.getIdKelas();
 
-        if (idKelas == null) {
-            JOptionPane.showMessageDialog(
-                    view,
-                    "Kelas tidak ditemukan atau memiliki data ganda."
-            );
-            return;
-        }
+if (idKelas == null || idKelas.isEmpty()) {
+    JOptionPane.showMessageDialog(
+            view,
+            "Silakan pilih kelas yang valid."
+    );
+    return;
+}
         // Menyimpan foto jika pengguna memilih foto
         String pathFoto = null;
 

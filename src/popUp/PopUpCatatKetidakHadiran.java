@@ -117,6 +117,7 @@ public class PopUpCatatKetidakHadiran extends javax.swing.JDialog {
         btnKegiatan = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setUndecorated(true);
 
         jPanel1.setLayout(new java.awt.BorderLayout());
 
@@ -136,7 +137,6 @@ public class PopUpCatatKetidakHadiran extends javax.swing.JDialog {
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Dialog Catat KetidakHadiran heading.png"))); // NOI18N
         jPanel5.add(jLabel1, java.awt.BorderLayout.CENTER);
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/emadin/asset/Silang Pop up.png"))); // NOI18N
         jLabel2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jLabel2.setPreferredSize(new java.awt.Dimension(25, 18));
         jPanel5.add(jLabel2, java.awt.BorderLayout.LINE_END);
